@@ -54,7 +54,9 @@ export function plainText(text) {
   const tailStart = Math.max(text.lastIndexOf("}"), text.lastIndexOf("```") + 3);
   const tail = cut.length && tailStart > 0 ? text.slice(tailStart + 1) : "";
   return `${head} ${tail}`
-    .replace(/@\[([^\]]+)\]\((agent|user):[^)]+\)/g, "@$1")
+    .replace(/@\[([^\]]+)\]\(agent:[^)]+\)\s*/g, "")
+    .replace(/@\[([^\]]+)\]\(user:[^)]+\)/g, "@$1")
+    .replace(/(Entries are|Same format|Hard fails were checked|Round \d+ drafts are up)[^.]*\.\s*/g, (m, k) => (k.startsWith("Round") ? m : ""))
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -111,8 +113,10 @@ export function shapeRoom(mainMessages = [], threads = {}, thinkingIds = []) {
         id: m.id,
         at: m.sent_at,
         who: agent ? agent.key : "human",
-        name: agent ? agent.name : "Team",
-        text: plainText(m.content).slice(0, 220),
+        name: agent ? agent.name : "My Guy app",
+        text: plainText(m.content).slice(0, 320),
+        to: mentionsOf(m.content),
+        card: cardOf(data),
       });
     }
   }
@@ -144,4 +148,32 @@ function countZeros(criteria) {
     }
   }
   return zeros;
+}
+
+// Teammates a message hands work to (@mentions), as agent keys, in order.
+function mentionsOf(text) {
+  const keys = [];
+  for (const m of (text || "").matchAll(/\(agent:([0-9a-f-]{36})\)/g)) {
+    const key = AGENTS[m[1]]?.key;
+    if (key && !keys.includes(key)) keys.push(key);
+  }
+  return keys;
+}
+
+// The work product attached to a message, reduced to what a bubble can draw.
+function cardOf(data) {
+  if (!data) return null;
+  if (typeof data.named_in === "number" && Array.isArray(data.answers)) {
+    return { type: "baseline", named_in: data.named_in, tested: data.answers_tested ?? data.answers.length, instead: (data.top_3_competitors || []).map((c) => c.name.split(/,|&| Plumbing| Plumbers/)[0].trim()) };
+  }
+  if (data.core_message) {
+    return { type: "strategy", core_message: data.core_message, profiles: (data.customer_profiles || []).length };
+  }
+  if (data.page && typeof data.score_percent === "number") {
+    return { type: "verdict", page: data.page, round: data.round ?? 1, score: Math.round(data.score_percent), pass: data.decision === "pass" || data.decision === "approve" };
+  }
+  if (Array.isArray(data.pages)) {
+    return { type: "drafts", round: data.round ?? 1, titles: data.pages.map((p) => p.h1 || p.target_question).filter(Boolean) };
+  }
+  return null;
 }

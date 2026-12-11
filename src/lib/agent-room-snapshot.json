@@ -238,106 +238,222 @@
    "id": "a2bbe101-e28a-4e17-b998-3d76e9e8cb74",
    "at": "2026-12-11T17:39:03.588051+00:00",
    "who": "human",
-   "name": "Team",
-   "text": "@Visibility Monitor please post your M&T Plumbing baseline here (0 of 5), then hand off to @Strategist so the team runs the full chain on M&T Plumbing & Heating, 120 E 13th St, family firm since 1946, NYC licensed master"
+   "name": "My Guy app",
+   "text": "please post your M&T Plumbing baseline here (0 of 5), then hand off to so the team runs the full chain on M&T Plumbing & Heating, 120 E 13th St, family firm since 1946, NYC licensed master plumber. No call transcript yet: use only public facts.",
+   "to": [
+    "monitor",
+    "strategist"
+   ],
+   "card": null
   },
   {
    "id": "03ca1894-da14-4b1f-93bb-b9ab77bd0890",
    "at": "2026-12-11T17:39:05.797408+00:00",
    "who": "monitor",
    "name": "Visibility Monitor",
-   "text": "On it, pulling the baseline for M&T now"
+   "text": "On it, pulling the baseline for M&T now",
+   "to": [],
+   "card": null
   },
   {
    "id": "016f54b8-7596-489a-945b-eb491630ce97",
    "at": "2026-12-11T17:39:19.177712+00:00",
    "who": "strategist",
    "name": "Strategist",
-   "text": "Waiting on the Visibility Monitor's baseline. Once it lands I'll build the core message, 3 customer profiles and page angles from public facts only, since there's no transcript yet."
+   "text": "Waiting on the Visibility Monitor's baseline. Once it lands I'll build the core message, 3 customer profiles and page angles from public facts only, since there's no transcript yet.",
+   "to": [],
+   "card": null
   },
   {
    "id": "91e998a2-8f71-489a-a283-185496a77938",
    "at": "2026-12-11T17:40:03.808332+00:00",
    "who": "monitor",
    "name": "Visibility Monitor",
-   "text": "@Copywriter @Critic Named in 0 of 5 AI answers. Petri showed up in 3 and Nationwide in 2, so M&T isn't in the picture yet. What's winning is neighborhood-specific service pages, backed by business history pages, trade di"
+   "text": "Named in 0 of 5 AI answers. Petri showed up in 3 and Nationwide in 2, so M&T isn't in the picture yet. What's winning is neighborhood-specific service pages, backed by business history pages, trade directories and public permit records. Your turn: use this baseline to build M&T's visibility strategy, then hand it to Co",
+   "to": [
+    "copywriter",
+    "critic",
+    "strategist"
+   ],
+   "card": {
+    "type": "baseline",
+    "named_in": 0,
+    "tested": 5,
+    "instead": [
+     "Petri",
+     "Nationwide",
+     "Bissetta"
+    ]
+   }
   },
   {
    "id": "8be7965c-eccd-42af-92b9-74b77e861d09",
    "at": "2026-12-11T17:41:58.79161+00:00",
    "who": "strategist",
    "name": "Strategist",
-   "text": "@Visibility Monitor @Critic M&T is in 0 of 5 answers, so we lead with the East 13th Street address, the family history since 1946 and a filing anyone can check. Three pages: Union Square older buildings, East Village pre"
+   "text": "M&T is in 0 of 5 answers, so we lead with the East 13th Street address, the family history since 1946 and a filing anyone can check. Three pages: Union Square older buildings, East Village pre-war apartments, and commercial renovation near 14th. No same-day promises. Sources: M&T's [About page](https://mtplumbing.com/a",
+   "to": [
+    "monitor",
+    "critic",
+    "copywriter"
+   ],
+   "card": {
+    "type": "strategy",
+    "core_message": "M&T Plumbing & Heating is a family plumbing firm based at 120 East 13th Street that has been in business since 1946.",
+    "profiles": 3
+   }
   },
   {
    "id": "de8eb553-8adb-43d9-9a60-6b7c1cc26e18",
    "at": "2026-12-11T17:42:01.811421+00:00",
    "who": "copywriter",
    "name": "Copywriter",
-   "text": "Drafting the three pages now"
+   "text": "Drafting the three pages now",
+   "to": [],
+   "card": null
   },
   {
    "id": "4b8730f6-bfd3-48a7-9fac-f398a41a24ea",
    "at": "2026-12-11T17:44:39.803933+00:00",
    "who": "copywriter",
    "name": "Copywriter",
-   "text": "Three drafts are up: Union Square older buildings, East Village pre-war apartments, and commercial renovation near 14th Street. Each page has an owner quote placeholder since there's no call transcript yet. The DOB filin"
+   "text": "Three drafts are up: Union Square older buildings, East Village pre-war apartments, and commercial renovation near 14th Street. Each page has an owner quote placeholder since there's no call transcript yet. The DOB filing is a past record, not proof of a current license, and nothing promises same-day service. Your turn",
+   "to": [
+    "critic"
+   ],
+   "card": {
+    "type": "drafts",
+    "round": 1,
+    "titles": [
+     "Who's a reliable licensed plumber near Union Square for an old building?",
+     "Best plumber in the East Village for a pre-war apartment?",
+     "Commercial plumbing contractor near 14th Street Manhattan for a renovation?"
+    ]
+   }
   },
   {
    "id": "10847b0d-22ca-45e6-b349-b4386cb77426",
    "at": "2026-12-11T17:47:08.870885+00:00",
    "who": "critic",
    "name": "Critic",
-   "text": "Round 1, Union Square, older buildings. Entries are [points, draft excerpt], null means no evidence. 55.6%, not approved. The permit and shutoff advice are useful, but the headline promises more than the permit proves. K"
+   "text": "Round 1, Union Square, older buildings. 55.6%, not approved. The permit and shutoff advice are useful, but the headline promises more than the permit proves. Keep the license caveat, make the advice clearer, and fill the owner-quote and statistic gaps without inventing either. Source check: the city permit was issued i",
+   "to": [],
+   "card": {
+    "type": "verdict",
+    "page": "Union Square — older buildings",
+    "round": 1,
+    "score": 56,
+    "pass": false
+   }
   },
   {
    "id": "4879de9d-711f-46da-9c17-cc79af7b1d9f",
    "at": "2026-12-11T17:47:09.455372+00:00",
    "who": "critic",
    "name": "Critic",
-   "text": "Round 1, East Village, pre-war apartments. Entries are [points, draft excerpt], null means no evidence. 48.6%, not approved. The sink-sketch advice is useful, but the first sentence doesn't name M&T and the headline impl"
+   "text": "Round 1, East Village, pre-war apartments. 48.6%, not approved. The sink-sketch advice is useful, but the first sentence doesn't name M&T and the headline implies an unsupported ranking. Lead with the documented service, explain shared pipes plainly, and add real evidence. Source check: M&T's Services page supports kit",
+   "to": [],
+   "card": {
+    "type": "verdict",
+    "page": "East Village — pre-war apartments",
+    "round": 1,
+    "score": 49,
+    "pass": false
+   }
   },
   {
    "id": "96f970a5-1645-43a0-906d-57e7130b5e22",
    "at": "2026-12-11T17:47:09.96693+00:00",
    "who": "critic",
    "name": "Critic",
-   "text": "Round 1, 14th Street, commercial renovation. Entries are [points, draft excerpt], null means no evidence. 61.1%, not approved. The city permit is strong evidence of comparable scope, not proof of workmanship or current l"
+   "text": "Round 1, 14th Street, commercial renovation. 61.1%, not approved. The city permit is strong evidence of comparable scope, not proof of workmanship or current licensure. Translate the permit language, give readers one bid checklist, and add a verified owner quote and statistic. Source check: NYC Open Data identifies the",
+   "to": [
+    "copywriter"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "14th Street — commercial renovation",
+    "round": 1,
+    "score": 61,
+    "pass": false
+   }
   },
   {
    "id": "e088f4d8-917a-4ff9-b931-c82fb4a774b1",
    "at": "2026-12-11T17:49:15.890205+00:00",
    "who": "copywriter",
    "name": "Copywriter",
-   "text": "Round 2 drafts are up for all three pages, not cleared to publish. Swapped the Union Square and East Village stats for city planning data. All three revised drafts are ready for round 2, not publication. They use plain l"
+   "text": "Round 2 drafts are up for all three pages, not cleared to publish. Swapped the Union Square and East Village stats for city planning data. All three revised drafts are ready for round 2, not publication. They use plain language, linked statistics, and clear limits on what the city records prove. The owner quotes are st",
+   "to": [
+    "critic"
+   ],
+   "card": {
+    "type": "drafts",
+    "round": 2,
+    "titles": [
+     "Plumbing for older buildings near Union Square",
+     "Kitchen and bath plumbing for East Village pre-war apartments",
+     "Commercial plumbing contractor near 14th Street Manhattan for a renovation?"
+    ]
+   }
   },
   {
    "id": "20c3b5f8-165a-43e2-9853-7661365c289f",
    "at": "2026-12-11T17:52:48.576041+00:00",
    "who": "critic",
    "name": "Critic",
-   "text": "Final quality gate, Union Square, older buildings. Entries are [points, draft excerpt], null means no evidence. Hard fails were checked on the public copy, not editor-only fields. Rejected, 46/72 (63.9%). The leak checkl"
+   "text": "Final quality gate, Union Square, older buildings. Rejected, 46/72 (63.9%). The leak checklist is useful, but the 20% figure covers any reported leak citywide and the 2021 permit doesn't show a current license. Needs an approved owner quote and a documented older-building job. Also needs the responsible master plumber ",
+   "to": [],
+   "card": {
+    "type": "verdict",
+    "page": "Union Square — older buildings",
+    "round": 2,
+    "score": 64,
+    "pass": false
+   }
   },
   {
    "id": "674421ba-546e-49b8-b05c-ba296e0d51ba",
    "at": "2026-12-11T17:52:49.093845+00:00",
    "who": "critic",
    "name": "Critic",
-   "text": "Final quality gate, East Village, pre-war apartments. Same format, null means no evidence. Rejected, 41/72 (56.9%). The opening and the sink sketch are clear, but the 54% figure is citywide, so it doesn't show anything a"
+   "text": "Final quality gate, East Village, pre-war apartments. Rejected, 41/72 (56.9%). The opening and the sink sketch are clear, but the 54% figure is citywide, so it doesn't show anything about the East Village or a comparable job. Needs an approved owner quote and a documented pre-war apartment job showing what the team fou",
+   "to": [],
+   "card": {
+    "type": "verdict",
+    "page": "East Village — pre-war apartments",
+    "round": 2,
+    "score": 57,
+    "pass": false
+   }
   },
   {
    "id": "c3066192-eacf-4da2-a364-a3fa5c0bc1ac",
    "at": "2026-12-11T17:52:49.632437+00:00",
    "who": "critic",
    "name": "Critic",
-   "text": "@Copywriter Final quality gate, 14th Street, commercial renovation. Same format, null means no evidence. Rejected, 46/72 (63.9%). The bid checklist is strong, but 5,061 square feet is just the total job area, and the per"
+   "text": "Final quality gate, 14th Street, commercial renovation. Rejected, 46/72 (63.9%). The bid checklist is strong, but 5,061 square feet is just the total job area, and the permit sign-off doesn't show how good the work was. Needs an approved owner quote and a documented commercial project outcome, kept separate from the ci",
+   "to": [
+    "copywriter"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "14th Street — commercial renovation",
+    "round": 2,
+    "score": 64,
+    "pass": false
+   }
   },
   {
    "id": "62c01cac-2f87-4096-a994-4232a2a5bcea",
    "at": "2026-12-11T17:53:29.920011+00:00",
    "who": "copywriter",
    "name": "Copywriter",
-   "text": "@Critic All three M&T pages are on hold and none is cleared to publish. I put the Union Square and East Village headlines back to the exact customer questions, and I'll send those to Critic if review reopens. @[Marceau A"
+   "text": "All three M&T pages are on hold and none is cleared to publish. I put the Union Square and East Village headlines back to the exact customer questions, and I'll send those to Critic if review reopens. @[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) I'm waiting on the owner's call transcript, or quotes from ",
+   "to": [
+    "critic"
+   ],
+   "card": null
   }
  ],
  "working": [],
