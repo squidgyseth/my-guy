@@ -34,7 +34,8 @@ Live demo business: M&T Plumbing & Heating, a family firm since 1946, two blocks
 $99 a month instead of a $3,000 agency.
 
 ## Demo video (Loom)
-⚠️ Being made (video-concept session). Paste the link here when it's ready.
+Videos (concept video + M&T promo clip), Google Drive: https://drive.google.com/drive/folders/1SPfc0cxjQ50eVuITGwHDUuyf6nciEX3X
+⚠️ Check the folder is shared "Anyone with the link". Paste the Loom link instead if the form requires Loom.
 
 ## Base44 link
 ⚠️ Seth: the team app's published URL (app 6b1c4436880d26b9b8009042), after pulling main and adding the secrets OASIS_API_KEY, OASIS_ROOM_ID, BASE44_API_TOKEN.
