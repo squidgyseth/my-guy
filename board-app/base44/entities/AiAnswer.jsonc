@@ -1,0 +1,50 @@
+{
+  "name": "AiAnswer",
+  "type": "object",
+  "properties": {
+    "engine": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "string"
+    },
+    "named": {
+      "type": "boolean"
+    },
+    "was_named": {
+      "type": "boolean"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "engine",
+    "question"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
