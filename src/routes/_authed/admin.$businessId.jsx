@@ -116,7 +116,7 @@ function BusinessDetailPage() {
           <ScanTab business={business} />
         </TabsContent>
         <TabsContent value="call" className="mt-5">
-          <CallTab interviews={interviews} />
+          <CallTab business={business} interviews={interviews} />
         </TabsContent>
         <TabsContent value="pages" className="mt-5">
           <PagesTab pages={pages} />
