@@ -1,74 +1,87 @@
-# My Guy: submission texts (from Mars, 11/12, 13:05)
+# My Guy: submission form, ready to paste (Mars, 11/12, 15:40)
 
-Real numbers below come from the Oasis room "mt-plumbing" (12:47 to 12:53). Seth: check the SDK list against what you actually shipped before pasting.
+Every number below comes from the Oasis room "mt-plumbing" (Dec 11, 12:39 to 14:57) and the app. Fields marked ⚠️ need someone before 16:00.
 
 ---
 
-## 1. Project name / track
-**My Guy** · Track 02, Ads After Search
+## Project name
+My Guy
 
-## 2. Description (about 230 words)
+## Track
+Track 02 · Ads After Search
 
-Customers now ask ChatGPT "who's a good plumber near Union Square?" instead of Google. If the AI doesn't name you, you don't exist. Most local tradespeople have no website, no reviews, and no time to fix that.
+## Team
+⚠️ Fill in the 4 names: Marceau (Mars) · Seth · Benjamin Brucker · (4th teammate, tmbr252)
 
-My Guy is the marketing guy they never had. The owner doesn't fill anything in: our voice agent calls them, has a five-minute conversation about their work, and that's it.
+## Description (≈ 250 words)
 
-Behind the call, a team of AI agents does the agency job in an Oasis room:
-- **Visibility Monitor** asks AI assistants the questions real customers ask and records who gets named instead.
-- **Strategist** picks the core message, three customer profiles and the angles, using the classics of persuasion: Cialdini, Made to Stick, Blair Warren, Schwartz, Hormozi, STEPPS.
-- **Copywriter** writes pages built to be quoted by AI: the customer's question as the title, a direct answer, a sourced fact, a statistic, the owner's own words.
-- **Critic** scores every page on 36 criteria and blocks anything invented, unproven or full of jargon.
+Customers now ask ChatGPT "who's a good plumber near Union Square?" instead of Google. If the AI doesn't name you, you don't get the call. Local tradespeople have no time and no marketing team to fix that.
 
-Then the pages go live and we re-ask the AI to measure before and after.
+My Guy is the marketing guy they never had. The owner fills in nothing: our voice agent calls him, talks shop for five minutes, and he can text photos and videos of his jobs.
 
-Live demo business: M&T Plumbing & Heating, 120 E 13th St, a family firm since 1946, two blocks from this room. Today the Critic rejected all three first drafts (49 to 61 out of 100) and the rewrites (57 to 64), because the one thing missing was the owner's own voice. That's exactly what the phone call gets.
+Behind the call, an AI agency works in one Oasis room, in public:
+
+**The Brain decides the message.** The Visibility Monitor asks AI assistants what customers ask and records who gets named instead. The Strategist picks the core message and three customer profiles using Cialdini, Made to Stick, Blair Warren and Schwartz. The Copywriter writes pages built to be quoted by AI.
+
+**The Studio makes it real.** The Site Builder briefs Base44, which builds the business's website. The GEO Engineer writes the schema, llms.txt and the five places AI must find them. The Press Agent pitches five hyper-local outlets. The Carousel Maker and the Video Editor turn the message into Instagram posts and a vertical clip.
+
+**The Critic gates everything:** 36 criteria, nothing invented, nothing published under 70/100.
+
+The owner sees it all on one board: AI visibility, his new site, press status, content, and what's waiting for his yes.
+
+Live demo business: M&T Plumbing & Heating, a family firm since 1946, two blocks from here. AI named them in 0 of 5 answers. The Critic passed the AI files (96) and the press pitches (72), and sent the pages back until the owner's own words come in.
 
 $99 a month instead of a $3,000 agency.
 
-## 3. How Base44 and Oasis work together
+## Demo video (Loom)
+⚠️ Being made (video-concept session). Paste the link here when it's ready.
 
-- **Base44 is the product the owner and we see:** sign-up, business profile, visibility check, the call, the generated pages and their Critic score, the public pages. Built with Base44's AI builder, entities (Business, Interview, VisibilityCheck, ContentPiece with critic_score and critic_report), server functions and the Base44 AI gateway.
-- **Oasis is the agency's back office:** one room per business where four teammates (Visibility Monitor, Strategist, Copywriter, Critic) hand work to each other with @mentions, in public, so the team and the owner can watch every decision.
-- **The bridge:** the Base44 app posts each pipeline event into the business's Oasis room through the Oasis REST API (baseline audit to the Visibility Monitor, call summary and owner quotes to the Strategist, every scored page to the Critic) and reads the room back into an "Agent room" panel. If Oasis is down, the app keeps running on its own copy of the Strategist and Critic prompts.
-- **The Critic is a real gate, not decoration:** in the M&T room it rejected 6 drafts out of 6 and told us exactly what was missing. Nothing gets published without passing 70/100 with zero hard fails.
+## Base44 link
+⚠️ Seth: the team app's published URL (app 6b1c4436880d26b9b8009042), after pulling main and adding the secrets OASIS_API_KEY, OASIS_ROOM_ID, BASE44_API_TOKEN.
+Backup that works now: https://demo-myguy.178.105.88.114.nip.io/owner (the same app served from Mars's Mac, recorded run)
 
-## 4. SDKs / tools used (Seth: confirm)
-Base44 (TanStack Start, Base44 SDK, AI gateway) · Oasis (REST API + MCP, 4 teammates) · Vapi (voice call) · Perplexity (AI visibility checks) · GitHub
+## How Base44 and Oasis work together
 
-## 5. Links
-- GitHub: https://github.com/squidgyseth/my-guy (repo is private: make it public or give the Base44 link)
-- Base44 app: (Seth)
-- Oasis room: https://joinoasis.com/rooms/69c06694-b370-496e-828e-2a34f7657060 (private to our workspace: show it live or in the Loom)
+- **Base44 is everything the owner and the jury see:** sign-up, the call, the owner board (/owner), the agent room replay (/team), the business's own website, the press tab, the carousel and the clip. Built with Base44's builder, entities, server functions and the AI gateway.
+- **Base44 also builds the client's website:** the Site Builder agent writes the brief in Oasis, and the app sends it to the Base44 API, which builds M&T's one-page site.
+- **Oasis is the agency's back office:** one room per business, 9 teammates (Brain: Visibility Monitor, Strategist, Copywriter, Critic; Studio: Site Builder, GEO Engineer, Press Agent, Carousel Maker, Video Editor) who hand work to each other with @mentions and threads, so every decision is visible.
+- **The bridge:** the app posts each event into the room through the Oasis REST API (new business, call summary, scores, built site, rendered carousel) and reads the room back into the board and the agent room. 56 messages in the M&T room today, 15 of them from the Critic.
+- **The Critic is a real gate:** it rejected the first page drafts (49 to 61/100), passed the AI files at 96 and the press pitches at 72, and nothing goes out without the owner's yes.
+
+## SDKs / tools used
+Base44 (TanStack Start, Base44 SDK, AI gateway, Base44 API for site building) · Oasis (REST API + MCP, 9 teammates) · Vapi (voice call) · Perplexity (AI visibility checks) · ffmpeg render server (carousel and clip) · GitHub
+
+## GitHub (optional)
+https://github.com/squidgyseth/my-guy
+⚠️ The repo is PRIVATE: make it public before pasting (Seth, Settings → Danger zone → Change visibility), or leave the field empty.
+
+## LinkedIn post link (optional)
+⚠️ Marceau posts the text below, then pastes the link here.
+
+## Cover image (optional)
+The plush crew: `public/brand/crew` in the repo, or a screenshot of /owner.
 
 ---
 
-## 6. LinkedIn post (Best Content prize, live before 16:00)
+## LinkedIn post (Best Content prize, must be live before 16:00)
 
 > Today at the Madison Avenue hackathon we built My Guy: the marketing guy every plumber never had.
 >
 > People now ask ChatGPT "who's a good plumber near me?" If the AI doesn't name you, you don't get the call.
 >
-> We picked M&T Plumbing & Heating, a family firm since 1946, two blocks from the venue. Asked AI the questions their customers ask. Named in 0 answers.
+> We picked M&T Plumbing & Heating, a family firm since 1946, two blocks from the venue. Asked AI the questions their customers ask. Named in 0 of 5 answers.
 >
-> So My Guy calls the owner, talks shop for five minutes, and a team of AI agents does the rest in one room: one checks what AI says, one plans the message from Cialdini and Made to Stick, one writes, one judges.
+> So My Guy calls the owner, and nine AI agents do the agency job in one room. The Brain decides the message. The Studio builds the website, pitches local press, makes the posts and the clip. A Critic blocks anything unproven.
 >
-> Best part: the judge agent rejected every draft it got. 49, 55, 61 out of 100. Not because the writing was bad, because it had no proof and none of the owner's own words. Which is exactly why the agent picks up the phone.
+> Best part: the Critic sent back every page draft. Not because the writing was bad, because it had no proof and none of the owner's own words. That's exactly why the agent picks up the phone.
 >
 > Built on @Base44 and @Oasis.
 >
 > Thanks @Plug and Play, @localhost:nyc, @Somya Gupta and @Olivia Iarmak for the day.
 
-Tags to type in LinkedIn so they resolve: Plug and Play, Base44, localhost:nyc, Somya Gupta, Olivia Iarmak (+ Oasis). Attach one screenshot of the Critic's verdict in the Oasis room.
+Type the tags in LinkedIn so they resolve: Plug and Play, Base44, localhost:nyc, Somya Gupta, Olivia Iarmak, Oasis. Attach a screenshot of /owner or of the Critic's verdict.
 
 ---
 
-## 7. Oasis in 30 seconds (for whoever pitches)
-
-**Say:**
-"Behind the phone call there's an agency, and it lives in Oasis. One room per business. Four agents hand off to each other like a real team. Here's M&T's room. The Critic scored every page on the marketing classics and rejected all of them: 55, then 64. Why? No proof, none of the owner's words. That's the point. Our agents don't invent. The phone call is how we get the truth, and the Critic is how we know it's ready."
-
-**Show, in this order:**
-1. The room list: mt-plumbing, four teammates.
-2. The Copywriter's three drafts, then the Critic's first verdict: "55.6%, not approved".
-3. The Critic's last line: "the next move is yours: send the approved owner quote".
-4. Cut to the call.
+## Demo path (for the pitch)
+1. `/` home → 2. `/team` the agents talking (Brain then Studio) → 3. `/owner` the owner board → 4. click through: Your website (`/mt`), Press, Instagram.
