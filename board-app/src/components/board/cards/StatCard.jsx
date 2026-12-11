@@ -1,11 +1,25 @@
 import CardShell from "@/components/board/CardShell";
+import { cn } from "@/lib/utils";
 
-export default function StatCard({ label, value, sub, tone = "critic", mascot }) {
+const DARK = ["blue", "moss"];
+
+export default function StatCard({ label, value, sub, tone = "butter", mascot }) {
+  const dark = DARK.includes(tone);
+
   return (
-    <CardShell tone={tone} mascot={mascot} plushSize="md">
-      <p className="numeral text-[42px] text-ink">{value}</p>
-      <p className="mt-2 text-[14px] font-bold tracking-[-0.02em] text-ink">{label}</p>
-      <p className="mt-auto pt-1.5 text-[11.5px] font-medium leading-snug text-ink/55">{sub}</p>
+    <CardShell tone={tone} mascot={mascot} plushSize="md" className="p-4 sm:p-5">
+      <p className={cn("eyebrow", dark ? "text-white/65" : "text-ink/50")}>{label}</p>
+      <p className={cn("numeral mt-2.5 text-[40px] sm:text-[48px]", dark ? "text-white" : "text-ink")}>
+        {value}
+      </p>
+      <p
+        className={cn(
+          "mt-auto max-w-[58%] pt-3 text-[11px] font-medium leading-tight",
+          dark ? "text-white/70" : "text-ink/55",
+        )}
+      >
+        {sub}
+      </p>
     </CardShell>
   );
 }
