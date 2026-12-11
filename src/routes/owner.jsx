@@ -1,7 +1,7 @@
 // Owner board (owner: Mars): the Base44-designed board (board-app/) and the app's
 // real owner board. Every tile reads M&T's live records, polled every 3s, so a
 // reset shows the working states instead of a recorded run.
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -17,6 +17,9 @@ import { getBoardData } from "@/lib/board-fns";
 import { buildOwnerBoard } from "@/lib/owner-board-live";
 import { ownerBoardData } from "@/lib/owner-board-data";
 import { useAuth } from "@/lib/AuthContext";
+
+// Survives remounts (the auth wrapper remounts the page while it retries).
+const PAGE_LOADED_AT = Date.now();
 
 export const Route = createFileRoute("/owner")({
   ssr: false,
@@ -35,7 +38,13 @@ function OwnerBoard() {
   const fetchBoard = useServerFn(getBoardData);
   const { data: live, isError } = useQuery({ queryKey: ["board"], queryFn: () => fetchBoard(), refetchInterval: 3000, retry: 1 });
   // No backend reachable (e.g. a local preview): show the recorded M&T run instead of spinning.
-  const offline = !live && isError;
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const waited = Date.now() - PAGE_LOADED_AT > 4000;
+  const offline = !live?.business && (isError || waited);
 
   const [filter, setFilter] = useState("all");
   const [draft, setDraft] = useState("");
