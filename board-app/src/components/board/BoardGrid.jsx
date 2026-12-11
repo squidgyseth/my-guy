@@ -8,6 +8,7 @@ import QuestionsCard from "@/components/board/cards/QuestionsCard";
 import AgentRoomCard from "@/components/board/cards/AgentRoomCard";
 import StatCard from "@/components/board/cards/StatCard";
 import ComingSoonCard from "@/components/board/cards/ComingSoonCard";
+import VideoCard from "@/components/board/cards/VideoCard";
 
 export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
   const { stats } = data;
@@ -117,6 +118,12 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       span: "fresh",
       cats: ["content"],
       node: <ComingSoonCard pick={stats.pick} />,
+    },
+    {
+      key: "video",
+      span: "video",
+      cats: ["content"],
+      node: <VideoCard />,
     },
     {
       key: "agents",
