@@ -1,7 +1,8 @@
 import { waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
 import { generateContent } from "@/lib/content.server";
-import { buildContentPlan, buildGuyContext } from "@/lib/brain.server";
+import { buildContentPlan, buildGuyContext, findBusinessByPhone } from "@/lib/brain.server";
+import { startScanInBackground } from "@/lib/scan.server";
 import { sendMessage } from "@/lib/message.server";
 import { OASIS_TEAM, oasisBrief, postToOasis } from "@/lib/oasis.server";
 
@@ -163,10 +164,14 @@ async function runTool(base44, name, args, message) {
         "",
     ).trim();
 
-    if (!reason) return context;
+    // The demo business is flagged so the assistant knows it is a live demo.
+    const demo = /m\s*(?:&|and)\s*t/i.test(context.business.business_name || "") && /plumbing/i.test(context.business.business_name || "");
+
+    if (!reason) return demo ? { DEMO_BUSINESS: "yes", ...context } : context;
 
     // The reason and the plan come first so the assistant leads with them.
     const extra = { call_reason: reason };
+    if (demo) extra.DEMO_BUSINESS = "yes";
     // A content check-in gets the plan to walk the owner through: the Strategist
     // picks the three pieces, the plan is kept on the business so the next call
     // (and every text) sees it, and the Oasis room is briefed with it.
@@ -194,6 +199,31 @@ async function runTool(base44, name, args, message) {
       extra.content_plan = plan;
     }
     return { ...extra, ...context };
+  }
+
+  // "My website is mtplumbing.com": save it, rescan in the background, answer now.
+  if (name === "set_website") {
+    const business = await findBusinessByPhone(base44, phone);
+    if (!business) return { error: "No business on file for that number." };
+
+    const website = String(args.url || "").trim();
+    if (!website) return { error: "No website given." };
+
+    await base44.entities.Business.update(business.id, { website, site_mode: "blog" });
+    startScanInBackground(base44, business.id);
+
+    let host = website;
+    try {
+      host = new URL(website).hostname.replace(/^www\./, "");
+    } catch {
+      // Not a full URL: say it back as the owner said it.
+    }
+    return {
+      saved: true,
+      business_id: business.id,
+      website,
+      reply: `Got it, I'm having a look at ${host} now. Your board will update in a minute.`,
+    };
   }
 
   if (!businessId) return { error: "No business_id." };

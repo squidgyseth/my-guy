@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { motion } from "framer-motion";
 import { getAgentRoom } from "@/lib/agent-room-fns";
+import { getBoardData } from "@/lib/board-fns";
 import { PITCHES, PRESS_REVIEW, OWNER_CONFIRMS } from "@/lib/press";
 import carouselSnap from "@/lib/carousel-snapshot.json";
 import studio from "@/lib/studio-pack.json";
@@ -44,11 +45,31 @@ const MONO = "'JetBrains Mono', ui-monospace, monospace";
 function BoardPage() {
   const fetchRoom = useServerFn(getAgentRoom);
   const { data: room } = useQuery({ queryKey: ["agent-room"], queryFn: () => fetchRoom(), refetchInterval: 10000 });
+  // The real M&T records, polled every 3s so the tiles fill in during a call.
+  const fetchBoard = useServerFn(getBoardData);
+  const { data: live } = useQuery({ queryKey: ["board"], queryFn: () => fetchBoard(), refetchInterval: 3000 });
   const base = room?.baseline;
   const feed = room?.feed || [];
   const verdicts = feed.filter((f) => f.card?.type === "verdict");
   const carousel = carouselSnap.carousel || {};
   const slides = carousel.slides || [];
+
+  // Live values first, the recorded Oasis run as the fallback.
+  const tested = live?.visibility?.tested || base?.tested || 0;
+  const namedIn = live?.visibility?.tested ? live.visibility.named_in : base?.named_in || 0;
+  const answers = live?.visibility?.answers?.length
+    ? live.visibility.answers
+    : live?.questions?.length
+      ? live.questions.map((question) => ({ question, named: null }))
+      : base?.answers || [];
+  const competitors = live?.visibility?.competitors?.length ? live.visibility.competitors : base?.competitors || [];
+  const listings = live?.presence?.listings || [];
+  const gaps = live?.presence?.gaps || [];
+  const pages = live?.pages || [];
+  // Skip voicemail system lines so the board shows the last real exchange.
+  const lastMessage = live?.messages?.find((message) => !/^the user attempted/i.test(message.body || "")) || null;
+  const lastCall = live?.last_call || null;
+  const score = tested ? `${namedIn}/${tested}` : base ? `${base.named_in}/${base.tested}` : "0/5";
 
   return (
     <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen">
@@ -66,13 +87,13 @@ function BoardPage() {
       </header>
 
       <main className="mx-auto max-w-[1400px] px-6 pb-20 pt-6">
-        <GuyLine />
+        <GuyLine last={lastMessage || (lastCall?.summary ? { channel: "call", body: lastCall.summary } : null)} />
 
         <h1
           style={{ fontFamily: HEAD, letterSpacing: "-0.045em", lineHeight: 0.95 }}
           className="mt-9 text-[36px] font-extrabold sm:text-[52px] lg:text-[64px]"
         >
-          Your guy got you named in {base ? `${base.named_in} of ${base.tested}` : "3 of 5"} AI answers
+          Your guy got you named in {tested ? `${namedIn} of ${tested}` : base ? `${base.named_in} of ${base.tested}` : "3 of 5"} AI answers
           <span style={{ color: RED }}>.</span>
         </h1>
 
@@ -85,13 +106,15 @@ function BoardPage() {
           <Tile size="L" tag="AI VISIBILITY" plush="auditor" delay={0}>
             <p className="text-sm" style={{ color: MUTED }}>When customers ask ChatGPT and Perplexity</p>
             <p className="mt-2 text-[72px] font-bold leading-none" style={{ color: RED, letterSpacing: "-0.05em" }}>
-              {base ? `${base.named_in}/${base.tested}` : "0/5"}
+              {score}
             </p>
             <p className="mt-1 text-[15px] font-medium">answers name you today</p>
             <div className="mt-4 space-y-2 pr-36">
-              {(base?.answers || []).slice(0, 4).map((a) => (
+              {answers.slice(0, 4).map((a) => (
                 <p key={a.question} className="flex gap-2 text-[13px] leading-snug">
-                  <span style={{ color: a.named ? GREEN : RED }}>{a.named ? "✓" : "✗"}</span>
+                  <span style={{ color: a.named === true ? GREEN : a.named === false ? RED : MUTED }}>
+                    {a.named === true ? "✓" : a.named === false ? "✗" : "·"}
+                  </span>
                   <span>{a.question}</span>
                 </p>
               ))}
@@ -102,17 +125,17 @@ function BoardPage() {
           <Tile size="M" tag="AI VISIBILITY" plush="strategist" delay={1}>
             <p className="text-[18px] font-semibold">Who AI names instead</p>
             <div className="mt-3 space-y-2 pr-28">
-              {(base?.competitors || []).slice(0, 3).map((c) => (
+              {competitors.slice(0, 3).map((c) => (
                 <div key={c.name} className="flex items-center gap-2 text-[13px]">
                   <span className="w-40 truncate">{c.name}</span>
-                  <span className="h-2 rounded-full" style={{ width: `${(c.answers / (base?.tested || 5)) * 120}px`, background: INK }} />
-                  <span style={{ fontFamily: MONO }}>{c.answers}/{base?.tested || 5}</span>
+                  <span className="h-2 rounded-full" style={{ width: `${(c.answers / (tested || 5)) * 120}px`, background: INK }} />
+                  <span style={{ fontFamily: MONO }}>{c.answers}/{tested || 5}</span>
                 </div>
               ))}
               <div className="flex items-center gap-2 text-[13px]">
                 <span className="w-40 font-semibold">You</span>
-                <span className="h-2 w-1 rounded-full" style={{ background: RED }} />
-                <span style={{ fontFamily: MONO, color: RED }}>0/{base?.tested || 5}</span>
+                <span className="h-2 rounded-full" style={{ width: `${(namedIn / (tested || 5)) * 120}px`, background: RED }} />
+                <span style={{ fontFamily: MONO, color: RED }}>{namedIn}/{tested || 5}</span>
               </div>
             </div>
           </Tile>
@@ -123,9 +146,24 @@ function BoardPage() {
             <a href={studio.site.editor_url} target="_blank" rel="noreferrer" className="mt-3 block overflow-hidden rounded-xl border pr-0" style={{ borderColor: LINE }}>
               <img src="/board/site.jpg" alt="M&T site built by Base44" className="h-[230px] w-full object-cover object-left-top" />
             </a>
-            <p className="mt-3 pr-36 text-[13px] leading-snug" style={{ color: MUTED }}>
-              Built by Base44 from the Site Builder&apos;s brief. Critic: {studio.site.critic.score}/100, waits for your own words from the call.
-            </p>
+            <div className="mt-3 space-y-1 pr-36 text-[13px] leading-snug" style={{ color: MUTED }}>
+              <p>
+                {live?.business?.site_mode === "blog"
+                  ? "Blog beside their own site"
+                  : live?.business?.site_mode === "full_site"
+                    ? "Full site, built by Base44"
+                    : "Built by Base44 from the Site Builder's brief"}
+                {" · "}
+                {live?.published || 0} page{(live?.published || 0) === 1 ? "" : "s"} live
+              </p>
+              {pages.slice(0, 3).map((page) => (
+                <p key={page.title} className="truncate">
+                  {page.status === "published" ? "✓" : "·"} {page.title}
+                  {page.critic_score !== null ? ` — Critic ${page.critic_score}/100` : ""}
+                </p>
+              ))}
+              {pages.length === 0 && <p>Critic {studio.site.critic.score}/100, waits for your own words from the call.</p>}
+            </div>
           </Tile>
 
           {/* Agent room (M) */}
@@ -157,12 +195,20 @@ function BoardPage() {
           <Tile size="M" tag="CITATIONS" plush={null} delay={5}>
             <p className="text-[18px] font-semibold">Where AI must find you</p>
             <ol className="mt-2 space-y-1 text-[12.5px] leading-snug">
-              {studio.geo.citation_plan.map((c, i) => (
-                <li key={c.target} className="truncate">
-                  <span style={{ fontFamily: MONO, color: MUTED }}>{i + 1}.</span> {shortTarget(c.target)}
+              {(listings.length
+                ? listings
+                : studio.geo.citation_plan.map((c) => ({ site: shortTarget(c.target), url: c.target }))
+              ).map((listing, i) => (
+                <li key={listing.url || listing.site} className="truncate">
+                  <span style={{ fontFamily: MONO, color: MUTED }}>{i + 1}.</span> {listing.site}
                 </li>
               ))}
             </ol>
+            {gaps[0] && (
+              <p className="mt-2 text-[12px]" style={{ color: MUTED }}>
+                Gap: {gaps[0]}
+              </p>
+            )}
           </Tile>
 
           {/* Press (L) */}
@@ -223,7 +269,7 @@ function BoardPage() {
   );
 }
 
-function GuyLine() {
+function GuyLine({ last }) {
   return (
     <section
       className="grid gap-6 rounded-[28px] border bg-white p-5 sm:p-6 md:grid-cols-[1fr_320px]"
@@ -250,6 +296,11 @@ function GuyLine() {
             <a href="sms:" className="rounded-full px-5 py-3 text-sm font-bold" style={{ background: RED, color: INK }}>Text your guy ↗</a>
             <a href="tel:" className="rounded-full px-5 py-3 text-sm font-bold" style={{ background: INK, color: "#fff" }}>Call your guy ↗</a>
           </div>
+          {last && (
+            <p className="mt-3 line-clamp-2 max-w-full text-[12px]" style={{ color: MUTED }}>
+              Last {last.channel === "voice" || last.channel === "call" ? "call" : String(last.channel || "text").toUpperCase()}: “{last.body}”
+            </p>
+          )}
         </div>
       </div>
       <div className="rounded-[24px] p-4" style={{ background: ALT }}>

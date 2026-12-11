@@ -245,3 +245,18 @@ export async function runPipelineFor(base44, businessId) {
 export function startPipelineInBackground(base44, businessId) {
   waitUntil(runPipelineFor(base44, businessId));
 }
+
+// A mid-call "here's my website": rescan the presence, then rerun the baseline
+// visibility check. Runs after the tool response, so the guy can answer straight away.
+export function startScanInBackground(base44, businessId) {
+  waitUntil(
+    (async () => {
+      try {
+        await scanPresence(base44, businessId);
+        await checkVisibility(base44, businessId, "baseline");
+      } catch {
+        // The call already got its answer; a failed rescan must not surface there.
+      }
+    })(),
+  );
+}
