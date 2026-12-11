@@ -15,8 +15,6 @@ function CrewHome() {
     <GuyFront
       primaryHref={workspace || "#guy-start"}
       primaryLabel={workspace ? "Explore the workspace" : "Get started"}
-      exampleHref={example}
-      ownerHref={workspace}
     >
       <p>
         See how a call becomes a draft, an approved local answer, and a page

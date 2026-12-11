@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
 function CrewHome() {
   return (
     <GuyFront
-      primaryHref="/workspace"
+      primaryHref="/owner"
       primaryLabel="Explore the workspace"
       footer={
         <>
@@ -22,7 +22,7 @@ function CrewHome() {
         ready for your own domain.
       </p>
       <div className="gf-actions">
-        <a className="gf-pill" href="/workspace">
+        <a className="gf-pill" href="/owner">
           Open demo workspace ↗
         </a>
         <a className="gf-text" href="/mt">
