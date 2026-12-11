@@ -50,7 +50,7 @@ function BoardPage() {
       <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(250,250,247,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3">
           <div className="flex items-center gap-3">
-            <img src="/brand/mark.svg" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <img src="/brand/logo.png" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
             <span className="text-lg font-bold tracking-tight">My Guy</span>
           </div>
           <div className="text-right">

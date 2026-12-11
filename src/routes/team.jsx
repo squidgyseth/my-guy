@@ -196,16 +196,7 @@ function isStudioKickoff(f) {
 }
 
 function Logo() {
-  const dots = [];
-  for (let i = 0; i < 9; i++) dots.push(<circle key={`t${i}`} cx={5 + i * 10} cy="5" r="3.6" fill={i % 2 ? INK : RED} />);
-  [[25, 35, 5, RED], [65, 35, 5, RED], [15, 55, 3.6, INK], [75, 55, 3.6, INK], [25, 65, 3.6, INK], [35, 65, 3.6, INK], [45, 65, 3.6, INK], [55, 65, 3.6, INK], [65, 65, 3.6, INK]].forEach(([x, y, r, c], i) =>
-    dots.push(<circle key={`f${i}`} cx={x} cy={y} r={r} fill={c} />),
-  );
-  return (
-    <svg width="44" height="44" viewBox="0 0 90 90" role="img" aria-label="My Guy">
-      {dots}
-    </svg>
-  );
+  return <img src="/brand/logo.png" alt="My Guy" width="48" height="48" style={{ objectFit: "contain" }} />;
 }
 
 function Stat({ value, label }) {

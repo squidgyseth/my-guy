@@ -131,7 +131,7 @@ export function GuyFront({
     <div className="guy-front gf-call" id="guy-top">
       <header className="gf-nav gf-pad">
         <a className="gf-wordmark" href="#guy-top">
-          <img src="/brand/mark.svg" alt="" />
+          <img src="/brand/logo.png" alt="" />
           My Guy
         </a>
         <nav aria-label="My Guy navigation">
