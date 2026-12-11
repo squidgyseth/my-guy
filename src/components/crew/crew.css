@@ -1,0 +1,247 @@
+.guy-front {
+  --ink: #0b0b0b;
+  --paper: #fafaf7;
+  --muted: #4b4b48;
+  --line: #d8d8cf;
+  --red: #ff4a1c;
+  --type: Geist, Inter, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--type);
+  min-width: 0;
+}
+.guy-front * {
+  box-sizing: border-box;
+}
+.guy-front :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.guy-front :is(h1, h2, h3) {
+  font-family: var(--type);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+.gf-pad {
+  padding-inline: clamp(20px, 5vw, 88px);
+}
+.guy-front .gf-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.gf-nav nav,
+.gf-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  flex-wrap: wrap;
+}
+.guy-front a {
+  color: inherit;
+  text-decoration: none;
+}
+.gf-nav a:not(.gf-pill):hover,
+.gf-text:hover {
+  text-decoration: underline;
+}
+.gf-nav nav > a:not(.gf-pill),
+.gf-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+.guy-front .gf-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+}
+.gf-wordmark img {
+  width: 25px;
+  height: 29px;
+}
+.guy-front .gf-pill {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 14px/1.5 var(--type);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  border: 0;
+}
+.gf-pill:hover {
+  filter: brightness(1.2);
+}
+.guy-front .gf-eyebrow,
+.gf-hero-portrait figcaption,
+.gf-nav footer {
+  font: 600 11px/1.45 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.guy-front :is(button, a):focus-visible {
+  outline: 3px solid #3073db;
+  outline-offset: 3px;
+}
+.gf-actions {
+  margin-top: 25px;
+}
+.gf-call-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(24px, 5vw, 95px);
+  align-items: center;
+  padding-block: clamp(32px, 5vw, 78px);
+}
+.gf-call h1 {
+  font-size: clamp(60px, 6.8vw, 110px);
+}
+.gf-call h1 {
+  margin: 17px 0 20px;
+}
+.gf-call h1 span {
+  color: var(--red);
+}
+.gf-lead {
+  font-size: clamp(16px, 1.4vw, 22px);
+  max-width: 43ch;
+  color: var(--muted);
+}
+.gf-call-hero .gf-pill {
+  background: var(--red);
+  color: var(--ink);
+}
+.gf-hero-portrait {
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.gf-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.18;
+  object-fit: contain;
+  background: white;
+}
+.gf-hero-portrait figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.gf-hero-portrait figcaption span {
+  font-weight: 400;
+}
+.gf-roster {
+  background: #f1f0e9;
+  padding-block: 40px 56px;
+}
+.guy-front .gf-roster h2,
+.gf-start h2 {
+  font-size: clamp(33px, 4vw, 64px);
+  margin: 9px 0 20px;
+}
+.gf-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.gf-cards article {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--tint);
+  padding: 14px;
+}
+.gf-cards img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.gf-cards h3 {
+  font-size: clamp(18px, 1.6vw, 26px);
+  margin: 10px 0 7px;
+}
+.gf-cards p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.gf-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(20px, 8vw, 160px);
+  padding-block: clamp(38px, 6vw, 86px);
+  align-items: start;
+  border-block: 1px solid var(--line);
+}
+.gf-start > div > p:not(.gf-eyebrow) {
+  max-width: 42ch;
+}
+.gf-start-content {
+  max-width: 630px;
+}
+.guy-front footer.gf-nav {
+  font-size: 13px;
+}
+.gf-nav footer a,
+.gf-nav footer span {
+  margin-left: 10px;
+}
+.guy-front footer a + a {
+  margin-left: 16px;
+}
+@media (max-width: 760px) {
+  .gf-call-hero,
+  .gf-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guy-front .gf-nav {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+  .gf-nav nav {
+    gap: 12px;
+  }
+  .gf-nav nav > a:not(.gf-pill) {
+    font-size: 12px;
+  }
+  .gf-nav .gf-pill {
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+  .gf-call h1 {
+    font-size: clamp(49px, 11.7vw, 80px);
+  }
+  .gf-film {
+    height: clamp(210px, 60vw, 360px);
+  }
+  .gf-roster {
+    padding-block: 30px;
+  }
+  .gf-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gf-cards h3 {
+    line-height: 1.12;
+  }
+  .gf-start {
+    gap: 15px;
+  }
+  .gf-start h2 {
+    margin-bottom: 12px;
+  }
+}
