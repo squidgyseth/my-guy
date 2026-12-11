@@ -6,6 +6,9 @@ import { openaiCompatibleText } from "@tanstack/ai-openai/compatible";
 // calls, which refuses a visitor's token, so authenticate the caller first.
 // "automatic" lets the platform pick the model; named models cost more credits.
 export const gatewayModel = (base44, model = "automatic") => {
-  const { baseURL, token, headers } = base44.asServiceRole.aiGateway.connection();
+  // A visitor client carries its own service-role handle; a service-role client
+  // is already the one we want, so it is used as it is.
+  const client = base44.asServiceRole || base44;
+  const { baseURL, token, headers } = client.aiGateway.connection();
   return openaiCompatibleText(model, { name: "base44", baseURL, apiKey: token, defaultHeaders: headers });
 };
