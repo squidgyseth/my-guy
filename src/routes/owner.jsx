@@ -15,6 +15,7 @@ import getBoardItems from "@/components/owner-board/BoardGrid";
 import ResetDemoButton from "@/components/admin/ResetDemoButton";
 import { getBoardData } from "@/lib/board-fns";
 import { buildOwnerBoard } from "@/lib/owner-board-live";
+import { ownerBoardData } from "@/lib/owner-board-data";
 import { useAuth } from "@/lib/AuthContext";
 
 export const Route = createFileRoute("/owner")({
@@ -32,14 +33,16 @@ export const Route = createFileRoute("/owner")({
 function OwnerBoard() {
   const { user } = useAuth();
   const fetchBoard = useServerFn(getBoardData);
-  const { data: live } = useQuery({ queryKey: ["board"], queryFn: () => fetchBoard(), refetchInterval: 3000 });
+  const { data: live, isError } = useQuery({ queryKey: ["board"], queryFn: () => fetchBoard(), refetchInterval: 3000, retry: 1 });
+  // No backend reachable (e.g. a local preview): show the recorded M&T run instead of spinning.
+  const offline = !live && isError;
 
   const [filter, setFilter] = useState("all");
   const [draft, setDraft] = useState("");
   const [sent, setSent] = useState([]);
   const composerRef = useRef(null);
 
-  const board = useMemo(() => buildOwnerBoard(live), [live]);
+  const board = useMemo(() => (offline ? ownerBoardData() : buildOwnerBoard(live)), [live, offline]);
 
   const send = (text) => {
     const body = text.trim();
@@ -75,7 +78,7 @@ function OwnerBoard() {
     <div className="owner-board min-h-screen">
       {header}
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-36 sm:px-6">
-        {live ? (
+        {live || offline ? (
           <>
             <GuyHero
               business={board.business}
