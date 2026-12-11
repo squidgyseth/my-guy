@@ -10,6 +10,22 @@ import BentoBoard from "@/components/owner-board/BentoBoard";
 import FloatingMascot from "@/components/owner-board/FloatingMascot";
 import getBoardItems from "@/components/owner-board/BoardGrid";
 import { ownerBoardData } from "@/lib/owner-board-data";
+import snap from "@/lib/agent-room-snapshot.json";
+import { PressCard, SiteBuiltCard, GeoCard, CarouselCard, ClipCard, AnswerPagesCard } from "@/components/owner-board/cards/StudioCards";
+
+const STUDIO_ITEMS = [
+  { key: "site-built", span: "half", cats: ["seo"], node: <SiteBuiltCard /> },
+  { key: "press", span: "half", cats: ["local"], node: <PressCard /> },
+  { key: "carousel", span: "half", cats: ["content"], node: <CarouselCard /> },
+  { key: "clip", span: "half", cats: ["content"], node: <ClipCard /> },
+  { key: "pages-content", span: "half", cats: ["content", "ai"], node: <AnswerPagesCard pages={snap.pages || []} /> },
+  { key: "geo", span: "half", cats: ["ai"], node: <GeoCard /> },
+];
+
+function withStudio(items) {
+  const at = items.findIndex((i) => i.key === "competitors") + 1;
+  return [...items.slice(0, at), ...STUDIO_ITEMS, ...items.slice(at)];
+}
 
 export const Route = createFileRoute("/owner")({
   ssr: false,
@@ -52,7 +68,7 @@ function OwnerBoard() {
         <FilterChips value={filter} onChange={setFilter} />
         <div className="mt-3">
           <BentoBoard
-            items={getBoardItems({ data: board, onRecheck: () => toast("No change yet. The engines cache answers for a day."), rechecking: false, thread })}
+            items={withStudio(getBoardItems({ data: board, onRecheck: () => toast("No change yet. The engines cache answers for a day."), rechecking: false, thread }))}
             filter={filter}
           />
         </div>

@@ -11,6 +11,8 @@ const SPAN = {
   fresh: "col-span-12 sm:col-span-6 lg:col-span-3",
   crew: "col-span-12 lg:col-span-7",
   full: "col-span-12",
+  half: "col-span-12 lg:col-span-6 lg:row-span-2",
+  third: "col-span-12 lg:col-span-4 lg:row-span-2",
 };
 
 export default function BentoBoard({ items, filter = "all" }) {
