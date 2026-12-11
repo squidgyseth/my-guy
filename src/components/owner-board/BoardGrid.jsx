@@ -13,7 +13,6 @@ import snap from "@/lib/agent-room-snapshot.json";
 
 // What the Studio made (owner: Mars): one card per service, real data.
 const STUDIO_ITEMS = [
-  { key: "site-built", span: "half", cats: ["seo"], node: <SiteBuiltCard /> },
   { key: "press", span: "half", cats: ["press"], node: <PressCard /> },
   { key: "carousel", span: "half", cats: ["content"], node: <CarouselCard /> },
   { key: "clip", span: "half", cats: ["content"], node: <ClipCard /> },
@@ -55,6 +54,12 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       span: "rivals",
       cats: ["ai"],
       node: <CompetitorCard competitors={data.competitors} />,
+    },
+    {
+      key: "site-built",
+      span: "half",
+      cats: ["seo"],
+      node: <SiteBuiltCard domain={data.business.domain} name={data.business.name} />,
     },
     ...STUDIO_ITEMS,
     {
