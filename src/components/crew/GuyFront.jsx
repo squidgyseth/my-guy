@@ -1,5 +1,4 @@
 import "./crew.css";
-import { SiteNav } from "@/components/crew/SiteNav";
 
 const crew = [
   {
@@ -121,7 +120,6 @@ export function GuyFront({
           <img src="/brand/logo.png" alt="" />
           My Guy
         </a>
-        <SiteNav crewHref="#guy-crew" />
       </header>
       <main>
         <CrewCall primary={primary} />

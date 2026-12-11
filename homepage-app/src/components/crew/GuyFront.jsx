@@ -99,8 +99,6 @@ export function GuyFront({
   children,
   primaryHref = "#guy-start",
   primaryLabel = "Get my guy",
-  exampleHref,
-  ownerHref,
   footer,
 }) {
   const primary = (
@@ -115,12 +113,6 @@ export function GuyFront({
           <img src="/brand/mark.svg" alt="" />
           My Guy
         </a>
-        <nav aria-label="My Guy navigation">
-          {exampleHref && <a href={exampleHref}>M&amp;T example</a>}
-          {ownerHref && <a href={ownerHref}>Workspace</a>}
-          <a href="#guy-crew">The crew</a>
-          {primary}
-        </nav>
       </header>
       <main>
         <CrewCall primary={primary} />
