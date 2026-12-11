@@ -12,6 +12,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { getAgentRoom } from "@/lib/agent-room-fns";
 import { buildSite } from "@/lib/site-builder-fns";
+import { renderVideo } from "@/lib/video-editor-fns";
 
 export const Route = createFileRoute("/team")({
   ssr: false,
@@ -47,10 +48,12 @@ const CREW = {
   site: { name: "Site builder", handle: "@site", img: "site", fallback: "video", anim: null, tint: "#F3E6D8", accent: "#8B5A2B", job: "Turns the message into a one-page site, built on Base44." },
   geo: { name: "GEO engineer", handle: "@geo", img: "geo", fallback: "intake", anim: null, tint: "#DCE4FF", accent: "#1E3A8A", job: "Schema, llms.txt, AI crawlers, the 5 places AI must find them." },
   press: { name: "Press agent", handle: "@press", img: "press", anim: "press", tint: "#D6F3F1", accent: "#0F9D8A", job: "Local press and guides: the angle, the list, the pitches." },
+  carousel: { name: "Carousel maker", handle: "@carousel", img: "copywriter", anim: null, tint: "#F6DCC6", accent: "#D9773A", job: "Swipeable carousels for Instagram: one hook, one idea per slide, real photos. Renders at /carousel." },
+  video: { name: "Video editor", handle: "@video", img: "video", anim: null, tint: "#FFE1E7", accent: "#E11D48", job: "Cuts the owner's phone video into a 15-30 s vertical clip, captions in his own words." },
   human: { name: "My Guy app", handle: "@myguy", img: "guy", anim: "mascot", tint: "#FFF1B8", accent: RED, job: "" },
 };
 const BRAIN = ["monitor", "strategist", "copywriter", "critic"];
-const STUDIO = ["site", "geo", "press"];
+const STUDIO = ["site", "geo", "press", "carousel", "video"];
 
 function nyTime(iso) {
   return iso ? new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : "";
@@ -113,6 +116,7 @@ function TeamTalkPage() {
           <Stat value={handoffs} label="HAND-OFFS" />
           <Stat value={verdicts.length} label="CRITIC VERDICTS" />
           <BuildSiteButton />
+          <RenderVideoButton />
           <button
             type="button"
             onClick={() => {
@@ -423,4 +427,33 @@ function Outcome({ verdicts, studioOn }) {
 
 function clip(text) {
   return text.length > 230 ? `${text.slice(0, 230).replace(/\s+\S*$/, "")}…` : text;
+}
+
+// The Video Editor's EDL, rendered by the ffmpeg server on capServ.
+function RenderVideoButton() {
+  const run = useServerFn(renderVideo);
+  const [state, setState] = useState({ busy: false, result: null });
+  if (state.result?.ok) {
+    return (
+      <a href={state.result.url} target="_blank" rel="noreferrer" style={{ background: "#7ED957", color: INK }} className="rounded-full px-5 py-2.5 text-sm font-semibold">
+        ✓ Clip rendered ({state.result.seconds} s) →
+      </a>
+    );
+  }
+  return (
+    <button
+      type="button"
+      disabled={state.busy}
+      title={state.result?.reason || "Render the Video Editor's latest edit"}
+      onClick={async () => {
+        setState({ busy: true, result: null });
+        const result = await run().catch((e) => ({ ok: false, reason: String(e) }));
+        setState({ busy: false, result });
+      }}
+      style={{ background: RED, color: "#FFFFFF", opacity: state.busy ? 0.6 : 1 }}
+      className="rounded-full px-5 py-2.5 text-sm font-semibold"
+    >
+      {state.busy ? "Rendering the clip…" : state.result ? "Retry: render the clip" : "@video → render the clip"}
+    </button>
+  );
 }
