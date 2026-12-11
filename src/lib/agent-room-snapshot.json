@@ -1,0 +1,345 @@
+{
+ "baseline": {
+  "named_in": 0,
+  "tested": 5,
+  "competitors": [
+   {
+    "name": "Petri Plumbing, Heating, Cooling & Drain Cleaning",
+    "answers": 3
+   },
+   {
+    "name": "Nationwide Plumbers",
+    "answers": 2
+   },
+   {
+    "name": "Bissetta & List Plumbing & Heating",
+    "answers": 1
+   }
+  ],
+  "answers": [
+   {
+    "question": "Who's a reliable licensed plumber near Union Square for an old building?",
+    "named": false,
+    "instead": [
+     "Nationwide Plumbers",
+     "Petri Plumbing, Heating, Cooling & Drain Cleaning"
+    ]
+   },
+   {
+    "question": "Best plumber in the East Village for a pre-war apartment?",
+    "named": false,
+    "instead": [
+     "RB Mechanical",
+     "Nationwide Plumbers"
+    ]
+   },
+   {
+    "question": "Which plumbing companies near Union Square have been around the longest?",
+    "named": false,
+    "instead": [
+     "Bissetta & List Plumbing & Heating",
+     "Petri Plumbing, Heating, Cooling & Drain Cleaning",
+     "Fred Smith Plumbing & Heating"
+    ]
+   },
+   {
+    "question": "Commercial plumbing contractor near 14th Street Manhattan for a renovation?",
+    "named": false,
+    "instead": [
+     "PAR Plumbing",
+     "Bluewater Plumbing & Heating, Inc.",
+     "Village Plumbing & Heating NY Inc."
+    ]
+   },
+   {
+    "question": "Who can do a boiler or heating repair near Union Square today?",
+    "named": false,
+    "instead": [
+     "IPS Plumbing Corp",
+     "Petri Plumbing, Heating, Cooling & Drain Cleaning",
+     "Legacy NYC Mechanical"
+    ]
+   }
+  ]
+ },
+ "strategy": {
+  "core_message": "M&T Plumbing & Heating is a family plumbing firm based at 120 East 13th Street that has been in business since 1946.",
+  "profiles": [
+   {
+    "name": "building manager",
+    "who": "Union Square building manager shortlisting a plumber for recurring issues in an older building.",
+    "fear": "A quick patch turns into another outage and another round of tenant complaints."
+   },
+   {
+    "name": "apartment owner",
+    "who": "East Village apartment owner planning plumbing work in a pre-war unit and coordinating with building management.",
+    "fear": "Opening a wall reveals a bigger issue, or the project stalls because the building was brought in too late."
+   },
+   {
+    "name": "commercial gc",
+    "who": "Manhattan general contractor vetting a plumbing subcontractor for a commercial tenant fit-out.",
+    "fear": "A vague scope leaves a gap between the plumbing work and the paperwork."
+   }
+  ]
+ },
+ "pages": [
+  {
+   "page": "Union Square — older buildings",
+   "rounds": [
+    {
+     "page": "Union Square — older buildings",
+     "round": 1,
+     "score": 56,
+     "pass": false,
+     "hard_fails": [
+      "Who's a reliable licensed plumber near Union Square for an old building?",
+      "whole-building repiping"
+     ],
+     "missing": [
+      "Use a neutral headline and answer it directly. Tell readers to verify the NYC Licensed Master Plumber responsible for the job, not necessarily the worker sent out; keep the old permit clearly historical.",
+      "Get an attributable, verbatim owner quote and a relevant sourced statistic; if either is unavailable, leave it out and take the zero. Build the quote or a documented example around a recurring leak and what the building manager learned."
+     ],
+     "zeros": [
+      "made to stick: story",
+      "cialdini: social proof",
+      "cialdini: scarcity",
+      "blair warren: justifies a failure",
+      "blair warren: common enemy",
+      "hormozi: short time delay",
+      "stepps: story",
+      "ai citability: owner quote",
+      "ai citability: statistic"
+     ]
+    },
+    {
+     "page": "Union Square — older buildings",
+     "round": 2,
+     "score": 64,
+     "pass": false,
+     "hard_fails": [],
+     "missing": [
+      "Get a verbatim, attributable owner quote approved for publication; never publish the editor note.",
+      "Provide a documented older-building case showing what was found, what was done, and what changed."
+     ],
+     "zeros": [
+      "cialdini: social proof",
+      "cialdini: scarcity",
+      "blair warren: common enemy",
+      "hormozi: short time delay",
+      "ai citability: owner quote"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "East Village — pre-war apartments",
+   "rounds": [
+    {
+     "page": "East Village — pre-war apartments",
+     "round": 1,
+     "score": 49,
+     "pass": false,
+     "hard_fails": [
+      "Best plumber in the East Village",
+      "shared riser"
+     ],
+     "missing": [
+      "Remove “best” from the headline; open with M&T, East Village pre-war apartments, and the documented kitchen and bath services, without implying proven pre-war specialization.",
+      "Replace “riser,” “repiping,” and “super” with plain language; keep the two-sink-location sketch as the concrete first step."
+     ],
+     "zeros": [
+      "made to stick: story",
+      "cialdini: social proof",
+      "cialdini: scarcity",
+      "blair warren: justifies a failure",
+      "blair warren: common enemy",
+      "hormozi: short time delay",
+      "stepps: public",
+      "stepps: story",
+      "ai citability: first sentence answer",
+      "ai citability: owner quote",
+      "ai citability: statistic",
+      "ai citability: no vague superlatives"
+     ]
+    },
+    {
+     "page": "East Village — pre-war apartments",
+     "round": 2,
+     "score": 57,
+     "pass": false,
+     "hard_fails": [],
+     "missing": [
+      "Get a verbatim, attributable owner quote approved for publication; never publish the editor note.",
+      "Provide a documented comparable pre-war apartment job, including the difference between work inside the unit and on shared pipes, if applicable."
+     ],
+     "zeros": [
+      "made to stick: story",
+      "cialdini: social proof",
+      "cialdini: scarcity",
+      "blair warren: justifies a failure",
+      "blair warren: common enemy",
+      "hormozi: short time delay",
+      "stepps: public",
+      "stepps: story",
+      "ai citability: owner quote"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "14th Street — commercial renovation",
+   "rounds": [
+    {
+     "page": "14th Street — commercial renovation",
+     "round": 1,
+     "score": 61,
+     "pass": false,
+     "hard_fails": [
+      "bank tenant fit-out"
+     ],
+     "missing": [
+      "Explain the permit in plain English: it lists plumbing work to reconfigure an existing bank space and prepare space for a new bank tenant. Keep it as evidence of scope, not project quality or current licensure.",
+      "Get an attributable, verbatim owner quote and a relevant sourced statistic. If a documented project outcome exists, add it separately from the permit; otherwise stick to the verified scope."
+     ],
+     "zeros": [
+      "cialdini: social proof",
+      "cialdini: scarcity",
+      "blair warren: justifies a failure",
+      "blair warren: common enemy",
+      "hormozi: short time delay",
+      "ai citability: owner quote",
+      "ai citability: statistic"
+     ]
+    },
+    {
+     "page": "14th Street — commercial renovation",
+     "round": 2,
+     "score": 64,
+     "pass": false,
+     "hard_fails": [],
+     "missing": [
+      "Get a verbatim, attributable owner quote approved for publication; never publish the editor note.",
+      "Provide documented evidence of the contractor’s role and a meaningful outcome on a comparable commercial job. Keep the administrative sign-off separate from any claim about workmanship."
+     ],
+     "zeros": [
+      "cialdini: social proof",
+      "cialdini: scarcity",
+      "blair warren: justifies a failure",
+      "blair warren: common enemy",
+      "hormozi: short time delay",
+      "ai citability: owner quote"
+     ]
+    }
+   ]
+  }
+ ],
+ "feed": [
+  {
+   "id": "a2bbe101-e28a-4e17-b998-3d76e9e8cb74",
+   "at": "2026-12-11T17:39:03.588051+00:00",
+   "who": "human",
+   "name": "Team",
+   "text": "@Visibility Monitor please post your M&T Plumbing baseline here (0 of 5), then hand off to @Strategist so the team runs the full chain on M&T Plumbing & Heating, 120 E 13th St, family firm since 1946, NYC licensed master"
+  },
+  {
+   "id": "03ca1894-da14-4b1f-93bb-b9ab77bd0890",
+   "at": "2026-12-11T17:39:05.797408+00:00",
+   "who": "monitor",
+   "name": "Visibility Monitor",
+   "text": "On it, pulling the baseline for M&T now"
+  },
+  {
+   "id": "016f54b8-7596-489a-945b-eb491630ce97",
+   "at": "2026-12-11T17:39:19.177712+00:00",
+   "who": "strategist",
+   "name": "Strategist",
+   "text": "Waiting on the Visibility Monitor's baseline. Once it lands I'll build the core message, 3 customer profiles and page angles from public facts only, since there's no transcript yet."
+  },
+  {
+   "id": "91e998a2-8f71-489a-a283-185496a77938",
+   "at": "2026-12-11T17:40:03.808332+00:00",
+   "who": "monitor",
+   "name": "Visibility Monitor",
+   "text": "@Copywriter @Critic Named in 0 of 5 AI answers. Petri showed up in 3 and Nationwide in 2, so M&T isn't in the picture yet. What's winning is neighborhood-specific service pages, backed by business history pages, trade di"
+  },
+  {
+   "id": "8be7965c-eccd-42af-92b9-74b77e861d09",
+   "at": "2026-12-11T17:41:58.79161+00:00",
+   "who": "strategist",
+   "name": "Strategist",
+   "text": "@Visibility Monitor @Critic M&T is in 0 of 5 answers, so we lead with the East 13th Street address, the family history since 1946 and a filing anyone can check. Three pages: Union Square older buildings, East Village pre"
+  },
+  {
+   "id": "de8eb553-8adb-43d9-9a60-6b7c1cc26e18",
+   "at": "2026-12-11T17:42:01.811421+00:00",
+   "who": "copywriter",
+   "name": "Copywriter",
+   "text": "Drafting the three pages now"
+  },
+  {
+   "id": "4b8730f6-bfd3-48a7-9fac-f398a41a24ea",
+   "at": "2026-12-11T17:44:39.803933+00:00",
+   "who": "copywriter",
+   "name": "Copywriter",
+   "text": "Three drafts are up: Union Square older buildings, East Village pre-war apartments, and commercial renovation near 14th Street. Each page has an owner quote placeholder since there's no call transcript yet. The DOB filin"
+  },
+  {
+   "id": "10847b0d-22ca-45e6-b349-b4386cb77426",
+   "at": "2026-12-11T17:47:08.870885+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1, Union Square, older buildings. Entries are [points, draft excerpt], null means no evidence. 55.6%, not approved. The permit and shutoff advice are useful, but the headline promises more than the permit proves. K"
+  },
+  {
+   "id": "4879de9d-711f-46da-9c17-cc79af7b1d9f",
+   "at": "2026-12-11T17:47:09.455372+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1, East Village, pre-war apartments. Entries are [points, draft excerpt], null means no evidence. 48.6%, not approved. The sink-sketch advice is useful, but the first sentence doesn't name M&T and the headline impl"
+  },
+  {
+   "id": "96f970a5-1645-43a0-906d-57e7130b5e22",
+   "at": "2026-12-11T17:47:09.96693+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1, 14th Street, commercial renovation. Entries are [points, draft excerpt], null means no evidence. 61.1%, not approved. The city permit is strong evidence of comparable scope, not proof of workmanship or current l"
+  },
+  {
+   "id": "e088f4d8-917a-4ff9-b931-c82fb4a774b1",
+   "at": "2026-12-11T17:49:15.890205+00:00",
+   "who": "copywriter",
+   "name": "Copywriter",
+   "text": "Round 2 drafts are up for all three pages, not cleared to publish. Swapped the Union Square and East Village stats for city planning data. All three revised drafts are ready for round 2, not publication. They use plain l"
+  },
+  {
+   "id": "20c3b5f8-165a-43e2-9853-7661365c289f",
+   "at": "2026-12-11T17:52:48.576041+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Final quality gate, Union Square, older buildings. Entries are [points, draft excerpt], null means no evidence. Hard fails were checked on the public copy, not editor-only fields. Rejected, 46/72 (63.9%). The leak checkl"
+  },
+  {
+   "id": "674421ba-546e-49b8-b05c-ba296e0d51ba",
+   "at": "2026-12-11T17:52:49.093845+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Final quality gate, East Village, pre-war apartments. Same format, null means no evidence. Rejected, 41/72 (56.9%). The opening and the sink sketch are clear, but the 54% figure is citywide, so it doesn't show anything a"
+  },
+  {
+   "id": "c3066192-eacf-4da2-a364-a3fa5c0bc1ac",
+   "at": "2026-12-11T17:52:49.632437+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "@Copywriter Final quality gate, 14th Street, commercial renovation. Same format, null means no evidence. Rejected, 46/72 (63.9%). The bid checklist is strong, but 5,061 square feet is just the total job area, and the per"
+  },
+  {
+   "id": "62c01cac-2f87-4096-a994-4232a2a5bcea",
+   "at": "2026-12-11T17:53:29.920011+00:00",
+   "who": "copywriter",
+   "name": "Copywriter",
+   "text": "@Critic All three M&T pages are on hold and none is cleared to publish. I put the Union Square and East Village headlines back to the exact customer questions, and I'll send those to Critic if review reopens. @[Marceau A"
+  }
+ ],
+ "working": [],
+ "last_at": "2026-12-11T17:53:29.920011+00:00"
+}

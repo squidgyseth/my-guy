@@ -6,6 +6,8 @@
 // REST docs: https://joinoasis.com/docs/api
 
 import { secrets } from "base44:runtime";
+import { shapeRoom } from "@/lib/agent-room";
+import snapshot from "@/lib/agent-room-snapshot.json";
 
 const BASE = "https://api.joinoasis.com/api/v1";
 
@@ -18,9 +20,13 @@ export const OASIS_TEAM = {
 };
 
 function config() {
-  const apiKey = secrets.get("OASIS_API_KEY");
-  const roomId = secrets.get("OASIS_ROOM_ID");
-  return apiKey && roomId ? { apiKey, roomId } : null;
+  try {
+    const apiKey = secrets.get("OASIS_API_KEY");
+    const roomId = secrets.get("OASIS_ROOM_ID");
+    return apiKey && roomId ? { apiKey, roomId } : null;
+  } catch {
+    return null;
+  }
 }
 
 // Posts a message in the business's Oasis room and wakes the mentioned teammates.
@@ -85,3 +91,30 @@ export const oasisBrief = {
       idempotencyKey: `page-${business.id}-${page.slug}-${report.score}`,
     }),
 };
+
+// Whole room for the Agent Room screen: main timeline plus every thread, shaped.
+// Falls back to the recorded M&T run (12:39 to 12:53, 11 Dec) if Oasis can't be reached.
+export async function readAgentRoom() {
+  const cfg = config();
+  if (cfg) {
+    try {
+      const headers = { "X-API-Key": cfg.apiKey };
+      const res = await fetch(`${BASE}/rooms/${cfg.roomId}/messages?limit=50`, { headers });
+      if (res.ok) {
+        const main = await res.json();
+        const roots = (main.messages || []).filter((m) => m.reply_count > 0);
+        const threads = {};
+        await Promise.all(
+          roots.map(async (m) => {
+            const r = await fetch(`${BASE}/rooms/${cfg.roomId}/threads/${m.id}`, { headers });
+            if (r.ok) threads[m.id] = (await r.json()).replies?.messages || [];
+          }),
+        );
+        return { live: true, room_id: cfg.roomId, ...shapeRoom(main.messages, threads, main.thinking_agent_ids || []) };
+      }
+    } catch {
+      // fall through to the recording
+    }
+  }
+  return { live: false, room_id: "69c06694-b370-496e-828e-2a34f7657060", ...snapshot };
+}
