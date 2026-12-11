@@ -1,13 +1,13 @@
-// Agent Room (owner: Mars). The demo screen: the Oasis back office working on one
-// business, drawn instead of read. Live from the Oasis room when OASIS_API_KEY is set,
-// otherwise the recorded M&T run. Open /room on the projector.
-// Design: same brand sheet as /team (Geist, ink/paper, red for scores and the call to
-// act only, plush crew in /public/crew and /public/anim).
-import { useState } from "react";
+// Agent Room (owner: Mars). The demo screen: the My Guy crew working inside Oasis,
+// drawn like the real Oasis room (chat list, # mt-plumbing, members panel). Replays the
+// real room message by message: live from Oasis when OASIS_API_KEY is set, otherwise
+// the recorded M&T run of Dec 11. New live messages join the end. Open /room on the
+// projector.
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { getAgentRoom } from "@/lib/agent-room-fns";
 import { SiteNav } from "@/components/crew/SiteNav";
 
@@ -20,494 +20,458 @@ export const Route = createFileRoute("/room")({
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
     ],
   }),
-  component: AgentRoomPage,
+  component: OasisRoomPage,
 });
 
-const INK = "#0B0B0B";
-const PAPER = "#FAFAF7";
-const LINE = "#E2E2DC";
-const MUTED = "#6B6B66";
-const RED = "#FF4A1C";
-const GREEN = "#7ED957";
-const SANS = "Geist, Inter, system-ui, sans-serif";
-const MONO = "'Geist Mono', ui-monospace, monospace";
+// Oasis's own look, read off the real room: grey canvas, white panes, grey bubbles,
+// blue mentions, green presence dots.
+const C = {
+  canvas: "#EEF0F2",
+  pane: "#FFFFFF",
+  rail: "#F4F5F7",
+  line: "#E6E8EB",
+  bubble: "#F1F2F4",
+  text: "#1D1F23",
+  muted: "#8A9099",
+  mention: "#2563EB",
+  online: "#22C55E",
+  red: "#FF4A1C",
+  green: "#15803D",
+};
+const FONT = "Inter, system-ui, -apple-system, sans-serif";
 
-const PASS = 70;
+const STEP_MS = 2300;
+const TYPING_MS = 1000;
 
 const CREW = {
-  monitor: { name: "Visibility monitor", handle: "@visibility", img: "auditor", anim: "auditor", tint: "#DCE8FF", accent: "#2F5BFF", job: "Asks AI what customers ask" },
-  strategist: { name: "The strategist", handle: "@strategist", img: "strategist", anim: "strategist", tint: "#FFE0F1", accent: "#FF7AC6", job: "Decides what to say, to whom" },
-  copywriter: { name: "The copywriter", handle: "@copywriter", img: "copywriter", anim: "copywriter", tint: "#EDE3FF", accent: "#7C5CFF", job: "Writes pages AI can quote" },
-  critic: { name: "The critic", handle: "@critic", img: "critic", anim: "critic", tint: "#E2E2DC", accent: INK, job: "Blocks anything unproven" },
-  site: { name: "Site builder", handle: "@site", img: "site", fallback: "video", anim: null, tint: "#F3E6D8", accent: "#8B5A2B", job: "Builds the site on Base44" },
-  geo: { name: "GEO engineer", handle: "@geo", img: "geo", fallback: "intake", anim: null, tint: "#DCE4FF", accent: "#1E3A8A", job: "Makes AI find and cite them" },
-  press: { name: "Press agent", handle: "@press", img: "press", anim: "press", tint: "#D6F3F1", accent: "#0F9D8A", job: "Gets local press to mention them" },
-  carousel: { name: "Carousel maker", handle: "@carousel", img: "copywriter", anim: null, tint: "#F6DCC6", accent: "#D9773A", job: "Turns the message into carousels" },
-  video: { name: "Video editor", handle: "@video", img: "video", anim: null, tint: "#FFE1E7", accent: "#E11D48", job: "Cuts the owner's video into a clip" },
-  human: { name: "My Guy app", handle: "@myguy", img: "guy", anim: "mascot", tint: "#FFF1B8", accent: RED, job: "" },
+  monitor: { name: "Visibility Monitor", img: "auditor", anim: "auditor" },
+  strategist: { name: "Strategist", img: "strategist", anim: "strategist" },
+  copywriter: { name: "Copywriter", img: "copywriter", anim: "copywriter" },
+  critic: { name: "Critic", img: "critic", anim: "critic" },
+  site: { name: "Site Builder", img: "site", fallback: "video" },
+  geo: { name: "GEO Engineer", img: "geo", fallback: "intake" },
+  press: { name: "Press Agent", img: "press", anim: "press" },
+  video: { name: "Video Editor", img: "video" },
+  carousel: { name: "Carousel Maker", img: "copywriter" },
+  human: { name: "My Guy app", img: "guy", anim: "mascot" },
 };
-const BRAIN = ["monitor", "strategist", "copywriter", "critic"];
+const TEAMMATES = ["monitor", "strategist", "copywriter", "critic", "site", "geo", "press", "video", "carousel"];
 
-// Criteria the Critic scored 0, in owner language, most telling first.
-const MISSING = [
-  ["ai citability: owner quote", "The owner's own words"],
-  ["made to stick: story", "A real job, start to finish"],
-  ["cialdini: social proof", "Customers vouching for them"],
-  ["ai citability: statistic", "A local number"],
-  ["hormozi: short time delay", "How fast they show up"],
-  ["blair warren: common enemy", "What they refuse to do"],
-];
-
-function nyTime(iso) {
-  if (!iso) return "";
-  return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+function hhmm(iso) {
+  return iso ? new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" }) : "";
 }
 
-function AgentRoomPage() {
+function OasisRoomPage() {
   const fetchRoom = useServerFn(getAgentRoom);
-  const { data, isLoading } = useQuery({
-    queryKey: ["agent-room"],
-    queryFn: () => fetchRoom(),
-    refetchInterval: 5000,
-  });
+  const { data } = useQuery({ queryKey: ["agent-room"], queryFn: () => fetchRoom(), refetchInterval: 5000 });
+  const feed = useMemo(() => data?.feed || [], [data]);
 
-  if (isLoading || !data) {
-    return <div style={{ minHeight: "100vh", background: PAPER }} />;
-  }
+  const [shown, setShown] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const [fast, setFast] = useState(false);
+  const [run, setRun] = useState(0);
+  const step = fast ? STEP_MS / 3 : STEP_MS;
 
-  const lastWho = data.feed.at(-1)?.who;
-  const missing = missingFrom(data.pages);
-  const blocked = data.pages.filter((p) => !p.rounds.at(-1)?.pass).length;
-  const rounds = data.pages.reduce((n, p) => n + p.rounds.length, 0);
+  useEffect(() => {
+    if (shown >= feed.length) {
+      setTyping(false);
+      return undefined;
+    }
+    setTyping(true);
+    const t1 = setTimeout(() => setTyping(false), Math.min(TYPING_MS, step * 0.5));
+    const t2 = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 700 : step);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [shown, feed.length, run, step]);
+
+  const listRef = useRef(null);
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [shown, typing]);
+
+  if (!data) return <div style={{ minHeight: "100vh", background: C.canvas }} />;
+
+  const visible = feed.slice(0, shown);
+  const next = shown < feed.length ? feed[shown] : null;
+  const typingWho = typing && next ? next.who : null;
+  const counts = visible.reduce((m, f) => ({ ...m, [f.who]: (m[f.who] || 0) + 1 }), {});
+  const done = shown >= feed.length;
 
   return (
-    <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen px-8 py-5">
-      <div className="mx-auto max-w-[1440px] space-y-5">
+    <div style={{ fontFamily: FONT, background: C.canvas, color: C.text }} className="flex h-screen flex-col px-6 py-4">
+      <div className="mb-3 shrink-0">
         <SiteNav />
-        <Header data={data} blocked={blocked} rounds={rounds} />
-        <CrewStrip working={data.working} lastWho={lastWho} />
-        <div className="grid gap-5 lg:grid-cols-[1fr_1fr_1.2fr]">
-          <BaselineCard baseline={data.baseline} />
-          <PlanCard strategy={data.strategy} />
-          <GateCard pages={data.pages} missing={missing} />
-        </div>
-        <Feed feed={data.feed} />
+      </div>
+
+      <div className="flex min-h-0 flex-1 overflow-hidden rounded-2xl" style={{ background: C.pane, boxShadow: "0 2px 10px rgba(0,0,0,.06)" }}>
+        <Rail />
+        <ChatList counts={counts} typingWho={typingWho} />
+
+        <main className="flex min-w-0 flex-1 flex-col" style={{ borderLeft: `1px solid ${C.line}`, borderRight: `1px solid ${C.line}` }}>
+          <RoomHeader live={data.live} roomId={data.room_id} />
+          <div className="relative min-h-0 flex-1">
+            <div
+              className="absolute right-6 top-3 z-10 flex items-center gap-2 rounded-lg px-3 py-1.5 text-[12px] font-semibold"
+              style={{ background: "#0B0B0B", color: "#FAFAF7" }}
+            >
+              {data.live ? (
+                <>
+                  <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: C.online }} /> Live from the Oasis room
+                </>
+              ) : (
+                "Replay of the real Oasis room, Dec 11"
+              )}
+            </div>
+            <div ref={listRef} className="h-full overflow-y-auto px-8 pb-4 pt-12">
+              <AnimatePresence initial={false}>
+                {visible.map((f, i) => (
+                  <Message key={`${run}-${f.id}`} item={f} grouped={i > 0 && visible[i - 1].who === f.who} />
+                ))}
+              </AnimatePresence>
+              {done && visible.length > 0 && <Outcome />}
+            </div>
+          </div>
+          <TypingLine who={typingWho} />
+          <Composer
+            fast={fast}
+            onFast={() => setFast((v) => !v)}
+            onReplay={() => {
+              setShown(0);
+              setRun((r) => r + 1);
+            }}
+            onEnd={() => setShown(feed.length)}
+          />
+        </main>
+
+        <Members typingWho={typingWho} lastWho={visible.at(-1)?.who} />
       </div>
     </div>
   );
 }
 
-function Panel({ children, className = "", style }) {
-  return (
-    <section style={{ background: "#FFFFFF", border: `1px solid ${LINE}`, ...style }} className={`rounded-[24px] ${className}`}>
-      {children}
-    </section>
-  );
-}
-
-function Eyebrow({ children, color = MUTED, className = "" }) {
-  return (
-    <p style={{ fontFamily: MONO, color }} className={`text-[11px] tracking-[0.08em] ${className}`}>
-      {children}
-    </p>
-  );
-}
-
-function Header({ data, blocked, rounds }) {
-  const b = data.baseline;
-  return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex items-center gap-4">
-        <img src="/brand/logo.png" alt="My Guy" width="48" height="48" style={{ objectFit: "contain" }} />
-        <div>
-          <Eyebrow>
-            AGENT ROOM · {data.live ? "LIVE ON OASIS" : "RECORDED ON OASIS, DEC 11"}
-            {data.last_at ? ` · LAST MOVE ${nyTime(data.last_at).toUpperCase()}` : ""}
-          </Eyebrow>
-          <h1 className="text-[32px] font-bold leading-tight" style={{ letterSpacing: "-0.03em" }}>
-            M&amp;T Plumbing &amp; Heating <span style={{ color: MUTED, fontWeight: 500 }}>· 120 E 13th St · since 1946</span>
-          </h1>
-        </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        {b && <Stat value={`${b.named_in}/${b.tested}`} label="AI ANSWERS NAME M&T" red />}
-        <Stat value={data.pages.length} label="PAGES DRAFTED" />
-        <Stat value={rounds} label="CRITIC ROUNDS" />
-        <Stat value={blocked} label="BLOCKED" red={blocked > 0} />
-        <span
-          style={{ fontFamily: MONO, background: "#FFFFFF", border: `1px solid ${LINE}` }}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[11px] tracking-[0.06em]"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            {data.live && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: GREEN }} />}
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: data.live ? GREEN : MUTED }} />
-          </span>
-          {data.live ? "LIVE" : "REPLAY"}
-        </span>
-        <a
-          href={`https://joinoasis.com/rooms/${data.room_id}`}
-          target="_blank"
-          rel="noreferrer"
-          style={{ background: INK, color: PAPER }}
-          className="rounded-full px-5 py-2.5 text-sm font-semibold"
-        >
-          Open the room ↗
-        </a>
-      </div>
-    </header>
-  );
-}
-
-function Stat({ value, label, red = false }) {
-  return (
-    <div style={{ background: "#FFFFFF", border: `1px solid ${LINE}` }} className="rounded-2xl px-4 py-1.5 text-center">
-      <motion.p
-        key={value}
-        className="text-2xl font-bold leading-tight"
-        style={{ letterSpacing: "-0.03em", color: red ? RED : INK }}
-        initial={{ scale: 1.3 }}
-        animate={{ scale: 1 }}
-      >
-        {value}
-      </motion.p>
-      <p style={{ fontFamily: MONO, color: MUTED }} className="text-[10px] tracking-[0.06em]">{label}</p>
-    </div>
-  );
-}
-
-function Face({ who, size = 44, live = false }) {
+function Face({ who, size = 36, live = false, radius = 10 }) {
   const c = CREW[who] || CREW.human;
   const [src, setSrc] = useState(`/crew/${c.img}.jpg`);
-  const style = { width: size, height: size, objectFit: "cover", borderRadius: size > 60 ? 16 : 999, background: c.tint, display: "block", flexShrink: 0 };
+  const style = { width: size, height: size, objectFit: "cover", borderRadius: radius, background: "#E9EBEE", display: "block", flexShrink: 0 };
   if (live && c.anim) {
     return <video src={`/anim/${c.anim}.mp4`} poster={src} autoPlay muted loop playsInline style={style} aria-label={c.name} />;
   }
   return <img src={src} alt={c.name} style={style} onError={() => c.fallback && setSrc(`/crew/${c.fallback}.jpg`)} />;
 }
 
-function CrewStrip({ working, lastWho }) {
+function Presence({ children, size = 36 }) {
   return (
-    <Panel className="p-4">
-      <p className="mb-3 flex items-baseline gap-2 px-1">
-        <span style={{ fontFamily: MONO }} className="text-xs font-medium tracking-[0.08em]">THE BRAIN</span>
-        <span style={{ color: MUTED }} className="text-sm">four agents, one hand-off at a time</span>
+    <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>
+      {children}
+      <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full" style={{ background: C.online, border: "2px solid #fff" }} />
+    </span>
+  );
+}
+
+function Rail() {
+  const icon = (d, active) => (
+    <span className="grid h-9 w-9 place-items-center rounded-lg" style={{ background: active ? "#E4E7EB" : "transparent", color: active ? C.text : C.muted }}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={d} />
+      </svg>
+    </span>
+  );
+  return (
+    <nav className="hidden w-14 shrink-0 flex-col items-center gap-2 py-3 md:flex" style={{ background: C.rail, borderRight: `1px solid ${C.line}` }}>
+      <span className="mb-2 grid h-8 w-8 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: "#1E88E5" }}>
+        M
+      </span>
+      {icon("M3 10.5 12 3l9 7.5V21H3z", false)}
+      {icon("M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z", true)}
+      {icon("M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z", false)}
+      <span className="mt-auto">
+        <Face who="human" size={32} radius={8} />
+      </span>
+    </nav>
+  );
+}
+
+function ChatList({ counts, typingWho }) {
+  return (
+    <aside className="hidden w-[240px] shrink-0 flex-col py-3 lg:flex" style={{ background: C.rail }}>
+      <p className="mb-2 flex items-center justify-between px-4 text-[15px] font-semibold">
+        Chat <span style={{ color: C.muted }}>+</span>
       </p>
-      <ol className="grid gap-3 md:grid-cols-4">
-        {BRAIN.map((key, i) => {
-          const c = CREW[key];
-          const busy = working.includes(key);
-          const just = !busy && lastWho === key;
-          return (
-            <motion.li
-              key={key}
-              className="relative flex items-center gap-3 rounded-2xl p-2"
-              style={{ background: c.tint, outline: busy ? `2px solid ${INK}` : "none" }}
-              animate={{ scale: busy ? 1.02 : 1 }}
-            >
-              <Face who={key} size={60} live={busy} />
-              <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-x-2">
-                  <span className="text-[16px] font-semibold">{c.name}</span>
-                  <span style={{ fontFamily: MONO, color: "#3D3D3A" }} className="text-[11px]">{c.handle}</span>
-                </p>
-                <p className="text-[12.5px] leading-snug" style={{ color: "#2A2A28" }}>{c.job}</p>
-                <span
-                  style={{ fontFamily: MONO, background: busy ? INK : "#FFFFFF", color: busy ? PAPER : INK, visibility: busy || just ? "visible" : "hidden" }}
-                  className="mt-1 inline-block rounded-full px-2 py-0.5 text-[10px]"
-                >
-                  {busy ? "● WORKING" : "JUST POSTED"}
-                </span>
-              </div>
-              {i < BRAIN.length - 1 && (
-                <span aria-hidden="true" style={{ fontFamily: MONO, color: MUTED }} className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-sm md:block">
-                  →
-                </span>
-              )}
-            </motion.li>
-          );
-        })}
-      </ol>
-    </Panel>
-  );
-}
-
-function CardHead({ step, who, title }) {
-  const c = CREW[who];
-  return (
-    <div className="mb-4 flex items-center gap-3">
-      <Face who={who} size={44} />
-      <div>
-        <Eyebrow>
-          {step} · {c.handle.toUpperCase()}
-        </Eyebrow>
-        <h2 className="text-[20px] font-semibold leading-tight" style={{ letterSpacing: "-0.02em" }}>{title}</h2>
+      <div className="mx-2 mb-1 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[14px] font-semibold" style={{ background: "#E4E7EB" }}>
+        <span className="grid h-8 w-8 place-items-center rounded-lg" style={{ background: "#fff", color: C.muted }}>#</span>
+        mt-plumbing
       </div>
-    </div>
+      {TEAMMATES.map((k) => (
+        <div key={k} className="mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[14px]" style={{ background: typingWho === k ? "#E9ECEF" : "transparent" }}>
+          <Presence size={32}>
+            <Face who={k} size={32} radius={8} />
+          </Presence>
+          <span className="min-w-0 flex-1 truncate font-medium">{CREW[k].name}</span>
+          {typingWho === k ? (
+            <span className="text-[11px] font-semibold" style={{ color: C.green }}>typing…</span>
+          ) : (
+            counts[k] > 0 && (
+              <motion.span
+                key={counts[k]}
+                initial={{ scale: 1.4 }}
+                animate={{ scale: 1 }}
+                className="rounded-full px-1.5 text-[11px] font-semibold"
+                style={{ background: "#E2E5E9", color: C.text }}
+              >
+                {counts[k]}
+              </motion.span>
+            )
+          )}
+        </div>
+      ))}
+    </aside>
   );
 }
 
-function Waiting({ children }) {
-  return <p style={{ color: MUTED }} className="text-[15px]">{children}</p>;
+function RoomHeader({ live, roomId }) {
+  return (
+    <header className="flex h-14 shrink-0 items-center gap-3 px-6" style={{ borderBottom: `1px solid ${C.line}` }}>
+      <span className="grid h-7 w-7 place-items-center rounded-md text-[14px]" style={{ background: C.bubble, color: C.muted }}>#</span>
+      <span className="text-[16px] font-semibold">mt-plumbing</span>
+      <span className="text-[13px]" style={{ color: C.muted }}>
+        M&amp;T Plumbing &amp; Heating · 120 E 13th St · since 1946
+      </span>
+      <span className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px]" style={{ border: `1px solid ${C.line}` }}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+        </svg>
+        10
+      </span>
+      <a
+        href={`https://joinoasis.com/rooms/${roomId}`}
+        target="_blank"
+        rel="noreferrer"
+        className="rounded-md px-3 py-1 text-[13px] font-medium"
+        style={{ border: `1px solid ${C.line}`, color: C.text }}
+      >
+        {live ? "Open in Oasis ↗" : "Open the real room ↗"}
+      </a>
+    </header>
+  );
 }
 
-function BaselineCard({ baseline }) {
-  if (!baseline) {
+function Mention({ k }) {
+  return <span style={{ color: C.mention, fontWeight: 500 }}>@{(CREW[k] || CREW.human).name} </span>;
+}
+
+function Message({ item, grouped }) {
+  const c = CREW[item.who] || CREW.human;
+  const text = cleanText(item);
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 26 }}
+      className={`flex items-end gap-3 ${grouped ? "mt-1.5" : "mt-5"}`}
+    >
+      <span className="w-9 shrink-0">{!grouped && <Face who={item.who} size={36} />}</span>
+      <div className="min-w-0 max-w-[760px]">
+        {!grouped && (
+          <p className="mb-1 text-[13px]">
+            <span className="font-semibold">{item.who === "human" ? item.name : c.name}</span>
+            <span className="ml-2" style={{ color: C.muted }}>{hhmm(item.at)}</span>
+          </p>
+        )}
+        <div className="rounded-2xl px-3.5 py-2 text-[14px] leading-[1.45]" style={{ background: C.bubble }}>
+          {item.who === "human" && item.to.map((k) => <Mention key={k} k={k} />)}
+          {text}
+          {item.who !== "human" && item.to.length > 0 && (
+            <span>
+              {" "}
+              {item.to.map((k) => (
+                <Mention key={k} k={k} />
+              ))}
+            </span>
+          )}
+          {item.card && <Card card={item.card} />}
+        </div>
+        {item.card?.type === "verdict" && (
+          <p className="mt-1 flex items-center gap-1.5 text-[12px]" style={{ color: C.muted }}>
+            <Face who="critic" size={18} radius={5} /> 1 reply
+          </p>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function Card({ card }) {
+  if (card.type === "baseline") {
     return (
-      <Panel className="p-6">
-        <CardHead step="01" who="monitor" title="What AI says today" />
-        <Waiting>Waiting for the visibility monitor…</Waiting>
-      </Panel>
+      <span className="mt-1.5 flex flex-wrap items-baseline gap-2">
+        <span className="text-[22px] font-bold" style={{ color: C.red }}>{card.named_in} of {card.tested}</span>
+        <span style={{ color: C.muted }}>AI answers name M&amp;T · named instead: {card.instead.join(", ")}</span>
+      </span>
     );
   }
-  const max = Math.max(...baseline.competitors.map((c) => c.answers), 1);
-  return (
-    <Panel className="p-6">
-      <CardHead step="01" who="monitor" title="What AI says today" />
-      <div className="flex items-baseline gap-3">
-        <motion.span
-          className="text-[76px] font-bold leading-none"
-          style={{ color: RED, letterSpacing: "-0.05em" }}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          {baseline.named_in}/{baseline.tested}
-        </motion.span>
-        <span style={{ color: MUTED }} className="text-[15px]">AI answers name M&amp;T</span>
-      </div>
-      <ul className="mt-5 space-y-2">
-        {baseline.answers.map((a) => (
-          <li key={a.question} style={{ background: PAPER, border: `1px solid ${LINE}` }} className="flex gap-2 rounded-xl px-3 py-2 text-[13.5px] leading-snug">
-            <span style={{ color: RED }} className="font-bold" aria-hidden="true">✕</span>
-            <span>
-              “{a.question}”
-              {a.instead.length > 0 && (
-                <span style={{ fontFamily: MONO, color: MUTED }} className="block text-[11px]">
-                  → {a.instead.slice(0, 2).map(shortName).join(", ")}
-                </span>
-              )}
-            </span>
-          </li>
+  if (card.type === "strategy") {
+    return (
+      <span className="mt-1.5 block border-l-[3px] pl-3 font-semibold" style={{ borderColor: "#FF7AC6" }}>
+        “{card.core_message}”
+      </span>
+    );
+  }
+  if (card.type === "drafts") {
+    return (
+      <span className="mt-1.5 flex flex-wrap gap-1.5">
+        {card.titles.map((t) => (
+          <span key={t} className="rounded-md px-2 py-0.5 text-[12px]" style={{ background: "#fff", border: `1px solid ${C.line}` }}>
+            📄 {t}
+          </span>
         ))}
-      </ul>
-      <Eyebrow className="mt-5">NAMED INSTEAD</Eyebrow>
-      <div className="mt-2 space-y-2">
-        {baseline.competitors.map((c, i) => (
-          <div key={c.name} className="flex items-center gap-3 text-sm">
-            <span className="w-28 shrink-0 truncate font-medium">{shortName(c.name)}</span>
-            <div className="h-2.5 flex-1 rounded-full" style={{ background: LINE }}>
-              <motion.div
-                className="h-2.5 rounded-full"
-                style={{ background: INK }}
-                initial={{ width: 0 }}
-                animate={{ width: `${(c.answers / max) * 100}%` }}
-                transition={{ delay: 0.2 + i * 0.15, duration: 0.6 }}
-              />
-            </div>
-            <span style={{ fontFamily: MONO }} className="w-6 text-right">{c.answers}</span>
-          </div>
-        ))}
-      </div>
-    </Panel>
-  );
-}
-
-function PlanCard({ strategy }) {
-  return (
-    <Panel className="p-6">
-      <CardHead step="02" who="strategist" title="The plan" />
-      {!strategy ? (
-        <Waiting>Waiting for the strategist…</Waiting>
-      ) : (
-        <>
-          <Eyebrow>THE ONE SENTENCE TO REMEMBER</Eyebrow>
-          <blockquote
-            className="mt-2 border-l-4 pl-4 text-[21px] font-semibold leading-snug"
-            style={{ borderColor: CREW.strategist.accent, letterSpacing: "-0.02em" }}
-          >
-            “{strategy.core_message}”
-          </blockquote>
-          <Eyebrow className="mt-6">WHO WE TALK TO</Eyebrow>
-          <ul className="mt-2 space-y-2">
-            {strategy.profiles.map((p, i) => (
-              <motion.li
-                key={p.name}
-                className="rounded-2xl p-3"
-                style={{ background: CREW.strategist.tint }}
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.15 * i }}
-              >
-                <p className="text-[15px] font-semibold">{profileName(p.name)}</p>
-                {p.fear && (
-                  <p className="mt-0.5 text-[13px] leading-snug" style={{ color: "#2A2A28" }}>
-                    Afraid that: {lower(p.fear)}
-                  </p>
-                )}
-              </motion.li>
-            ))}
-          </ul>
-          <p style={{ fontFamily: MONO, color: MUTED }} className="mt-4 text-[10.5px] leading-relaxed">
-            BUILT ON CIALDINI · MADE TO STICK · BLAIR WARREN · SCHWARTZ · HORMOZI · STEPPS
-          </p>
-        </>
-      )}
-    </Panel>
-  );
-}
-
-function GateCard({ pages, missing }) {
-  const anyPassed = pages.some((p) => p.rounds.at(-1)?.pass);
-  return (
-    <Panel className="p-6">
-      <CardHead step="03" who="critic" title="The critic's gate" />
-      {pages.length === 0 ? (
-        <Waiting>The copywriter is drafting…</Waiting>
-      ) : (
-        <>
-          <p style={{ color: MUTED }} className="text-[13.5px]">
-            Every page is scored on 36 criteria from 6 marketing books. Under {PASS}, it goes back.
-          </p>
-          <div className="mt-4 space-y-4">
-            {pages.map((p, i) => (
-              <PageGate key={p.page} page={p} index={i} />
-            ))}
-          </div>
-          {!anyPassed && missing.length > 0 && (
-            <div className="mt-5 rounded-[20px] p-4" style={{ background: "#FFF1B8" }}>
-              <Eyebrow color={INK}>WHY NOTHING IS PUBLISHED YET</Eyebrow>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {missing.map((m) => (
-                  <span key={m} style={{ background: "#FFFFFF" }} className="rounded-full px-3 py-1 text-[13px] font-medium">
-                    {m}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-4 flex items-center gap-3">
-                <Face who="human" size={56} live />
-                <div>
-                  <p className="text-[17px] font-semibold leading-snug" style={{ letterSpacing: "-0.02em" }}>
-                    No invented facts. So your guy calls the owner to get them.
-                  </p>
-                  <span style={{ background: RED, color: "#FFFFFF" }} className="mt-2 inline-block rounded-full px-4 py-1.5 text-sm font-semibold">
-                    Your guy is calling M&amp;T →
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-        </>
-      )}
-    </Panel>
-  );
-}
-
-function PageGate({ page, index }) {
-  const [place, topic] = page.page.split(/\s+[—–-]\s+/);
-  const last = page.rounds.at(-1);
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-[15px] font-semibold">
-          {place} <span style={{ color: MUTED, fontWeight: 400 }}>{topic}</span>
-        </p>
-        <span
-          style={{ fontFamily: MONO, background: last.pass ? GREEN : INK, color: last.pass ? INK : PAPER }}
-          className="rounded-full px-2 py-0.5 text-[10px]"
-        >
-          {last.pass ? "PASSED" : "BLOCKED"}
+      </span>
+    );
+  }
+  if (card.type === "verdict") {
+    return (
+      <span className="mt-1.5 flex flex-wrap items-center gap-2">
+        <span className="relative inline-block h-2 w-36 rounded-full" style={{ background: "#DADDE1" }}>
+          <motion.span
+            className="absolute left-0 top-0 h-2 rounded-full"
+            style={{ background: card.pass ? C.green : C.red }}
+            initial={{ width: 0 }}
+            animate={{ width: `${card.score}%` }}
+            transition={{ duration: 0.8 }}
+          />
+          <span className="absolute top-[-3px] h-[14px] w-[2px]" style={{ left: "70%", background: C.text }} />
         </span>
-      </div>
-      <div className="mt-2 space-y-1.5">
-        {page.rounds.map((r, j) => (
-          <div key={j} className="flex items-center gap-3">
-            <span style={{ fontFamily: MONO, color: MUTED }} className="w-[72px] shrink-0 text-[10.5px]">
-              {j === 0 ? "DRAFT" : `REWRITE ${j}`}
-            </span>
-            <div className="relative h-2.5 flex-1 rounded-full" style={{ background: LINE }}>
-              <motion.div
-                className="h-2.5 rounded-full"
-                style={{ background: r.pass ? GREEN : RED }}
-                initial={{ width: 0 }}
-                animate={{ width: `${r.score}%` }}
-                transition={{ delay: 0.3 + index * 0.25 + j * 0.5, duration: 0.8, ease: "easeOut" }}
+        <span className="font-bold" style={{ color: card.pass ? C.green : C.red }}>
+          {card.score}/100 · {card.pass ? "PASSED" : "SENT BACK"}
+        </span>
+      </span>
+    );
+  }
+  return null;
+}
+
+function TypingLine({ who }) {
+  return (
+    <div className="flex h-7 shrink-0 items-center gap-2 px-8 text-[13px]" style={{ color: C.muted }}>
+      {who && (
+        <>
+          <span className="flex gap-1">
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: C.muted }}
+                animate={{ opacity: [0.3, 1, 0.3] }}
+                transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
               />
-              <span className="absolute top-[-4px] h-[18px] w-[2px]" style={{ left: `${PASS}%`, background: INK }} aria-hidden="true" />
-            </div>
-            <span style={{ fontFamily: MONO }} className="w-14 text-right text-[14px] font-medium">
-              {r.score}/100
-            </span>
-          </div>
-        ))}
+            ))}
+          </span>
+          {(CREW[who] || CREW.human).name} is typing…
+        </>
+      )}
+    </div>
+  );
+}
+
+function Composer({ fast, onFast, onReplay, onEnd }) {
+  const btn = "rounded-md px-2.5 py-1 text-[12px] font-medium";
+  return (
+    <div className="mx-6 mb-4 shrink-0 rounded-xl px-4 py-2.5" style={{ border: `1px solid ${C.line}` }}>
+      <p className="text-[14px]" style={{ color: C.muted }}>Send something to mt-plumbing…</p>
+      <div className="mt-2 flex items-center gap-3" style={{ color: C.muted }}>
+        <span className="text-[14px]">@</span>
+        <span className="text-[14px]">📎</span>
+        <span className="text-[14px]">☺</span>
+        <span className="ml-auto flex items-center gap-2">
+          <button type="button" onClick={onFast} className={btn} style={{ border: `1px solid ${C.line}`, color: C.text }}>
+            {fast ? "Normal speed" : "Speed ×3"}
+          </button>
+          <button type="button" onClick={onEnd} className={btn} style={{ border: `1px solid ${C.line}`, color: C.text }}>
+            Skip to end
+          </button>
+          <button type="button" onClick={onReplay} className={btn} style={{ background: "#0B0B0B", color: "#FAFAF7" }}>
+            ↺ Replay
+          </button>
+        </span>
       </div>
     </div>
   );
 }
 
-function Feed({ feed }) {
-  const items = feed.filter((f) => f.who !== "human").slice(-8);
+function Members({ typingWho, lastWho }) {
   return (
-    <Panel className="p-6">
-      <p className="mb-4 flex items-baseline gap-2">
-        <span style={{ fontFamily: MONO }} className="text-xs font-medium tracking-[0.08em]">HAND-OFFS IN THE ROOM</span>
-        <span style={{ color: MUTED }} className="text-sm">the last {items.length} messages</span>
-      </p>
-      <ol className="grid gap-4 md:grid-cols-2">
-        {items.map((f) => {
-          const c = CREW[f.who] || CREW.human;
-          return (
-            <motion.li key={f.id} className="flex gap-3" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-              <Face who={f.who} size={40} />
-              <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="font-semibold">{c.name}</span>
-                  <span style={{ fontFamily: MONO, background: c.tint }} className="rounded-full px-2 py-0.5 text-[11px]">{c.handle}</span>
-                  <span style={{ fontFamily: MONO, color: MUTED }} className="text-[11px]">{nyTime(f.at)}</span>
-                </p>
-                <div style={{ background: PAPER, border: `1px solid ${LINE}` }} className="mt-1 rounded-2xl rounded-tl-sm px-4 py-2.5">
-                  <p className="text-[14px] leading-snug">{clip(f.text)}</p>
-                </div>
-                {f.to?.length > 0 && (
-                  <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]" style={{ fontFamily: MONO, color: MUTED }}>
-                    HANDS OFF TO
-                    {f.to.map((t) => (
-                      <span key={t} style={{ background: (CREW[t] || CREW.human).tint, color: INK }} className="rounded-full px-2 py-0.5">
-                        {(CREW[t] || CREW.human).handle}
-                      </span>
-                    ))}
-                  </p>
-                )}
-              </div>
-            </motion.li>
-          );
-        })}
-      </ol>
-    </Panel>
+    <aside className="hidden w-[250px] shrink-0 flex-col px-4 py-3 xl:flex">
+      <p className="mb-3 rounded-lg px-3 py-1.5 text-[14px] font-medium" style={{ background: C.bubble }}>Members</p>
+      <p className="mb-1.5 text-[12px]" style={{ color: C.muted }}>Teammates 9</p>
+      {TEAMMATES.map((k) => {
+        const busy = typingWho === k;
+        return (
+          <div key={k} className="flex items-center gap-2.5 py-1.5 text-[14px]">
+            <Presence size={30}>
+              <Face who={k} size={30} radius={15} live={busy} />
+            </Presence>
+            <span className="flex-1 truncate">{CREW[k].name}</span>
+            {busy ? (
+              <span className="text-[11px] font-semibold" style={{ color: C.green }}>working</span>
+            ) : (
+              lastWho === k && <span className="text-[11px]" style={{ color: C.muted }}>just posted</span>
+            )}
+          </div>
+        );
+      })}
+      <p className="mb-1.5 mt-4 text-[12px]" style={{ color: C.muted }}>People 1</p>
+      <div className="flex items-center gap-2.5 py-1.5 text-[14px]">
+        <Presence size={30}>
+          <span className="grid h-[30px] w-[30px] place-items-center rounded-full text-[13px] font-semibold text-white" style={{ background: "#16A34A" }}>
+            M
+          </span>
+        </Presence>
+        M&amp;T owner <span className="text-[11px]" style={{ color: C.muted }}>on the call</span>
+      </div>
+    </aside>
   );
 }
 
-function clip(raw) {
-  const text = raw.replace(/@\[([^\]]+)\]\((?:human|user|agent):[^)]+\)/g, "@$1");
-  return text.length > 180 ? `${text.slice(0, 180).replace(/\s+\S*$/, "")}…` : text;
+function Outcome() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.4 }}
+      className="mt-6 flex items-center gap-4 rounded-2xl p-4"
+      style={{ background: "#FFF1B8" }}
+    >
+      <Face who="human" size={52} live radius={14} />
+      <div>
+        <p className="text-[16px] font-semibold leading-snug">
+          Nothing invented goes live. What's missing is the owner's own words, so your guy calls him.
+        </p>
+        <span className="mt-2 inline-block rounded-full px-3 py-1 text-[13px] font-semibold text-white" style={{ background: C.red }}>
+          Your guy is calling M&amp;T →
+        </span>
+      </div>
+    </motion.div>
+  );
 }
 
-function missingFrom(pages) {
-  const zeros = new Set(pages.flatMap((p) => p.rounds.at(-1)?.zeros || []));
-  return MISSING.filter(([k]) => zeros.has(k)).map(([, label]) => label).slice(0, 4);
-}
-
-function shortName(name) {
-  return name.split(/,|&| Plumbing| Plumbers/)[0].trim();
-}
-
-const PROFILE_NAMES = { "commercial gc": "General contractor", "building manager": "Building manager", "apartment owner": "Apartment owner" };
-function profileName(name) {
-  const n = (name || "").toLowerCase();
-  return PROFILE_NAMES[n] || n.charAt(0).toUpperCase() + n.slice(1);
-}
-
-function lower(s) {
-  return s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+// Mentions come out of the feed as `to`; drop what was left of them in the text,
+// and any raw @[Name](kind:id) the shaper did not resolve.
+function cleanText(item) {
+  let t = (item.text || "")
+    .replace(/^\[My Guy app\]\s*/, "")
+    // @[Name](human:id) and [label](https://…), closed or cut off mid-link.
+    .replace(/(@?)\[([^\]]+)\]\((?:human|user|agent|https?):[^)\s]*\)?/g, "$1$2")
+    .trim()
+    .replace(/( to)\s+[A-Z][a-z]{0,2}\.?$/, "$1");
+  if (item.who === "human" && /baseline here/i.test(t)) {
+    t = "New business signed up: M&T Plumbing & Heating, 120 E 13th St, family firm since 1946. Post the baseline, then the team runs the full chain. Public facts only until the owner's call.";
+  }
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  return t.length > 340 ? `${t.slice(0, 340).replace(/\s+\S*$/, "")}…` : t;
 }
