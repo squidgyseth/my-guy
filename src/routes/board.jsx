@@ -52,11 +52,11 @@ function BoardPage() {
 
   return (
     <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(249,248,246,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <img src="/brand/mark.svg" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
-            <span style={{ fontFamily: HEAD, letterSpacing: "-0.04em" }} className="text-[19px] font-extrabold">My Guy</span>
+      <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(250,250,247,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3">
+          <div className="flex items-center gap-3">
+            <img src="/brand/logo.png" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <span className="text-lg font-bold tracking-tight">My Guy</span>
           </div>
           <div className="text-right">
             <p className="text-sm font-bold sm:text-base">M&amp;T Plumbing &amp; Heating</p>
@@ -136,13 +136,7 @@ function BoardPage() {
             </p>
             <div className="mt-3 flex -space-x-2">
               {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press", "video"].map((k) => (
-                <img
-                  key={k}
-                  src={`/crew/transparent/${k}.png`}
-                  alt=""
-                  className="h-10 w-10 object-contain"
-                  onError={(e) => (e.currentTarget.src = `/crew/${k}.jpg`)}
-                />
+                <img key={k} src={`/crew/${k}.jpg`} alt="" className="h-10 w-10 rounded-full border-2 object-cover" style={{ borderColor: "#fff" }} />
               ))}
             </div>
             <Link to="/team" className="mt-3 inline-block text-[13px] font-semibold underline underline-offset-4">Watch them work →</Link>

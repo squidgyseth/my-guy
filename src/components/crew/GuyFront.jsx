@@ -85,6 +85,9 @@ function CrewCall({ primary }) {
           </p>
           <div className="gf-actions">
             {primary}
+            <a className="gf-pill" href="/signup">
+              Get my guy ↗
+            </a>
             <a className="gf-text" href="#guy-crew">
               Meet the crew ↓
             </a>
