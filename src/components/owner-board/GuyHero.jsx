@@ -16,15 +16,21 @@ export default function GuyHero({ business, score, preferredChannel, onText }) {
       <div className="relative max-w-[620px] md:max-w-none md:pr-[236px] lg:pr-[356px]">
         <p className="eyebrow inline-flex items-center gap-2 text-sidewalk">
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          {business.neighborhood} · since {business.since}
+          {business.meta}
         </p>
 
         <h1 className="headline mt-4 text-[29px] leading-[1.06] text-ink sm:text-[40px] lg:text-[48px]">
-          Your guy got you named in{" "}
-          <span className="whitespace-nowrap text-brand">
-            {score.now} of {score.total}
-          </span>{" "}
-          AI answers
+          {score.total > 0 ? (
+            <>
+              Your guy got you named in{" "}
+              <span className="whitespace-nowrap text-brand">
+                {score.now} of {score.total}
+              </span>{" "}
+              AI answers
+            </>
+          ) : (
+            <>Your guy is getting you named in AI answers</>
+          )}
         </h1>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5">

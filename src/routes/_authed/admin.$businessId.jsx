@@ -97,7 +97,7 @@ function BusinessDetailPage() {
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Link
-              to="/board"
+              to="/owner"
               className="guy-btn bg-primary px-4 py-2 text-xs text-primary-foreground"
             >
               Owner board ↗

@@ -1,7 +1,10 @@
-// Owner board (owner: Mars): the Base44-designed board (board-app/, "My Guy Board")
-// ported into the main app and fed with M&T's real results instead of sample rows.
-import { useRef, useState } from "react";
+// Owner board (owner: Mars): the Base44-designed board (board-app/) and the app's
+// real owner board. Every tile reads M&T's live records, polled every 3s, so a
+// reset shows the working states instead of a recorded run.
+import { useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import BoardHeader from "@/components/owner-board/BoardHeader";
 import GuyHero from "@/components/owner-board/GuyHero";
@@ -9,7 +12,11 @@ import FilterChips from "@/components/owner-board/FilterChips";
 import BentoBoard from "@/components/owner-board/BentoBoard";
 import FloatingMascot from "@/components/owner-board/FloatingMascot";
 import getBoardItems from "@/components/owner-board/BoardGrid";
-import { ownerBoardData } from "@/lib/owner-board-data";
+import { SiteNav } from "@/components/crew/SiteNav";
+import ResetDemoButton from "@/components/admin/ResetDemoButton";
+import { getBoardData } from "@/lib/board-fns";
+import { buildOwnerBoard } from "@/lib/owner-board-live";
+import { useAuth } from "@/lib/AuthContext";
 
 export const Route = createFileRoute("/owner")({
   ssr: false,
@@ -24,15 +31,21 @@ export const Route = createFileRoute("/owner")({
 });
 
 function OwnerBoard() {
-  const [board, setBoard] = useState(ownerBoardData);
+  const { user } = useAuth();
+  const fetchBoard = useServerFn(getBoardData);
+  const { data: live } = useQuery({ queryKey: ["board"], queryFn: () => fetchBoard(), refetchInterval: 3000 });
+
   const [filter, setFilter] = useState("all");
   const [draft, setDraft] = useState("");
+  const [sent, setSent] = useState([]);
   const composerRef = useRef(null);
+
+  const board = useMemo(() => buildOwnerBoard(live), [live]);
 
   const send = (text) => {
     const body = text.trim();
     if (!body) return;
-    setBoard((b) => ({ ...b, thread: [...b.thread, { id: `o-${Date.now()}`, from: "owner", body, at: "now" }] }));
+    setSent((list) => [...list, { id: `local-${Date.now()}`, from: "owner", body, at: "now" }]);
     setDraft("");
     toast.success("Sent to your guy");
   };
@@ -42,22 +55,60 @@ function OwnerBoard() {
     composerRef.current?.focus();
   };
 
-  const thread = { messages: board.thread, onSend: send, sending: false, draft, setDraft, inputRef: composerRef };
+  const thread = {
+    messages: [...board.thread, ...sent],
+    onSend: send,
+    sending: false,
+    draft,
+    setDraft,
+    inputRef: composerRef,
+  };
+
+  const header = (
+    <BoardHeader
+      business={board.business}
+      onOpenSettings={() => toast("Settings come with your account")}
+      actions={user?.role === "admin" ? <ResetDemoButton /> : null}
+    />
+  );
 
   return (
     <div className="owner-board min-h-screen">
-      <BoardHeader business={board.business} onOpenSettings={() => toast("Settings come with your account")} />
+      <div className="mx-auto w-full max-w-[1400px] px-4 pt-3 sm:px-6">
+        <SiteNav />
+      </div>
+      {header}
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-36 sm:px-6">
-        <GuyHero business={board.business} score={board.score} preferredChannel="SMS" onText={focusComposer} />
-        <FilterChips value={filter} onChange={setFilter} />
-        <div className="mt-3">
-          <BentoBoard
-            items={getBoardItems({ data: board, onRecheck: () => toast("No change yet. The engines cache answers for a day."), rechecking: false, thread })}
-            filter={filter}
-          />
-        </div>
+        {live ? (
+          <>
+            <GuyHero
+              business={board.business}
+              score={board.score}
+              preferredChannel={board.settings.channel}
+              onText={focusComposer}
+            />
+            <FilterChips value={filter} onChange={setFilter} />
+            <div className="mt-3">
+              <BentoBoard
+                items={getBoardItems({
+                  data: board,
+                  onRecheck: () => toast("No change yet. The engines cache answers for a day."),
+                  rechecking: false,
+                  thread,
+                })}
+                filter={filter}
+              />
+            </div>
+          </>
+        ) : (
+          <p className="eyebrow py-24 text-center text-sidewalk">Loading your board…</p>
+        )}
       </main>
-      <FloatingMascot suggestion="5 minutes on the phone and your site, press and clip can go out." onAsk={() => send("Call me today about the site and press.")} celebrate={false} />
+      <FloatingMascot
+        suggestion="5 minutes on the phone and your site, press and clip can go out."
+        onAsk={() => send("Call me today about the site and press.")}
+        celebrate={false}
+      />
     </div>
   );
 }

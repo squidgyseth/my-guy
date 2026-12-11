@@ -7,7 +7,7 @@ const LINKS = [
   { label: "M&T example", to: "/mt" },
   { label: "The crew", to: "/team" },
   { label: "Agent room", to: "/room" },
-  { label: "Owner board", to: "/board" },
+  { label: "Owner board", to: "/owner" },
   { label: "Workspace", to: "/workspace" },
 ];
 

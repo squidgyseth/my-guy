@@ -104,7 +104,7 @@ function StatusPage() {
       </div>
 
       {data.status === "live" && (
-        <Link to="/board" className="pill mt-5 w-full py-4 text-base">
+        <Link to="/owner" className="pill mt-5 w-full py-4 text-base">
           Open your owner board ↗
         </Link>
       )}

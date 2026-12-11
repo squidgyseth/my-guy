@@ -1,7 +1,7 @@
 import { Settings } from "lucide-react";
 import Logo from "@/components/owner-board/Logo";
 
-export default function BoardHeader({ business, onOpenSettings }) {
+export default function BoardHeader({ business, onOpenSettings, actions }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -19,9 +19,10 @@ export default function BoardHeader({ business, onOpenSettings }) {
               {business.name}
             </p>
             <p className="eyebrow-sm mt-1 hidden truncate text-sidewalk sm:block">
-              {business.neighborhood} · since {business.since}
+              {business.meta}
             </p>
           </div>
+          {actions}
           <button
             type="button"
             onClick={onOpenSettings}

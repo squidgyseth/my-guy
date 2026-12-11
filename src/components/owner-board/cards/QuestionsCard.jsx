@@ -10,6 +10,11 @@ export default function QuestionsCard({ questions }) {
       </div>
 
       <div className="mt-3 max-w-[72%] space-y-1.5">
+        {questions.length === 0 && (
+          <p className="text-[11.5px] font-medium leading-snug text-sidewalk">
+            Your guy is on it. The scan sets the questions your customers ask.
+          </p>
+        )}
         {questions.map((question) => (
           <div key={question.q} className="flex min-w-0 items-center gap-2">
             <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", question.named ? "bg-mint" : "bg-line")} />

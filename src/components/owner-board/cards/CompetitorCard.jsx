@@ -14,6 +14,11 @@ export default function CompetitorCard({ competitors }) {
       </div>
 
       <div className="mt-3 max-w-[78%] space-y-2">
+        {competitors.length === 0 && (
+          <p className="text-[11.5px] font-medium leading-snug text-sidewalk">
+            Your guy is on it. Who AI names instead lands with the first check.
+          </p>
+        )}
         {competitors.map((competitor, index) => (
           <div key={competitor.name}>
             <div className="mb-1 flex items-baseline justify-between gap-2">

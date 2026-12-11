@@ -22,6 +22,8 @@ function Bar({ label, value, total, strong }) {
 }
 
 export default function VisibilityCard({ score, engines, onRecheck, rechecking }) {
+  const empty = !score.total;
+
   return (
     <CardShell tone="blue" mascot="auditor" plushSize="xl">
       <DotOrb className="-left-20 -top-20 h-[340px] w-[340px]" />
@@ -30,19 +32,27 @@ export default function VisibilityCard({ score, engines, onRecheck, rechecking }
         <div className="min-w-0 sm:flex-1">
           <span className="eyebrow text-white/65">Your AI score</span>
           <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="numeral text-[76px] text-white sm:text-[92px]">{score.now}</span>
-            <span className="numeral text-[30px] text-white/45">/{score.total}</span>
+            <span className="numeral text-[76px] text-white sm:text-[92px]">
+              {empty ? "—" : score.now}
+            </span>
+            {!empty && <span className="numeral text-[30px] text-white/45">/{score.total}</span>}
           </div>
           <span className="mt-2 inline-flex rounded-[10px] bg-white/15 px-2.5 py-1 text-[12.5px] font-semibold leading-snug text-white">
-            Named in AI answers
+            {empty ? "No checks yet" : "Named in AI answers"}
           </span>
         </div>
 
         <div className="sm:w-[44%] sm:max-w-[300px] sm:pb-6">
-          <div className="space-y-2">
-            <Bar label="Before" value={score.before} total={score.total} />
-            <Bar label="Now" value={score.now} total={score.total} strong />
-          </div>
+          {empty ? (
+            <p className="max-w-[250px] text-[12.5px] font-medium leading-snug text-white/70">
+              Your guy is on it. He asks the engines your customers use, then shows you
+              what came back.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              <Bar label="Now" value={score.now} total={score.total} strong />
+            </div>
+          )}
 
           <div className="mt-4 flex flex-wrap gap-1.5">
             {engines.map((engine) => (

@@ -19,6 +19,11 @@ export default function PhoneThread({ messages, onSend, sending, inputRef, draft
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div ref={listRef} className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 py-3">
+        {messages.length === 0 && (
+          <p className="my-auto max-w-[86%] text-[12px] font-medium leading-snug text-sidewalk">
+            No texts yet. Text him a job and he replies in about a minute.
+          </p>
+        )}
         {messages.map((message) => {
           const mine = message.from === "owner";
           return (

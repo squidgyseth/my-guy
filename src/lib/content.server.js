@@ -238,7 +238,7 @@ export async function publishContent(base44, businessId, pageId) {
 
   // The post-publish "Done" text — through sendMessage like everything else.
   // It points at the owner board, where everything the crew did lives.
-  const board = `https://${SITE_HOST}/board`;
+  const board = `https://${SITE_HOST}/owner`;
   await sendMessage(base44, {
     business_id: businessId,
     channel: business.preferred_channel || "sms",
