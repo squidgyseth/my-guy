@@ -5,7 +5,7 @@ export function BrandMark({ subtitle = "AI marketing for local trades", size = "
 
   return (
     <span className="flex items-center gap-2.5">
-      <img src="/brand/mark.svg" alt="" className={mark} />
+      <img src="/brand/logo.png" alt="" className={mark} />
       <span className="flex flex-col leading-none">
         <span className={`font-heading font-extrabold tracking-[-0.04em] text-foreground ${word}`}>My Guy</span>
         {subtitle && (

@@ -55,7 +55,7 @@ function BoardPage() {
       <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(249,248,246,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <img src="/brand/mark.svg" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <img src="/brand/logo.png" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
             <span style={{ fontFamily: HEAD, letterSpacing: "-0.04em" }} className="text-[19px] font-extrabold">My Guy</span>
           </div>
           <div className="text-right">
@@ -72,7 +72,7 @@ function BoardPage() {
           style={{ fontFamily: HEAD, letterSpacing: "-0.045em", lineHeight: 0.95 }}
           className="mt-9 text-[36px] font-extrabold sm:text-[52px] lg:text-[64px]"
         >
-          Your guy got you named in {base ? `${base.named_in} of ${base.tested}` : "3 of 5"} AI answers
+          Today AI names you in {base ? `${base.named_in} of ${base.tested}` : "0 of 5"} answers. Your crew is on it
           <span style={{ color: RED }}>.</span>
         </h1>
 
@@ -121,7 +121,7 @@ function BoardPage() {
           <Tile size="L" tag="WEBSITE · BUILT ON BASE44" plush="site" delay={2} status={studio.site.critic.decision === "pass" ? "live" : "working"}>
             <p className="text-[18px] font-semibold">Your new site</p>
             <a href={studio.site.editor_url} target="_blank" rel="noreferrer" className="mt-3 block overflow-hidden rounded-xl border pr-0" style={{ borderColor: LINE }}>
-              <img src="/board/site.jpg" alt="M&T site built by Base44" className="h-[230px] w-full object-cover object-left-top" />
+              <img src="/studio/site.jpg" alt="M&T site built by Base44" className="h-[230px] w-full object-cover object-left-top" />
             </a>
             <p className="mt-3 pr-36 text-[13px] leading-snug" style={{ color: MUTED }}>
               Built by Base44 from the Site Builder&apos;s brief. Critic: {studio.site.critic.score}/100, waits for your own words from the call.
