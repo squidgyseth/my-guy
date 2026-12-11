@@ -390,7 +390,7 @@ export function useReplay(feed, { running = true, step = STEP_MS } = {}) {
     visible,
     typingWho: typing && next ? next.who : null,
     counts: visible.reduce((m, f) => ({ ...m, [f.who]: (m[f.who] || 0) + 1 }), {}),
-    done: shown >= feed.length,
+    done: feed.length > 0 && shown >= feed.length,
     run,
     replay: () => {
       setShown(0);
