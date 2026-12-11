@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { Panel } from "@/components/admin/Panel";
 import { publishPages } from "@/lib/content-fns";
 
 export function PagesTab({ pages }) {
-  const router = useRouter();
+  const queryClient = useQueryClient();
   const publish = useServerFn(publishPages);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
@@ -21,7 +21,8 @@ export function PagesTab({ pages }) {
       if (result.indexnow === "skipped") setNote(`Live. Not sent to search engines — ${result.reason}.`);
       else if (result.indexnow === "sent") setNote("Live and sent to search engines.");
       else setNote("Live, but the search engine ping failed.");
-      await router.invalidate();
+      // Publishing also writes the "Done" text, so the whole business refreshes.
+      await queryClient.invalidateQueries({ queryKey: ["business", businessId] });
     } catch (error) {
       setNote(error?.message || "Could not publish that page.");
     } finally {

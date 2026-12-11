@@ -2,6 +2,7 @@ import { secrets } from "base44:runtime";
 import { slugify, tradeLabel } from "@/lib/signup";
 import { resolveSiteMode, siteUrl } from "@/lib/site-url";
 import { pageJsonLd } from "@/lib/site.server";
+import { sendMessage } from "@/lib/message.server";
 
 // Stage 5: turn a finished interview into pages, and publish them when the
 // owner has said yes. Service-role client throughout — the pipeline runs for a
@@ -169,6 +170,17 @@ export async function publishContent(base44, businessId, pageId) {
   }
 
   const urls = [siteUrl(business), ...targets.map((page) => siteUrl(business, page.slug))];
+
+  // The post-publish "Done" text — through sendMessage like everything else.
+  const home = siteUrl(business);
+  await sendMessage(base44, {
+    business_id: businessId,
+    channel: business.preferred_channel || "sms",
+    body:
+      targets.length > 1
+        ? `Done — all ${targets.length} pages are live: ${home}`
+        : `Done — "${targets[0].title}" is live: ${targets[0].public_url}`,
+  });
 
   // Nothing goes to a search engine until the owner has agreed to be published.
   if (!business.consent_to_publish) {

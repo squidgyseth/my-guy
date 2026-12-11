@@ -22,3 +22,10 @@ export const runBaseline = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(IdInput)
   .handler(({ data, context }) => checkVisibility(serviceRole(context), data.id, "baseline"));
+
+// The same questions again, once the pages are live — this is the number the
+// owner actually cares about.
+export const runAfterCheck = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(IdInput)
+  .handler(({ data, context }) => checkVisibility(serviceRole(context), data.id, "after"));

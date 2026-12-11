@@ -1,6 +1,8 @@
 import { secrets, waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
 import { generateContent } from "@/lib/content.server";
+import { buildGuyContext } from "@/lib/brain.server";
+import { sendMessage } from "@/lib/message.server";
 
 // Writing three pages takes longer than one request should hold, so it runs
 // after the response. Status flips to content_ready when it finishes.
@@ -90,18 +92,14 @@ async function applyExtraction(base44, businessId, data) {
   return base44.entities.Business.update(businessId, patch);
 }
 
-// The owner gets one voice-summary message per call. No SMS provider is wired
-// yet, so it is stored as not_sent.
+// The owner gets one voice-summary message per call. It goes through
+// sendMessage like every other outbound message; voice has no delivery path, so
+// it is stored as not_sent.
 async function saveVoiceSummary(base44, businessId, summary) {
   const body = String(summary || "").trim().slice(0, 300);
   if (!body) return null;
-  return base44.entities.Message.create({
-    business_id: businessId,
-    direction: "out",
-    channel: "voice",
-    body,
-    status: "not_sent",
-  });
+  const sent = await sendMessage(base44, { business_id: businessId, channel: "voice", body });
+  return sent.message || null;
 }
 
 export async function startCall(base44, businessId, mode = "interview") {
@@ -199,31 +197,17 @@ function parseArguments(value) {
 
 async function runTool(base44, name, args, message) {
   const businessId = args.business_id || message?.call?.metadata?.business_id || "";
-  if (!businessId) return { error: "No business_id." };
+  // The caller's own number is the fallback key: the same one guyBrain uses.
+  const phone = args.phone || message?.call?.customer?.number || "";
 
   if (name === "get_context") {
-    const business = await base44.entities.Business.get(businessId);
-    return {
-      business_name: business.business_name,
-      owner_name: business.owner_name || "",
-      trade: business.trade || "",
-      neighborhood: business.neighborhood || "",
-      city: business.city || "",
-      address: business.address || "",
-      phone: business.phone || "",
-      website: business.website || "",
-      scan_summary: business.scan_summary || "",
-      gaps: business.gaps || [],
-      target_questions: business.target_questions || [],
-      services: business.services || [],
-      service_area: business.service_area || [],
-      differentiators: business.differentiators || [],
-      owner_quotes: business.owner_quotes || [],
-      proud_job: business.proud_job || {},
-      current_news: business.current_news || "",
-      tone_notes: business.tone_notes || "",
-    };
+    // The exact same builder guyBrain uses, so the voice assistant answers from
+    // the same facts, persona and thread as the texts.
+    const context = await buildGuyContext(base44, { businessId, phone });
+    return context || { error: "No business on file." };
   }
+
+  if (!businessId) return { error: "No business_id." };
 
   if (name === "save_update") {
     const patch = {};

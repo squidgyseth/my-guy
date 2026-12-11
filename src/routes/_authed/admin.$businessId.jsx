@@ -8,6 +8,7 @@ import { ProfileTab } from "@/components/admin/tabs/ProfileTab";
 import { ScanTab } from "@/components/admin/tabs/ScanTab";
 import { CallTab } from "@/components/admin/tabs/CallTab";
 import { PagesTab } from "@/components/admin/tabs/PagesTab";
+import { MessagesTab } from "@/components/admin/tabs/MessagesTab";
 import { VisibilityTab } from "@/components/admin/tabs/VisibilityTab";
 
 export const Route = createFileRoute("/_authed/admin/$businessId")({
@@ -21,6 +22,7 @@ const TABS = [
   { value: "scan", label: "Scan" },
   { value: "call", label: "Call" },
   { value: "pages", label: "Pages" },
+  { value: "messages", label: "Messages" },
   { value: "visibility", label: "AI Visibility" },
 ];
 
@@ -30,13 +32,14 @@ async function items(promise) {
 }
 
 async function loadBusiness(businessId) {
-  const [business, interviews, pages, checks] = await Promise.all([
+  const [business, interviews, pages, checks, messages] = await Promise.all([
     base44.entities.Business.get(businessId),
     items(base44.entities.Interview.filter({ business_id: businessId }, { sort: "-created_date", limit: 20 })),
     items(base44.entities.ContentPiece.filter({ business_id: businessId }, { sort: "-created_date", limit: 50 })),
     items(base44.entities.VisibilityCheck.filter({ business_id: businessId }, { sort: "-created_date", limit: 100 })),
+    items(base44.entities.Message.filter({ business_id: businessId }, { sort: "-created_date", limit: 100 })),
   ]);
-  return { business, interviews, pages, checks };
+  return { business, interviews, pages, checks, messages };
 }
 
 function BusinessDetailPage() {
@@ -65,7 +68,7 @@ function BusinessDetailPage() {
     );
   }
 
-  const { business, interviews, pages, checks } = data;
+  const { business, interviews, pages, checks, messages } = data;
   const place = [business.neighborhood, business.city].filter(Boolean).join(" · ");
 
   return (
@@ -121,8 +124,11 @@ function BusinessDetailPage() {
         <TabsContent value="pages" className="mt-5">
           <PagesTab pages={pages} />
         </TabsContent>
+        <TabsContent value="messages" className="mt-5">
+          <MessagesTab messages={[...messages].reverse()} />
+        </TabsContent>
         <TabsContent value="visibility" className="mt-5">
-          <VisibilityTab business={business} checks={checks} />
+          <VisibilityTab business={business} checks={checks} pages={pages} />
         </TabsContent>
       </Tabs>
     </div>
