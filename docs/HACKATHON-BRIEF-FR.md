@@ -26,8 +26,7 @@ Design · Originalité (seule l'IA peut le faire) · Exécution technique (live,
 Nom du projet, track, équipe, description de 50 à 300 mots, vidéo démo (Loom), lien Base44, « comment Base44 et Oasis travaillent », SDK utilisés ; optionnel : GitHub, lien LinkedIn, image de couverture.
 
 ## Codes
-- Base44 Builder : PLUGNPLAYXBASE44-7C891099F9D7ADF1
-- VEED API : VEEDMADISONHACK (25 $) · VEED AI : HACKNYC2026
+- (retirés : codes sponsors, non publics)
 
 ## Gagnants passés (recherche du 11/12, 11 h ET)
 - AI Tinkerers NYC, 1re place : Labster Claw, des agents qui coordonnent un labo (planning, commandes, réservations, analyse) dans un chat de groupe (XMTP/Convos). 3e place : ConvoStation, des agents qui se forment entre eux dans un chat de groupe sécurisé.
