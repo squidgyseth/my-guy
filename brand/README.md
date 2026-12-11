@@ -6,3 +6,4 @@
 
 All made with Google Flow (Nano Banana). The plush style used the OpenAI Dots mascots as a style reference; those reference photos are not included.
 - `anim/` — 8-second animated loops of the mascot and each agent (made with Google Flow video from the crew images). Square 480px web versions here, original 1280x720 in `anim/hd/`.
+- `anim/transparent/` — the same loops with the background removed (macOS Vision subject masks, frame by frame): `<name>.webm` (VP9 with alpha, Chrome/Firefox) and `<name>-hevc.mp4` (HEVC with alpha, Safari). Use both as `<source>` in one `<video>`, HEVC first.
