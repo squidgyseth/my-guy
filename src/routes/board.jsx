@@ -193,7 +193,7 @@ function BoardPage() {
           </Tile>
 
           {/* Instagram carousel (L) */}
-          <Tile size="L" tag="INSTAGRAM" plush="video" delay={7}>
+          <Tile size="L" tag="INSTAGRAM · CAROUSEL MAKER" plush="copywriter" delay={7}>
             <p className="text-[18px] font-semibold">Your first carousel</p>
             <p className="mt-1 text-[13px]" style={{ color: MUTED }}>{carousel.pattern || "Carousel"} · {slides.length} slides</p>
             <div className="mt-3 flex gap-2 pr-28">
@@ -207,8 +207,17 @@ function BoardPage() {
             <Link to="/carousel" className="mt-3 inline-block text-[13px] font-semibold underline underline-offset-4">See all slides →</Link>
           </Tile>
 
+          {/* Video Editor (M) */}
+          <Tile size="M" tag="VIDEO · VIDEO EDITOR" plush="video" delay={8} status="working">
+            <p className="text-[18px] font-semibold">Your first clip</p>
+            <p className="mt-2 pr-28 text-[13px] leading-snug">
+              Text your guy a 1-minute phone video of a job. The Video Editor cuts it into a 15-30 s vertical clip with captions in your own words.
+            </p>
+            <p className="mt-2 text-[12px]" style={{ color: MUTED }}>Waits for your video</p>
+          </Tile>
+
           {/* What's next (M) */}
-          <Tile size="M" tag="NEXT STEP" plush="intake" delay={8} status="working">
+          <Tile size="M" tag="NEXT STEP" plush="intake" delay={9} status="working">
             <p className="text-[18px] font-semibold">One call unlocks the rest</p>
             <p className="mt-2 pr-28 text-[13px] leading-snug">
               Your site, press pitches and posts wait for 3 things only you have: a story from the trade, a quote in your words, and a photo of your work.
