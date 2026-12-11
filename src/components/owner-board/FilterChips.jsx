@@ -4,8 +4,8 @@ export const FILTERS = [
   { key: "all", label: "All" },
   { key: "ai", label: "AI visibility" },
   { key: "seo", label: "SEO" },
-  { key: "content", label: "Content" },
-  { key: "local", label: "Local" },
+  { key: "content", label: "Content & ads" },
+  { key: "press", label: "Press" },
   { key: "calls", label: "Calls & texts" },
 ];
 

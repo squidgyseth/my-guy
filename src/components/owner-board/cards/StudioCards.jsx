@@ -24,7 +24,7 @@ const Pill = ({ children, className = "bg-sun text-ink" }) => (
 export function PressCard() {
   return (
     <CardShell tone="mist">
-      <p className="eyebrow text-ink/55">Local press · Press agent</p>
+      <p className="eyebrow text-ink/55">Press relations · Press agent</p>
       <p className="headline mt-1 text-[26px] text-ink">5 outlets, 5 pitches</p>
       <p className="mt-1 max-w-[80%] text-[12px] text-ink/60">One family story: how a trade passes down since 1946. Critic {Math.round(PRESS_REVIEW.critic.percent)}/100.</p>
       <ul className="mt-3 space-y-1.5 pr-28">
