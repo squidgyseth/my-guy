@@ -1,6 +1,7 @@
 import { tradeLabel } from "@/lib/signup";
 import { siteUrl } from "@/lib/site-url";
 import { sendMessage } from "@/lib/message.server";
+import { startCall } from "@/lib/call-out.server";
 
 // Stage 6: one guy, one memory, three channels. `buildGuyContext` is the single
 // context builder — guyBrain (text/WhatsApp) and the Vapi webhook's get_context
@@ -44,7 +45,11 @@ async function findBusiness(base44, { businessId, phone }) {
   const normalised = normalisePhone(phone);
   if (!normalised) return null;
 
-  const found = await base44.entities.Business.filter({ phone: normalised }, { limit: 1 });
+  // The number we call, or any extra number they text us from.
+  const found = await base44.entities.Business.filter(
+    { $or: [{ phone: normalised }, { contact_phones: normalised }] },
+    { limit: 1 },
+  );
   return (Array.isArray(found) ? found : found.items || [])[0] || null;
 }
 
@@ -64,6 +69,61 @@ async function livePages(base44, businessId) {
   return list
     .filter((piece) => piece.public_url)
     .map((piece) => ({ title: piece.title || piece.question, url: piece.public_url, status: piece.status }));
+}
+
+const SEASONS = ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"];
+
+function squash(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/**
+ * Stage 7: what to write this month. Built only from what we already hold — the
+ * questions nobody has answered yet, whatever the owner said is happening, the
+ * season and the job they are proudest of. Three topics the guy can turn into
+ * pages with request_page while they are on the phone.
+ */
+export async function buildContentPlan(base44, context) {
+  const business = context.business;
+  const found = await base44.entities.ContentPiece.filter({ business_id: context.business_id }, { limit: 50 });
+  const pieces = Array.isArray(found) ? found : found.items || [];
+  const covered = new Set(pieces.map((piece) => squash(piece.question || piece.title)).filter(Boolean));
+
+  const open = (business.target_questions || []).filter((question) => !covered.has(squash(question)));
+  const plan = open.slice(0, 3).map((question) => ({
+    topic: question,
+    why: "Locals ask AI this and no page of yours answers it yet.",
+    source: "question",
+  }));
+
+  const place = business.neighborhood || business.city || "your area";
+  const season = SEASONS[new Date().getUTCMonth()];
+  const news = String(business.current_news || "").trim();
+  const proud = String(business.proud_job?.title || "").trim();
+
+  const fillers = [
+    news && { topic: news, why: "You told me this is happening — it makes a good short post.", source: "news" },
+    {
+      topic: `${business.trade_label || "Trade"} jobs to book before ${season} in ${place}`,
+      why: `It is ${season} — locals are searching for this now.`,
+      source: "season",
+    },
+    proud && {
+      topic: `The ${proud} job, written up as a case study`,
+      why: "You are proud of it — it proves the work.",
+      source: "proud_job",
+    },
+  ];
+
+  for (const item of fillers) {
+    if (plan.length >= 3) break;
+    if (item) plan.push(item);
+  }
+
+  return plan.slice(0, 3);
 }
 
 /**
@@ -114,9 +174,16 @@ export async function buildGuyContext(base44, { businessId, phone } = {}) {
 
 const REPLY_SCHEMA = {
   type: "object",
-  properties: { reply: { type: "string" } },
-  required: ["reply"],
+  properties: {
+    reply: { type: "string" },
+    call_me: { type: "boolean" },
+    call_reason: { type: "string" },
+  },
+  required: ["reply", "call_me"],
 };
+
+// The one line the owner gets when they ask to be phoned.
+const CALL_LINE = "On it, calling you now 📞";
 
 function guyPrompt(context, message, channel) {
   const business = context.business;
@@ -143,7 +210,9 @@ ${history || "none yet"}
 
 Their new message: "${message}"
 
-Write your reply as the guy. Reply with JSON {"reply": "..."} and nothing else.`;
+Decide whether they are asking you to phone them — "call me", "give me a ring", "can we chat about it", "let's talk about this month's content", any wording at all. If they are: set call_me to true, put the subject in call_reason as a few plain words (e.g. "plan this month's content"), and set reply to exactly "${CALL_LINE}". Otherwise set call_me to false and write the reply normally.
+
+Write your reply as the guy. Reply with JSON {"reply": "...", "call_me": false, "call_reason": ""} and nothing else.`;
 }
 
 /**
@@ -175,7 +244,10 @@ export async function guyBrain(base44, { phone, businessId, channel = "sms", mes
     response_json_schema: REPLY_SCHEMA,
   });
 
-  const reply = String(answer?.reply || "").trim();
+  // Asked to be phoned: the line is fixed, and the check-in call goes out to the
+  // number we hold for them with the reason attached.
+  const callMe = Boolean(answer?.call_me);
+  const reply = callMe ? CALL_LINE : String(answer?.reply || "").trim();
   if (!reply) return { ok: false, business_id: business.id, reply: "", error: "The guy had nothing to say." };
 
   const sent = await sendMessage(base44, {
@@ -186,5 +258,16 @@ export async function guyBrain(base44, { phone, businessId, channel = "sms", mes
     via,
   });
 
-  return { ok: true, business_id: business.id, reply, status: sent.status };
+  let call = null;
+  if (callMe) {
+    const reason = String(answer?.call_reason || "").trim().slice(0, 200);
+    try {
+      const started = await startCall(base44, business.id, "checkin", reason);
+      call = { attempted: true, ok: started.ok, call_reason: reason, error: started.error || "" };
+    } catch (error) {
+      call = { attempted: true, ok: false, call_reason: reason, error: String(error?.message || error) };
+    }
+  }
+
+  return { ok: true, business_id: business.id, reply, status: sent.status, call };
 }

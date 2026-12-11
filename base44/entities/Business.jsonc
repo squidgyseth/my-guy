@@ -23,6 +23,12 @@
     "phone": {
       "type": "string"
     },
+    "contact_phones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "website": {
       "type": "string"
     },

@@ -42,7 +42,12 @@ export const Route = createFileRoute("/api/public-routes/sms-inbound")({
           const text = firstValue(body?.message, body?.body, body?.text);
 
           const result = await guyBrain(base44, { phone: from, channel: "sms", message: text });
-          return Response.json({ ok: result.ok, reply: result.reply, status: result.status || "" });
+          return Response.json({
+            ok: result.ok,
+            reply: result.reply,
+            status: result.status || "",
+            call: result.call || null,
+          });
         }
 
         // Twilio form post — the TwiML reply is the outbound message.

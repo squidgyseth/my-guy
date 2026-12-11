@@ -1,5 +1,6 @@
 import { ChipList, Field, Panel, Pre } from "@/components/admin/Panel";
 import { PhoneEditor } from "@/components/admin/PhoneEditor";
+import { ContactPhonesEditor } from "@/components/admin/ContactPhonesEditor";
 import { tradeLabel } from "@/lib/signup";
 
 export function ProfileTab({ business }) {
@@ -13,6 +14,7 @@ export function ProfileTab({ business }) {
           <Field label="Neighborhood">{business.neighborhood}</Field>
           <Field label="City">{business.city}</Field>
           <Field label="Phone"><PhoneEditor business={business} /></Field>
+          <Field label="Contact numbers"><ContactPhonesEditor business={business} /></Field>
           <Field label="Website">
             {business.website ? (
               <a href={business.website} target="_blank" rel="noreferrer" className="text-primary hover:underline">

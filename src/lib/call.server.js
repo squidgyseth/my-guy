@@ -1,16 +1,18 @@
-import { secrets, waitUntil } from "base44:runtime";
+import { waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
 import { generateContent } from "@/lib/content.server";
-import { buildGuyContext } from "@/lib/brain.server";
+import { buildContentPlan, buildGuyContext } from "@/lib/brain.server";
 import { sendMessage } from "@/lib/message.server";
+
+// Outbound calls live in their own module so brain.server.js can place one
+// without importing this file. Re-exported so callers stay as they were.
+export { startCall } from "@/lib/call-out.server";
 
 // Writing three pages takes longer than one request should hold, so it runs
 // after the response. Status flips to content_ready when it finishes.
 function generateInBackground(base44, businessId) {
   waitUntil(generateContent(base44, businessId).catch(() => {}));
 }
-
-const VAPI_CALL_URL = "https://api.vapi.ai/call";
 
 const ARRAY_FIELDS = ["services", "service_area", "differentiators", "owner_quotes"];
 
@@ -102,63 +104,6 @@ async function saveVoiceSummary(base44, businessId, summary) {
   return sent.message || null;
 }
 
-export async function startCall(base44, businessId, mode = "interview") {
-  const business = await base44.entities.Business.get(businessId);
-
-  const apiKey = secrets.get("VAPI_API_KEY");
-  const assistantId = secrets.get("VAPI_ASSISTANT_ID");
-  const phoneNumberId = secrets.get("VAPI_PHONE_NUMBER_ID");
-
-  if (!apiKey || !assistantId || !phoneNumberId) {
-    return {
-      ok: false,
-      error: "Vapi not configured — add VAPI_API_KEY, VAPI_ASSISTANT_ID and VAPI_PHONE_NUMBER_ID in Secrets.",
-    };
-  }
-  if (!business.phone) {
-    return { ok: false, error: "This business has no phone number yet — add one on the Profile tab." };
-  }
-
-  const response = await fetch(VAPI_CALL_URL, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      assistantId,
-      phoneNumberId,
-      customer: { number: business.phone, name: business.owner_name || business.business_name },
-      assistantOverrides: {
-        variableValues: {
-          call_mode: mode,
-          business_id: business.id,
-          owner_name: business.owner_name || "",
-          business_name: business.business_name || "",
-          trade: business.trade || "",
-          neighborhood: business.neighborhood || "",
-          city: business.city || "",
-          scan_summary: business.scan_summary || "",
-          top_gap: (business.gaps || [])[0] || "",
-          top_question: (business.target_questions || [])[0] || "",
-        },
-      },
-      metadata: { business_id: business.id, mode },
-    }),
-  });
-
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    return { ok: false, error: data?.message || data?.error || `Vapi refused the call (${response.status}).` };
-  }
-
-  await base44.entities.Interview.create({
-    business_id: businessId,
-    vapi_call_id: data.id || "",
-    status: "calling",
-  });
-  await base44.entities.Business.update(businessId, { status: "calling" });
-
-  return { ok: true, interview_id: data.id || "" };
-}
-
 // The manual fallback: a transcript pasted from wherever, extracted the same way.
 export async function saveTranscript(base44, businessId, transcript) {
   const text = String(transcript || "").trim();
@@ -204,7 +149,26 @@ async function runTool(base44, name, args, message) {
     // The exact same builder guyBrain uses, so the voice assistant answers from
     // the same facts, persona and thread as the texts.
     const context = await buildGuyContext(base44, { businessId, phone });
-    return context || { error: "No business on file." };
+    if (!context) return { error: "No business on file." };
+
+    // A check-in call carries its reason: startCall puts it on the call metadata,
+    // and the assistant can pass it as an argument too.
+    const reason = String(
+      args.call_reason ||
+        message?.call?.metadata?.call_reason ||
+        message?.call?.assistantOverrides?.variableValues?.call_reason ||
+        "",
+    ).trim();
+
+    if (!reason) return context;
+
+    // The reason and the plan come first so the assistant leads with them.
+    const extra = { call_reason: reason };
+    // A content check-in gets the plan to walk the owner through.
+    if (/content|page|post|blog|month/i.test(reason)) {
+      extra.content_plan = await buildContentPlan(base44, context);
+    }
+    return { ...extra, ...context };
   }
 
   if (!businessId) return { error: "No business_id." };
