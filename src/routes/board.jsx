@@ -135,8 +135,14 @@ function BoardPage() {
               {feed.filter((f) => f.who !== "human").length} messages · {verdicts.length} Critic verdicts · nothing invented goes live
             </p>
             <div className="mt-3 flex -space-x-2">
-              {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press"].map((k) => (
-                <img key={k} src={`/crew/transparent/${k}.png`} alt="" className="h-10 w-10 object-contain" onError={(e) => (e.currentTarget.src = `/crew/${k}.jpg`)} />
+              {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press", "video"].map((k) => (
+                <img
+                  key={k}
+                  src={`/crew/transparent/${k}.png`}
+                  alt=""
+                  className="h-10 w-10 object-contain"
+                  onError={(e) => (e.currentTarget.src = `/crew/${k}.jpg`)}
+                />
               ))}
             </div>
             <Link to="/team" className="mt-3 inline-block text-[13px] font-semibold underline underline-offset-4">Watch them work →</Link>
