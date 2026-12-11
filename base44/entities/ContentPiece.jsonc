@@ -49,6 +49,12 @@
     },
     "published_at": {
       "type": "string"
+    },
+    "critic_score": {
+      "type": "number"
+    },
+    "critic_report": {
+      "type": "object"
     }
   },
   "required": [
