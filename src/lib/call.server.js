@@ -1,5 +1,12 @@
-import { secrets } from "base44:runtime";
+import { secrets, waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
+import { generateContent } from "@/lib/content.server";
+
+// Writing three pages takes longer than one request should hold, so it runs
+// after the response. Status flips to content_ready when it finishes.
+function generateInBackground(base44, businessId) {
+  waitUntil(generateContent(base44, businessId).catch(() => {}));
+}
 
 const VAPI_CALL_URL = "https://api.vapi.ai/call";
 
@@ -174,7 +181,8 @@ export async function saveTranscript(base44, businessId, transcript) {
   await base44.entities.Business.update(businessId, { status: "interviewed" });
   await saveVoiceSummary(base44, businessId, extracted?.summary || "");
 
-  // Stage 5 hooks in here: await generateContent(businessId)
+  // A finished interview is the trigger: write the pages, then mark content_ready.
+  generateInBackground(base44, businessId);
 
   return { ok: true, interview_id: interview.id };
 }
@@ -311,7 +319,8 @@ async function recordCallReport(base44, message) {
   await base44.entities.Business.update(businessId, { status: "interviewed" });
   await saveVoiceSummary(base44, businessId, summary || structured?.summary || "");
 
-  // Stage 5 hooks in here: await generateContent(businessId)
+  // A finished interview is the trigger: write the pages, then mark content_ready.
+  generateInBackground(base44, businessId);
 
   return {};
 }

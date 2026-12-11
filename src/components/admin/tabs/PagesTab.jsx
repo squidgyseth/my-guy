@@ -1,14 +1,39 @@
+import { useState } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ExternalLink } from "lucide-react";
 import { Panel } from "@/components/admin/Panel";
-
-const COMING_SOON = "Publishing switches on once pages are written.";
+import { publishPages } from "@/lib/content-fns";
 
 export function PagesTab({ pages }) {
+  const router = useRouter();
+  const publish = useServerFn(publishPages);
+  const [busy, setBusy] = useState("");
+  const [note, setNote] = useState("");
+  const businessId = pages?.[0]?.business_id;
+
+  async function onPublish(page) {
+    if (!businessId) return;
+    setBusy(page.id);
+    setNote("");
+    try {
+      const result = await publish({ data: { id: businessId, page_id: page.id } });
+      if (result.indexnow === "skipped") setNote(`Live. Not sent to search engines — ${result.reason}.`);
+      else if (result.indexnow === "sent") setNote("Live and sent to search engines.");
+      else setNote("Live, but the search engine ping failed.");
+      await router.invalidate();
+    } catch (error) {
+      setNote(error?.message || "Could not publish that page.");
+    } finally {
+      setBusy("");
+    }
+  }
+
   if (!pages?.length) {
     return (
       <Panel title="Pages">
         <p className="text-sm text-muted-foreground">
-          No pages yet. They're written after the call, one per question we want them named in.
+          No pages yet. They're written as soon as the interview is finished, one per question we want them named in.
         </p>
       </Panel>
     );
@@ -16,6 +41,7 @@ export function PagesTab({ pages }) {
 
   return (
     <div className="space-y-4">
+      {note && <p className="text-sm font-medium text-muted-foreground">{note}</p>}
       {pages.map((page) => (
         <Panel key={page.id}>
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -40,11 +66,11 @@ export function PagesTab({ pages }) {
               )}
               <button
                 type="button"
-                disabled
-                title={COMING_SOON}
-                className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground opacity-50"
+                disabled={page.status === "published" || busy === page.id}
+                onClick={() => onPublish(page)}
+                className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground disabled:opacity-50"
               >
-                Publish
+                {page.status === "published" ? "Live" : busy === page.id ? "Publishing…" : "Publish"}
               </button>
             </div>
           </div>
@@ -64,7 +90,9 @@ export function PagesTab({ pages }) {
           )}
         </Panel>
       ))}
-      <p className="text-xs text-muted-foreground">{COMING_SOON}</p>
+      <p className="text-xs text-muted-foreground">
+        Pages stay out of search engines and carry a demo banner until the owner approves publishing.
+      </p>
     </div>
   );
 }

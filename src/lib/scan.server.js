@@ -116,6 +116,11 @@ export async function scanPresence(base44, businessId) {
   };
   if (!business.website && found.website) update.website = found.website;
 
+  // No site of their own: we build them one. They already have one: we write
+  // the blog beside it and link back to it.
+  const website = update.website || business.website || "";
+  update.site_mode = website ? "blog" : "full_site";
+
   return base44.entities.Business.update(businessId, update);
 }
 
