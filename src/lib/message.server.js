@@ -54,10 +54,8 @@ async function sendGateway(number, body) {
   return { ok: true, provider_id: data?.id || "" };
 }
 
-async function numberFor(base44, businessId, to) {
-  if (to) return to;
-  const business = await base44.entities.Business.get(businessId).catch(() => null);
-  return business?.phone || "";
+async function businessFor(base44, businessId) {
+  return base44.entities.Business.get(businessId).catch(() => null);
 }
 
 /**
@@ -66,13 +64,15 @@ async function numberFor(base44, businessId, to) {
  *   auto  — send it (SMS through the configured provider)
  *   twiml — an inbound webhook is replying in its TwiML, so it is already sent
  *   agent — the WhatsApp agent sends the reply itself
+ * `reply` — the owner texted us first, so a reply goes out even without consent.
  * With no SMS provider configured the message is still saved, as not_sent.
  */
-export async function sendMessage(base44, { business_id, channel, body, to, via = "auto" }) {
+export async function sendMessage(base44, { business_id, channel, body, to, via = "auto", reply = false }) {
   const text = String(body || "").trim();
   if (!business_id || !text) return { ok: false, status: "not_sent", error: "Nothing to send." };
 
   let status = "not_sent";
+  let status_reason = "";
   let provider_id = "";
   let error = "";
 
@@ -80,20 +80,26 @@ export async function sendMessage(base44, { business_id, channel, body, to, via 
     if (via === "twiml") {
       status = "sent";
     } else {
-      const provider = await configuredProvider(base44);
-      if (provider) {
-        const number = await numberFor(base44, business_id, to);
-        const result = number
-          ? provider === "twilio"
-            ? await sendTwilio(number, text)
-            : await sendGateway(number, text)
-          : { ok: false, error: "No phone number on this business" };
-        if (result.ok) {
-          status = "sent";
-          provider_id = result.provider_id || "";
-        } else {
-          status = "failed";
-          error = result.error || "";
+      const business = await businessFor(base44, business_id);
+      // A2P: we only start a text to a business that ticked the consent box.
+      if (!reply && business?.sms_consent !== true) {
+        status_reason = "no_consent";
+      } else {
+        const provider = await configuredProvider(base44);
+        if (provider) {
+          const number = to || business?.phone || "";
+          const result = number
+            ? provider === "twilio"
+              ? await sendTwilio(number, text)
+              : await sendGateway(number, text)
+            : { ok: false, error: "No phone number on this business" };
+          if (result.ok) {
+            status = "sent";
+            provider_id = result.provider_id || "";
+          } else {
+            status = "failed";
+            error = result.error || "";
+          }
         }
       }
     }
@@ -108,6 +114,7 @@ export async function sendMessage(base44, { business_id, channel, body, to, via 
     channel,
     body: text.slice(0, 1200),
     status,
+    status_reason,
     provider_id,
   });
 

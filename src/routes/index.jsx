@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicShell } from "@/components/public/PublicShell";
 import { SignupForm } from "@/components/signup/SignupForm";
 
@@ -32,6 +32,18 @@ function HomePage() {
       <div className="mt-8">
         <SignupForm />
       </div>
+
+      <p className="mt-6 text-center text-xs text-muted-foreground">
+        <Link to="/privacy" className="font-semibold text-foreground/70 hover:text-foreground">
+          Privacy Policy
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          ·
+        </span>
+        <Link to="/terms" className="font-semibold text-foreground/70 hover:text-foreground">
+          Terms
+        </Link>
+      </p>
     </PublicShell>
   );
 }

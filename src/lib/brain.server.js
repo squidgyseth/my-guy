@@ -53,6 +53,11 @@ async function findBusiness(base44, { businessId, phone }) {
   return (Array.isArray(found) ? found : found.items || [])[0] || null;
 }
 
+// The SMS keyword handler needs the same lookup the brain uses.
+export async function findBusinessByPhone(base44, phone) {
+  return findBusiness(base44, { phone });
+}
+
 async function recentMessages(base44, businessId) {
   const found = await base44.entities.Message.filter({ business_id: businessId }, { sort: "-created_date", limit: 12 });
   const list = Array.isArray(found) ? found : found.items || [];
@@ -256,6 +261,8 @@ export async function guyBrain(base44, { phone, businessId, channel = "sms", mes
     body: reply,
     to: business.phone,
     via,
+    // Answering a text they sent us, so consent does not gate the reply.
+    reply: true,
   });
 
   let call = null;

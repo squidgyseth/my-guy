@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guyBrain } from "@/lib/brain.server";
+import { handleKeyword } from "@/lib/consent.server";
 
 // PUBLIC: the SMS provider posts here. Two shapes, one brain.
 //   Twilio    — form-encoded (From, Body), answers with TwiML so the reply is the
@@ -41,6 +42,12 @@ export const Route = createFileRoute("/api/public-routes/sms-inbound")({
           const from = firstValue(body?.from, body?.sender, body?.source, body?.phoneNumber);
           const text = firstValue(body?.message, body?.body, body?.text);
 
+          // Opt-out, opt-in and help are answered before the guy ever sees them.
+          const keyword = await handleKeyword(base44, { phone: from, message: text, channel: "sms", via: "auto" });
+          if (keyword.handled) {
+            return Response.json({ ok: true, reply: keyword.reply, status: keyword.status || "", call: null });
+          }
+
           const result = await guyBrain(base44, { phone: from, channel: "sms", message: text });
           return Response.json({
             ok: result.ok,
@@ -54,6 +61,9 @@ export const Route = createFileRoute("/api/public-routes/sms-inbound")({
         const form = await request.formData().catch(() => null);
         const from = firstValue(form?.get("From"), form?.get("from"));
         const text = firstValue(form?.get("Body"), form?.get("body"));
+
+        const keyword = await handleKeyword(base44, { phone: from, message: text, channel: "sms", via: "twiml" });
+        if (keyword.handled) return twiml(keyword.reply);
 
         const result = await guyBrain(base44, { phone: from, channel: "sms", message: text, via: "twiml" });
         return twiml(result.reply);

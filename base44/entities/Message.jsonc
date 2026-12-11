@@ -49,6 +49,9 @@
         "gray"
       ]
     },
+    "status_reason": {
+      "type": "string"
+    },
     "provider_id": {
       "type": "string"
     }

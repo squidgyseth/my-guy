@@ -5,6 +5,7 @@ import { createBusiness } from "@/lib/server-fns";
 import { TRADES, normalisePhone } from "@/lib/signup";
 import { SignupInput, SignupSelect } from "@/components/signup/SignupInput";
 import { ChannelPicker } from "@/components/signup/ChannelPicker";
+import { ConsentCheckbox } from "@/components/signup/ConsentCheckbox";
 
 const INITIAL = {
   owner_name: "",
@@ -15,6 +16,7 @@ const INITIAL = {
   phone: "",
   website: "",
   preferred_channel: "sms",
+  sms_consent: false,
 };
 
 export function SignupForm() {
@@ -53,6 +55,7 @@ export function SignupForm() {
           phone: normalisePhone(form.phone),
           website: form.website.trim(),
           preferred_channel: form.preferred_channel,
+          sms_consent: form.sms_consent,
         },
       });
       navigate({
@@ -119,6 +122,10 @@ export function SignupForm() {
           error={errors.phone}
           placeholder="+1 917 555 0123"
           autoComplete="tel"
+        />
+        <ConsentCheckbox
+          checked={form.sms_consent}
+          onChange={(checked) => setForm((current) => ({ ...current, sms_consent: checked }))}
         />
         <SignupInput
           label="Website (optional)"

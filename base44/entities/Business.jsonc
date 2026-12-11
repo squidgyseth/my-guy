@@ -129,6 +129,14 @@
       "type": "boolean",
       "default": false
     },
+    "sms_consent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sms_consent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "preferred_channel": {
       "type": "string",
       "enum": [

@@ -91,7 +91,16 @@ function BusinessDetailPage() {
               {[business.trade, place].filter(Boolean).join(" · ")}
             </p>
           </div>
-          <StatusBadge status={business.status} />
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              to="/admin/live/$businessId"
+              params={{ businessId }}
+              className="guy-btn bg-foreground px-4 py-2 text-xs text-background"
+            >
+              Big screen
+            </Link>
+            <StatusBadge status={business.status} />
+          </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
           <span>{business.phone || "No phone set yet"}</span>

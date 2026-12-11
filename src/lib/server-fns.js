@@ -12,6 +12,8 @@ const SignupInput = z.object({
   phone: z.string().trim().min(7).max(32),
   website: z.string().trim().max(300).optional(),
   preferred_channel: z.enum(["sms", "voice", "whatsapp"]),
+  // A2P: optional, and the form submits without it.
+  sms_consent: z.boolean().optional(),
 });
 
 // Deliberately public: the sign-up form is the front door, so the server picks
@@ -34,6 +36,8 @@ export const createBusiness = createServerFn({ method: "POST" })
       slug: slugify(data.business_name),
       status_token: statusToken,
       consent_to_publish: false,
+      sms_consent: data.sms_consent === true,
+      sms_consent_at: data.sms_consent === true ? new Date().toISOString() : "",
     });
     // Scan + baseline run after this response, so the form never waits on them.
     startPipelineInBackground(context.getBase44().asServiceRole, created.id);
