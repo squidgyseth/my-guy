@@ -60,7 +60,7 @@ https://github.com/squidgyseth/my-guy
 ⚠️ Marceau posts the text below, then pastes the link here.
 
 ## Cover image (optional)
-The plush crew: `public/brand/crew` in the repo, or a screenshot of /owner.
+`public/brand/cover.jpg` (homepage screenshot: "Everyone has a guy. Now your company does too." with the plush Guy). Public link: https://raw.githubusercontent.com/squidgyseth/my-guy/cover-image/public/brand/cover.jpg
 
 ---
 
