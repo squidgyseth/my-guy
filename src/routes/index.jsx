@@ -3,6 +3,8 @@ import { PublicShell } from "@/components/public/PublicShell";
 import { SignupForm } from "@/components/signup/SignupForm";
 
 export const Route = createFileRoute("/")({
+  // The form is fully interactive; render it client-side like the rest of the app.
+  ssr: false,
   head: () => ({
     meta: [
       { title: "My Guy — get found on ChatGPT" },
