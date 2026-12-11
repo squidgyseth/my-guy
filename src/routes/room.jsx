@@ -1,11 +1,13 @@
 // Agent Room (owner: Mars). The demo screen: the Oasis back office working on one
 // business, drawn instead of read. Live from the Oasis room when OASIS_API_KEY is set,
 // otherwise the recorded M&T run. Open /room on the projector.
+// Design: same brand sheet as /team (Geist, ink/paper, red for scores and the call to
+// act only, plush crew in /public/crew and /public/anim).
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { motion } from "framer-motion";
-import { Search, Compass, PenLine, ShieldCheck, Phone, X, Lock, ArrowUpRight } from "lucide-react";
 import { getAgentRoom } from "@/lib/agent-room-fns";
 import { SiteNav } from "@/components/crew/SiteNav";
 
@@ -16,19 +18,38 @@ export const Route = createFileRoute("/room")({
       { title: "Agent room — My Guy" },
       { name: "robots", content: "noindex" },
     ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" },
+    ],
   }),
   component: AgentRoomPage,
 });
 
+const INK = "#0B0B0B";
+const PAPER = "#FAFAF7";
+const LINE = "#E2E2DC";
+const MUTED = "#6B6B66";
+const RED = "#FF4A1C";
+const GREEN = "#7ED957";
+const SANS = "Geist, Inter, system-ui, sans-serif";
+const MONO = "'Geist Mono', ui-monospace, monospace";
+
 const PASS = 70;
 
-const TEAM = [
-  { key: "monitor", name: "Visibility Monitor", job: "Asks AI what customers ask", Icon: Search, color: "hsl(174 45% 40%)" },
-  { key: "strategist", name: "Strategist", job: "Decides what to say, to whom", Icon: Compass, color: "hsl(43 90% 50%)" },
-  { key: "copywriter", name: "Copywriter", job: "Writes pages AI can quote", Icon: PenLine, color: "hsl(340 65% 55%)" },
-  { key: "critic", name: "Critic", job: "Blocks anything unproven", Icon: ShieldCheck, color: "hsl(25 100% 50%)" },
-];
-const COLOR = Object.fromEntries(TEAM.map((t) => [t.key, t.color]));
+const CREW = {
+  monitor: { name: "Visibility monitor", handle: "@visibility", img: "auditor", anim: "auditor", tint: "#DCE8FF", accent: "#2F5BFF", job: "Asks AI what customers ask" },
+  strategist: { name: "The strategist", handle: "@strategist", img: "strategist", anim: "strategist", tint: "#FFE0F1", accent: "#FF7AC6", job: "Decides what to say, to whom" },
+  copywriter: { name: "The copywriter", handle: "@copywriter", img: "copywriter", anim: "copywriter", tint: "#EDE3FF", accent: "#7C5CFF", job: "Writes pages AI can quote" },
+  critic: { name: "The critic", handle: "@critic", img: "critic", anim: "critic", tint: "#E2E2DC", accent: INK, job: "Blocks anything unproven" },
+  site: { name: "Site builder", handle: "@site", img: "site", fallback: "video", anim: null, tint: "#F3E6D8", accent: "#8B5A2B", job: "Builds the site on Base44" },
+  geo: { name: "GEO engineer", handle: "@geo", img: "geo", fallback: "intake", anim: null, tint: "#DCE4FF", accent: "#1E3A8A", job: "Makes AI find and cite them" },
+  press: { name: "Press agent", handle: "@press", img: "press", anim: "press", tint: "#D6F3F1", accent: "#0F9D8A", job: "Gets local press to mention them" },
+  carousel: { name: "Carousel maker", handle: "@carousel", img: "copywriter", anim: null, tint: "#F6DCC6", accent: "#D9773A", job: "Turns the message into carousels" },
+  video: { name: "Video editor", handle: "@video", img: "video", anim: null, tint: "#FFE1E7", accent: "#E11D48", job: "Cuts the owner's video into a clip" },
+  human: { name: "My Guy app", handle: "@myguy", img: "guy", anim: "mascot", tint: "#FFF1B8", accent: RED, job: "" },
+};
+const BRAIN = ["monitor", "strategist", "copywriter", "critic"];
 
 // Criteria the Critic scored 0, in owner language, most telling first.
 const MISSING = [
@@ -54,19 +75,21 @@ function AgentRoomPage() {
   });
 
   if (isLoading || !data) {
-    return <div className="min-h-screen bg-background" />;
+    return <div style={{ minHeight: "100vh", background: PAPER }} />;
   }
 
   const lastWho = data.feed.at(-1)?.who;
   const missing = missingFrom(data.pages);
+  const blocked = data.pages.filter((p) => !p.rounds.at(-1)?.pass).length;
+  const rounds = data.pages.reduce((n, p) => n + p.rounds.length, 0);
 
   return (
-    <div className="min-h-screen bg-background px-8 py-5 text-foreground">
-      <div className="mx-auto max-w-[1400px] space-y-5">
+    <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen px-8 py-5">
+      <div className="mx-auto max-w-[1440px] space-y-5">
         <SiteNav />
-        <Header data={data} />
-        <TeamStrip working={data.working} lastWho={lastWho} />
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr_1.25fr]">
+        <Header data={data} blocked={blocked} rounds={rounds} />
+        <CrewStrip working={data.working} lastWho={lastWho} />
+        <div className="grid gap-5 lg:grid-cols-[1fr_1fr_1.2fr]">
           <BaselineCard baseline={data.baseline} />
           <PlanCard strategy={data.strategy} />
           <GateCard pages={data.pages} missing={missing} />
@@ -77,213 +100,307 @@ function AgentRoomPage() {
   );
 }
 
-function Header({ data }) {
+function Panel({ children, className = "", style }) {
+  return (
+    <section style={{ background: "#FFFFFF", border: `1px solid ${LINE}`, ...style }} className={`rounded-[24px] ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+function Eyebrow({ children, color = MUTED, className = "" }) {
+  return (
+    <p style={{ fontFamily: MONO, color }} className={`text-[11px] tracking-[0.08em] ${className}`}>
+      {children}
+    </p>
+  );
+}
+
+function Header({ data, blocked, rounds }) {
+  const b = data.baseline;
   return (
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex items-center gap-4">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-foreground font-heading text-lg font-bold text-background">
-          MG
-        </span>
+        <img src="/brand/logo.png" alt="My Guy" width="48" height="48" style={{ objectFit: "contain" }} />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Your guy's team, at work</p>
-          <h1 className="font-heading text-3xl font-extrabold leading-tight">
-            M&amp;T Plumbing &amp; Heating <span className="text-muted-foreground">· 120 E 13th St · since 1946</span>
+          <Eyebrow>
+            AGENT ROOM · {data.live ? "LIVE ON OASIS" : "RECORDED ON OASIS, DEC 11"}
+            {data.last_at ? ` · LAST MOVE ${nyTime(data.last_at).toUpperCase()}` : ""}
+          </Eyebrow>
+          <h1 className="text-[32px] font-bold leading-tight" style={{ letterSpacing: "-0.03em" }}>
+            M&amp;T Plumbing &amp; Heating <span style={{ color: MUTED, fontWeight: 500 }}>· 120 E 13th St · since 1946</span>
           </h1>
         </div>
       </div>
-      <div className="flex items-center gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
+      <div className="flex flex-wrap items-center gap-3">
+        {b && <Stat value={`${b.named_in}/${b.tested}`} label="AI ANSWERS NAME M&T" red />}
+        <Stat value={data.pages.length} label="PAGES DRAFTED" />
+        <Stat value={rounds} label="CRITIC ROUNDS" />
+        <Stat value={blocked} label="BLOCKED" red={blocked > 0} />
+        <span
+          style={{ fontFamily: MONO, background: "#FFFFFF", border: `1px solid ${LINE}` }}
+          className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[11px] tracking-[0.06em]"
+        >
           <span className="relative flex h-2.5 w-2.5">
-            {data.live && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />}
-            <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${data.live ? "bg-emerald-500" : "bg-muted-foreground"}`} />
+            {data.live && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: GREEN }} />}
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: data.live ? GREEN : MUTED }} />
           </span>
-          {data.live ? "Live from Oasis" : "Recorded Oasis run"}
-          {data.last_at && <span className="text-muted-foreground">· last move {nyTime(data.last_at)}</span>}
+          {data.live ? "LIVE" : "REPLAY"}
         </span>
         <a
           href={`https://joinoasis.com/rooms/${data.room_id}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background"
+          style={{ background: INK, color: PAPER }}
+          className="rounded-full px-5 py-2.5 text-sm font-semibold"
         >
-          Open the room <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          Open the room ↗
         </a>
       </div>
     </header>
   );
 }
 
-function TeamStrip({ working, lastWho }) {
+function Stat({ value, label, red = false }) {
   return (
-    <section className="guy-card relative overflow-hidden px-8 py-4">
-      <div className="absolute left-[12%] right-[12%] top-[40px] h-[3px] rounded-full bg-border" aria-hidden="true" />
-      <motion.div
-        className="absolute top-[35px] h-3 w-3 rounded-full bg-primary"
-        initial={{ left: "12%" }}
-        animate={{ left: ["12%", "88%"] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      />
-      <ol className="relative grid grid-cols-4 gap-4">
-        {TEAM.map((t) => {
-          const busy = working.includes(t.key);
-          const just = !busy && lastWho === t.key;
-          return (
-            <li key={t.key} className="flex flex-col items-center text-center">
-              <motion.span
-                className="grid h-12 w-12 place-items-center rounded-full text-white shadow-sm"
-                style={{ background: t.color }}
-                animate={busy ? { scale: [1, 1.12, 1] } : { scale: 1 }}
-                transition={{ duration: 1.2, repeat: busy ? Infinity : 0 }}
-              >
-                <t.Icon className="h-6 w-6" aria-hidden="true" />
-              </motion.span>
-              <span className="mt-2 font-heading text-lg font-bold leading-tight">{t.name}</span>
-              <span className="text-sm text-muted-foreground">{t.job}</span>
-              <span className="mt-1 h-5 text-xs font-semibold" style={{ color: t.color }}>
-                {busy ? "Working…" : just ? "Just posted" : ""}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-}
-
-function CardTitle({ step, title, color }) {
-  return (
-    <div className="mb-4 flex items-center gap-2">
-      <span className="grid h-6 w-6 place-items-center rounded-full text-xs font-bold text-white" style={{ background: color }}>
-        {step}
-      </span>
-      <h2 className="font-heading text-lg font-bold">{title}</h2>
+    <div style={{ background: "#FFFFFF", border: `1px solid ${LINE}` }} className="rounded-2xl px-4 py-1.5 text-center">
+      <motion.p
+        key={value}
+        className="text-2xl font-bold leading-tight"
+        style={{ letterSpacing: "-0.03em", color: red ? RED : INK }}
+        initial={{ scale: 1.3 }}
+        animate={{ scale: 1 }}
+      >
+        {value}
+      </motion.p>
+      <p style={{ fontFamily: MONO, color: MUTED }} className="text-[10px] tracking-[0.06em]">{label}</p>
     </div>
   );
 }
 
+function Face({ who, size = 44, live = false }) {
+  const c = CREW[who] || CREW.human;
+  const [src, setSrc] = useState(`/crew/${c.img}.jpg`);
+  const style = { width: size, height: size, objectFit: "cover", borderRadius: size > 60 ? 16 : 999, background: c.tint, display: "block", flexShrink: 0 };
+  if (live && c.anim) {
+    return <video src={`/anim/${c.anim}.mp4`} poster={src} autoPlay muted loop playsInline style={style} aria-label={c.name} />;
+  }
+  return <img src={src} alt={c.name} style={style} onError={() => c.fallback && setSrc(`/crew/${c.fallback}.jpg`)} />;
+}
+
+function CrewStrip({ working, lastWho }) {
+  return (
+    <Panel className="p-4">
+      <p className="mb-3 flex items-baseline gap-2 px-1">
+        <span style={{ fontFamily: MONO }} className="text-xs font-medium tracking-[0.08em]">THE BRAIN</span>
+        <span style={{ color: MUTED }} className="text-sm">four agents, one hand-off at a time</span>
+      </p>
+      <ol className="grid gap-3 md:grid-cols-4">
+        {BRAIN.map((key, i) => {
+          const c = CREW[key];
+          const busy = working.includes(key);
+          const just = !busy && lastWho === key;
+          return (
+            <motion.li
+              key={key}
+              className="relative flex items-center gap-3 rounded-2xl p-2"
+              style={{ background: c.tint, outline: busy ? `2px solid ${INK}` : "none" }}
+              animate={{ scale: busy ? 1.02 : 1 }}
+            >
+              <Face who={key} size={60} live={busy} />
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-center gap-x-2">
+                  <span className="text-[16px] font-semibold">{c.name}</span>
+                  <span style={{ fontFamily: MONO, color: "#3D3D3A" }} className="text-[11px]">{c.handle}</span>
+                </p>
+                <p className="text-[12.5px] leading-snug" style={{ color: "#2A2A28" }}>{c.job}</p>
+                <span
+                  style={{ fontFamily: MONO, background: busy ? INK : "#FFFFFF", color: busy ? PAPER : INK, visibility: busy || just ? "visible" : "hidden" }}
+                  className="mt-1 inline-block rounded-full px-2 py-0.5 text-[10px]"
+                >
+                  {busy ? "● WORKING" : "JUST POSTED"}
+                </span>
+              </div>
+              {i < BRAIN.length - 1 && (
+                <span aria-hidden="true" style={{ fontFamily: MONO, color: MUTED }} className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-sm md:block">
+                  →
+                </span>
+              )}
+            </motion.li>
+          );
+        })}
+      </ol>
+    </Panel>
+  );
+}
+
+function CardHead({ step, who, title }) {
+  const c = CREW[who];
+  return (
+    <div className="mb-4 flex items-center gap-3">
+      <Face who={who} size={44} />
+      <div>
+        <Eyebrow>
+          {step} · {c.handle.toUpperCase()}
+        </Eyebrow>
+        <h2 className="text-[20px] font-semibold leading-tight" style={{ letterSpacing: "-0.02em" }}>{title}</h2>
+      </div>
+    </div>
+  );
+}
+
+function Waiting({ children }) {
+  return <p style={{ color: MUTED }} className="text-[15px]">{children}</p>;
+}
+
 function BaselineCard({ baseline }) {
-  if (!baseline) return <section className="guy-card p-6"><CardTitle step="1" title="What AI says today" color={COLOR.monitor} /><p className="text-muted-foreground">Waiting for the Visibility Monitor…</p></section>;
+  if (!baseline) {
+    return (
+      <Panel className="p-6">
+        <CardHead step="01" who="monitor" title="What AI says today" />
+        <Waiting>Waiting for the visibility monitor…</Waiting>
+      </Panel>
+    );
+  }
   const max = Math.max(...baseline.competitors.map((c) => c.answers), 1);
   return (
-    <section className="guy-card p-6">
-      <CardTitle step="1" title="What AI says today" color={COLOR.monitor} />
+    <Panel className="p-6">
+      <CardHead step="01" who="monitor" title="What AI says today" />
       <div className="flex items-baseline gap-3">
         <motion.span
-          className="font-heading text-7xl font-extrabold leading-none text-destructive"
+          className="text-[76px] font-bold leading-none"
+          style={{ color: RED, letterSpacing: "-0.05em" }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
           {baseline.named_in}/{baseline.tested}
         </motion.span>
-        <span className="text-base font-medium text-muted-foreground">AI answers name M&amp;T</span>
+        <span style={{ color: MUTED }} className="text-[15px]">AI answers name M&amp;T</span>
       </div>
       <ul className="mt-5 space-y-2">
         {baseline.answers.map((a) => (
-          <li key={a.question} className="flex gap-2 text-sm">
-            <X className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <li key={a.question} style={{ background: PAPER, border: `1px solid ${LINE}` }} className="flex gap-2 rounded-xl px-3 py-2 text-[13.5px] leading-snug">
+            <span style={{ color: RED }} className="font-bold" aria-hidden="true">✕</span>
             <span>
-              <span className="font-medium">“{a.question}”</span>
-              {a.instead.length > 0 && <span className="text-muted-foreground"> → {a.instead.slice(0, 2).map(shortName).join(", ")}</span>}
+              “{a.question}”
+              {a.instead.length > 0 && (
+                <span style={{ fontFamily: MONO, color: MUTED }} className="block text-[11px]">
+                  → {a.instead.slice(0, 2).map(shortName).join(", ")}
+                </span>
+              )}
             </span>
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Named instead</p>
+      <Eyebrow className="mt-5">NAMED INSTEAD</Eyebrow>
       <div className="mt-2 space-y-2">
         {baseline.competitors.map((c, i) => (
           <div key={c.name} className="flex items-center gap-3 text-sm">
             <span className="w-28 shrink-0 truncate font-medium">{shortName(c.name)}</span>
-            <div className="h-3 flex-1 rounded-full bg-muted">
+            <div className="h-2.5 flex-1 rounded-full" style={{ background: LINE }}>
               <motion.div
-                className="h-3 rounded-full bg-foreground/70"
+                className="h-2.5 rounded-full"
+                style={{ background: INK }}
                 initial={{ width: 0 }}
                 animate={{ width: `${(c.answers / max) * 100}%` }}
                 transition={{ delay: 0.2 + i * 0.15, duration: 0.6 }}
               />
             </div>
-            <span className="w-6 text-right font-semibold">{c.answers}</span>
+            <span style={{ fontFamily: MONO }} className="w-6 text-right">{c.answers}</span>
           </div>
         ))}
       </div>
-    </section>
+    </Panel>
   );
 }
 
 function PlanCard({ strategy }) {
   return (
-    <section className="guy-card p-6">
-      <CardTitle step="2" title="The plan" color={COLOR.strategist} />
+    <Panel className="p-6">
+      <CardHead step="02" who="strategist" title="The plan" />
       {!strategy ? (
-        <p className="text-muted-foreground">Waiting for the Strategist…</p>
+        <Waiting>Waiting for the strategist…</Waiting>
       ) : (
         <>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">The one sentence to remember</p>
-          <blockquote className="mt-2 border-l-4 pl-4 font-heading text-xl font-bold leading-snug" style={{ borderColor: COLOR.strategist }}>
-            {strategy.core_message}
+          <Eyebrow>THE ONE SENTENCE TO REMEMBER</Eyebrow>
+          <blockquote
+            className="mt-2 border-l-4 pl-4 text-[21px] font-semibold leading-snug"
+            style={{ borderColor: CREW.strategist.accent, letterSpacing: "-0.02em" }}
+          >
+            “{strategy.core_message}”
           </blockquote>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Who we talk to</p>
-          <ul className="mt-2 space-y-3">
+          <Eyebrow className="mt-6">WHO WE TALK TO</Eyebrow>
+          <ul className="mt-2 space-y-2">
             {strategy.profiles.map((p, i) => (
               <motion.li
                 key={p.name}
-                className="rounded-2xl bg-muted/60 p-3"
+                className="rounded-2xl p-3"
+                style={{ background: CREW.strategist.tint }}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.15 * i }}
               >
-                <p className="font-semibold">{profileName(p.name)}</p>
-                {p.fear && <p className="mt-0.5 text-sm text-muted-foreground">Afraid that: {lower(p.fear)}</p>}
+                <p className="text-[15px] font-semibold">{profileName(p.name)}</p>
+                {p.fear && (
+                  <p className="mt-0.5 text-[13px] leading-snug" style={{ color: "#2A2A28" }}>
+                    Afraid that: {lower(p.fear)}
+                  </p>
+                )}
               </motion.li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-muted-foreground">Built on Cialdini, Made to Stick, Blair Warren, Schwartz, Hormozi, STEPPS.</p>
+          <p style={{ fontFamily: MONO, color: MUTED }} className="mt-4 text-[10.5px] leading-relaxed">
+            BUILT ON CIALDINI · MADE TO STICK · BLAIR WARREN · SCHWARTZ · HORMOZI · STEPPS
+          </p>
         </>
       )}
-    </section>
+    </Panel>
   );
 }
 
 function GateCard({ pages, missing }) {
   const anyPassed = pages.some((p) => p.rounds.at(-1)?.pass);
   return (
-    <section className="guy-card p-6">
-      <CardTitle step="3" title="The Critic's gate" color={COLOR.critic} />
+    <Panel className="p-6">
+      <CardHead step="03" who="critic" title="The critic's gate" />
       {pages.length === 0 ? (
-        <p className="text-muted-foreground">The Copywriter is drafting…</p>
+        <Waiting>The copywriter is drafting…</Waiting>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">Every page is scored on 36 marketing criteria. Below {PASS}, it doesn't go live.</p>
-          <div className="mt-3 space-y-3">
+          <p style={{ color: MUTED }} className="text-[13.5px]">
+            Every page is scored on 36 criteria from 6 marketing books. Under {PASS}, it goes back.
+          </p>
+          <div className="mt-4 space-y-4">
             {pages.map((p, i) => (
               <PageGate key={p.page} page={p} index={i} />
             ))}
           </div>
           {!anyPassed && missing.length > 0 && (
-            <div className="mt-4 rounded-2xl border-2 border-primary/40 bg-accent p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Why nothing is published yet</p>
-              <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-5 rounded-[20px] p-4" style={{ background: "#FFF1B8" }}>
+              <Eyebrow color={INK}>WHY NOTHING IS PUBLISHED YET</Eyebrow>
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {missing.map((m) => (
-                  <span key={m} className="rounded-full bg-card px-3 py-1 text-sm font-semibold">{m}</span>
+                  <span key={m} style={{ background: "#FFFFFF" }} className="rounded-full px-3 py-1 text-[13px] font-medium">
+                    {m}
+                  </span>
                 ))}
               </div>
               <div className="mt-4 flex items-center gap-3">
-                <motion.span
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-white"
-                  animate={{ rotate: [0, -12, 12, -12, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity, repeatDelay: 1.6 }}
-                >
-                  <Phone className="h-5 w-5" aria-hidden="true" />
-                </motion.span>
-                <p className="font-heading text-lg font-bold leading-snug">
-                  No invented facts. So your guy calls the owner to get them.
-                </p>
+                <Face who="human" size={56} live />
+                <div>
+                  <p className="text-[17px] font-semibold leading-snug" style={{ letterSpacing: "-0.02em" }}>
+                    No invented facts. So your guy calls the owner to get them.
+                  </p>
+                  <span style={{ background: RED, color: "#FFFFFF" }} className="mt-2 inline-block rounded-full px-4 py-1.5 text-sm font-semibold">
+                    Your guy is calling M&amp;T →
+                  </span>
+                </div>
               </div>
             </div>
           )}
         </>
       )}
-    </section>
+    </Panel>
   );
 }
 
@@ -293,31 +410,35 @@ function PageGate({ page, index }) {
   return (
     <div>
       <div className="flex items-center justify-between gap-2">
-        <p className="font-semibold">
-          {place} <span className="font-normal text-muted-foreground">{topic}</span>
+        <p className="text-[15px] font-semibold">
+          {place} <span style={{ color: MUTED, fontWeight: 400 }}>{topic}</span>
         </p>
-        {last.pass ? (
-          <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">Passed</span>
-        ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-destructive px-2.5 py-0.5 text-xs font-bold text-white">
-            <Lock className="h-3 w-3" aria-hidden="true" /> Blocked
-          </span>
-        )}
+        <span
+          style={{ fontFamily: MONO, background: last.pass ? GREEN : INK, color: last.pass ? INK : PAPER }}
+          className="rounded-full px-2 py-0.5 text-[10px]"
+        >
+          {last.pass ? "PASSED" : "BLOCKED"}
+        </span>
       </div>
       <div className="mt-2 space-y-1.5">
         {page.rounds.map((r, j) => (
           <div key={j} className="flex items-center gap-3">
-            <span className="w-16 shrink-0 text-xs font-medium text-muted-foreground">{j === 0 ? "Draft" : `Rewrite ${j}`}</span>
-            <div className="relative h-4 flex-1 rounded-full bg-muted">
+            <span style={{ fontFamily: MONO, color: MUTED }} className="w-[72px] shrink-0 text-[10.5px]">
+              {j === 0 ? "DRAFT" : `REWRITE ${j}`}
+            </span>
+            <div className="relative h-2.5 flex-1 rounded-full" style={{ background: LINE }}>
               <motion.div
-                className={`h-4 rounded-full ${r.pass ? "bg-emerald-600" : r.score >= 60 ? "bg-primary" : "bg-destructive"}`}
+                className="h-2.5 rounded-full"
+                style={{ background: r.pass ? GREEN : RED }}
                 initial={{ width: 0 }}
                 animate={{ width: `${r.score}%` }}
                 transition={{ delay: 0.3 + index * 0.25 + j * 0.5, duration: 0.8, ease: "easeOut" }}
               />
-              <span className="absolute top-[-3px] h-[22px] w-[2px] bg-foreground" style={{ left: `${PASS}%` }} aria-hidden="true" />
+              <span className="absolute top-[-4px] h-[18px] w-[2px]" style={{ left: `${PASS}%`, background: INK }} aria-hidden="true" />
             </div>
-            <span className="w-9 text-right font-heading text-base font-bold">{r.score}</span>
+            <span style={{ fontFamily: MONO }} className="w-14 text-right text-[14px] font-medium">
+              {r.score}/100
+            </span>
           </div>
         ))}
       </div>
@@ -328,22 +449,48 @@ function PageGate({ page, index }) {
 function Feed({ feed }) {
   const items = feed.filter((f) => f.who !== "human").slice(-8);
   return (
-    <section className="guy-card p-6">
-      <h2 className="mb-4 font-heading text-lg font-bold">Hand-offs in the room</h2>
-      <ol className="grid gap-3 md:grid-cols-2">
-        {items.map((f) => (
-          <motion.li key={f.id} className="flex gap-3" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: COLOR[f.who] || "hsl(var(--muted-foreground))" }} />
-            <p className="text-sm leading-snug">
-              <span className="font-semibold">{f.name}</span> <span className="text-muted-foreground">{nyTime(f.at)}</span>
-              <br />
-              {f.text.length > 160 ? `${f.text.slice(0, 160)}…` : f.text}
-            </p>
-          </motion.li>
-        ))}
+    <Panel className="p-6">
+      <p className="mb-4 flex items-baseline gap-2">
+        <span style={{ fontFamily: MONO }} className="text-xs font-medium tracking-[0.08em]">HAND-OFFS IN THE ROOM</span>
+        <span style={{ color: MUTED }} className="text-sm">the last {items.length} messages</span>
+      </p>
+      <ol className="grid gap-4 md:grid-cols-2">
+        {items.map((f) => {
+          const c = CREW[f.who] || CREW.human;
+          return (
+            <motion.li key={f.id} className="flex gap-3" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+              <Face who={f.who} size={40} />
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="font-semibold">{c.name}</span>
+                  <span style={{ fontFamily: MONO, background: c.tint }} className="rounded-full px-2 py-0.5 text-[11px]">{c.handle}</span>
+                  <span style={{ fontFamily: MONO, color: MUTED }} className="text-[11px]">{nyTime(f.at)}</span>
+                </p>
+                <div style={{ background: PAPER, border: `1px solid ${LINE}` }} className="mt-1 rounded-2xl rounded-tl-sm px-4 py-2.5">
+                  <p className="text-[14px] leading-snug">{clip(f.text)}</p>
+                </div>
+                {f.to?.length > 0 && (
+                  <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]" style={{ fontFamily: MONO, color: MUTED }}>
+                    HANDS OFF TO
+                    {f.to.map((t) => (
+                      <span key={t} style={{ background: (CREW[t] || CREW.human).tint, color: INK }} className="rounded-full px-2 py-0.5">
+                        {(CREW[t] || CREW.human).handle}
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </motion.li>
+          );
+        })}
       </ol>
-    </section>
+    </Panel>
   );
+}
+
+function clip(raw) {
+  const text = raw.replace(/@\[([^\]]+)\]\((?:human|user|agent):[^)]+\)/g, "@$1");
+  return text.length > 180 ? `${text.slice(0, 180).replace(/\s+\S*$/, "")}…` : text;
 }
 
 function missingFrom(pages) {
