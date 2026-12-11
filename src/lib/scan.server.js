@@ -1,6 +1,7 @@
 import { secrets, waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
 import { SITE_HOST } from "@/lib/site-url";
+import { oasisBrief } from "@/lib/oasis.server";
 
 // Only the Gemini models on the gateway can search the web.
 const SEARCH_MODEL = "gemini_3_flash";
@@ -212,9 +213,16 @@ export async function checkVisibility(base44, businessId, phase) {
 
   // Re-running a phase replaces that phase's answers instead of stacking them.
   await base44.entities.VisibilityCheck.deleteMany({ business_id: businessId, phase });
-  return base44.entities.VisibilityCheck.bulkCreate(
+  const saved = await base44.entities.VisibilityCheck.bulkCreate(
     results.map((result) => ({ business_id: businessId, phase, ...result })),
   );
+
+  // The Oasis room hears the baseline. Never blocks or fails the pipeline.
+  if (phase === "baseline") {
+    const checks = Array.isArray(saved) ? saved : saved.items || [];
+    await oasisBrief.baseline(business, checks);
+  }
+  return saved;
 }
 
 // The whole post-sign-up pipeline: scan, then the baseline visibility run.

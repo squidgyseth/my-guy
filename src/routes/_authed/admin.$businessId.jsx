@@ -93,6 +93,12 @@ function BusinessDetailPage() {
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <Link
+              to="/room"
+              className="guy-btn border border-border bg-card px-4 py-2 text-xs text-foreground"
+            >
+              Agent room
+            </Link>
+            <Link
               to="/admin/live/$businessId"
               params={{ businessId }}
               className="guy-btn bg-foreground px-4 py-2 text-xs text-background"
@@ -131,7 +137,7 @@ function BusinessDetailPage() {
           <CallTab business={business} interviews={interviews} />
         </TabsContent>
         <TabsContent value="pages" className="mt-5">
-          <PagesTab pages={pages} />
+          <PagesTab pages={pages} businessId={business.id} />
         </TabsContent>
         <TabsContent value="messages" className="mt-5">
           <MessagesTab messages={[...messages].reverse()} />

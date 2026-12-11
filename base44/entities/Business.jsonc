@@ -119,6 +119,26 @@
     "tone_notes": {
       "type": "string"
     },
+    "content_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "angle": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "content_plan_at": {
+      "type": "string"
+    },
     "slug": {
       "type": "string"
     },

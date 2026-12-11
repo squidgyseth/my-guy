@@ -1,5 +1,6 @@
 import { tradeLabel } from "@/lib/signup";
 import { siteUrl } from "@/lib/site-url";
+import { STRATEGIST_PROMPT } from "@/lib/marketing-brain.server";
 import { sendMessage } from "@/lib/message.server";
 import { startCall } from "@/lib/call-out.server";
 
@@ -76,7 +77,20 @@ async function livePages(base44, businessId) {
     .map((piece) => ({ title: piece.title || piece.question, url: piece.public_url, status: piece.status }));
 }
 
-const SEASONS = ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"];
+const PLAN_SCHEMA = {
+  type: "object",
+  properties: {
+    plan: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { topic: { type: "string" }, angle: { type: "string" }, why: { type: "string" } },
+        required: ["topic", "why"],
+      },
+    },
+  },
+  required: ["plan"],
+};
 
 function squash(value) {
   return String(value || "")
@@ -86,10 +100,10 @@ function squash(value) {
 }
 
 /**
- * Stage 7: what to write this month. Built only from what we already hold — the
- * questions nobody has answered yet, whatever the owner said is happening, the
- * season and the job they are proudest of. Three topics the guy can turn into
- * pages with request_page while they are on the phone.
+ * Stage 7: what to write this month. The Strategist picks three pieces from the
+ * questions nobody has answered yet, what the owner said is happening and the
+ * job they are proudest of. The caller stores the plan on the business, so the
+ * rest of the call and every text afterwards see the same plan.
  */
 export async function buildContentPlan(base44, context) {
   const business = context.business;
@@ -98,37 +112,36 @@ export async function buildContentPlan(base44, context) {
   const covered = new Set(pieces.map((piece) => squash(piece.question || piece.title)).filter(Boolean));
 
   const open = (business.target_questions || []).filter((question) => !covered.has(squash(question)));
-  const plan = open.slice(0, 3).map((question) => ({
-    topic: question,
-    why: "Locals ask AI this and no page of yours answers it yet.",
-    source: "question",
-  }));
+  const place = business.neighborhood || business.city || "their area";
+  const history = (context.recent_messages || [])
+    .map((item) => `${item.direction === "in" ? "Owner" : "Guy"} (${item.channel}): ${item.body}`)
+    .join("\n");
 
-  const place = business.neighborhood || business.city || "your area";
-  const season = SEASONS[new Date().getUTCMonth()];
-  const news = String(business.current_news || "").trim();
-  const proud = String(business.proud_job?.title || "").trim();
+  const answer = await base44.integrations.Core.InvokeLLM({
+    prompt: `${STRATEGIST_PROMPT}
 
-  const fillers = [
-    news && { topic: news, why: "You told me this is happening — it makes a good short post.", source: "news" },
-    {
-      topic: `${business.trade_label || "Trade"} jobs to book before ${season} in ${place}`,
-      why: `It is ${season} — locals are searching for this now.`,
-      source: "season",
-    },
-    proud && {
-      topic: `The ${proud} job, written up as a case study`,
-      why: "You are proud of it — it proves the work.",
-      source: "proud_job",
-    },
-  ];
+The owner has asked you to plan this month's content on a call. Do not write the pages now: choose the three pieces worth writing this month and say why, in their language.
 
-  for (const item of fillers) {
-    if (plan.length >= 3) break;
-    if (item) plan.push(item);
-  }
+Business: ${JSON.stringify(business)}
 
-  return plan.slice(0, 3);
+Questions locals ask AI that no page answers yet: ${open.join(" | ") || "none"}
+What is happening for them right now: ${business.current_news || "nothing noted"}
+The job they are proudest of: ${business.proud_job?.title || "none"}
+Recent messages with the owner:
+${history || "none yet"}
+
+Every topic must be specific to ${place}. Return exactly 3 items as {"plan":[{"topic":"...","angle":"...","why":"..."}]}.`,
+    response_json_schema: PLAN_SCHEMA,
+  });
+
+  return (Array.isArray(answer?.plan) ? answer.plan : [])
+    .filter((item) => item?.topic)
+    .slice(0, 3)
+    .map((item) => ({
+      topic: String(item.topic).trim(),
+      angle: String(item.angle || "").trim(),
+      why: String(item.why || "").trim(),
+    }));
 }
 
 /**
@@ -171,6 +184,7 @@ export async function buildGuyContext(base44, { businessId, phone } = {}) {
       proud_job: business.proud_job || {},
       current_news: business.current_news || "",
       tone_notes: business.tone_notes || "",
+      content_plan: business.content_plan || [],
     },
     recent_messages: messages,
     pages,
