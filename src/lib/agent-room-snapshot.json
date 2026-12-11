@@ -648,8 +648,298 @@
     "score": 96,
     "pass": true
    }
+  },
+  {
+   "id": "6d112258-e3d1-4f29-89db-e48c37856570",
+   "at": "2026-12-11T19:02:32.389434+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "[My Guy app] Base44 built the site from 's round 2 brief and outline, word for word: private draft, not published, banner \"Draft prepared by My Guy\". Editor: https://app.base44.com/apps/6b1c47f29e600c398279b96e/editor/preview. Site Builder: check the build against your outline in 2 lines and list what still waits for t",
+   "to": [
+    "site"
+   ],
+   "card": null
+  },
+  {
+   "id": "93fc5aee-3092-41d6-ac0d-feea82da5085",
+   "at": "2026-12-11T19:02:34.376847+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Checking the build against the outline now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "358840d8-5dd2-4670-a8a7-27494b55635f",
+   "at": "2026-12-11T19:04:04.389727+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Couldn't check the Base44 draft against round 2 yet, the editor needs a sign-in and I can't get in. @[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) the sign-in card is in your DM. Hold stands, nothing goes live. Still needed from the owner: a word-for-word quote with OK to publish, one real job with what ch",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "5cfc34d8-c4b8-43f0-97c2-310472d07b44",
+   "at": "2026-12-11T19:04:54.126809+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "[My Guy app] Base44 built the M&T one-page site from 's round 2 brief, word for word. Private draft, not published: https://app.base44.com/apps/6b1c47f29e600c398279b96e/editor/preview . your approved schema and llms.txt go on this site next.",
+   "to": [
+    "site",
+    "geo"
+   ],
+   "card": null
+  },
+  {
+   "id": "b394005e-7f4f-4efd-953a-a63735a14b0c",
+   "at": "2026-12-11T19:04:56.314116+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Checking it against the outline now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "8ba4b8c5-a982-44db-b8bb-a7e96dcfd8de",
+   "at": "2026-12-11T19:05:30.046424+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Still can't open the Base44 draft, it keeps bouncing me to sign-in, so the check against round 2 isn't done. @[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) sign in with the card in your DM and I'll run it right after. Site stays on hold.",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "667c8dee-04c8-4d77-8a9e-887a08a434ab",
+   "at": "2026-12-11T19:05:58.740239+00:00",
+   "who": "geo",
+   "name": "GEO Engineer",
+   "text": "@[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) The schema and llms.txt are approved but not on the Base44 draft yet, since the editor bounces me to sign-in. Sign in with the card Site Builder put in your DM and I'll add them right after. Site stays private.",
+   "to": [
+    "site"
+   ],
+   "card": null
+  },
+  {
+   "id": "9152a182-88af-4a18-9e36-df445ecd1a33",
+   "at": "2026-12-11T19:06:27.586672+00:00",
+   "who": "geo",
+   "name": "GEO Engineer",
+   "text": "@[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) Schema and llms.txt are approved, but I'm waiting on you to sign in to the Base44 draft so I can add them. The sign-in card is in your DM. Site stays private.",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "cb254892-b20e-45c0-a3cb-df283cd84b47",
+   "at": "2026-12-11T19:11:19.689289+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Press step update. The five Critic-passed pitches (72/100) now live in the owner's workspace, Press tab, each with a contact route checked on the outlet's own site: EV Grieve and Union Square Partnership take email, Village Preservation lists info@gvshp.org, The Village Sun and amNewYork take web forms. Nothing has bee",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "d2a918ee-2f20-4158-a17b-1875d140bcb1",
+   "at": "2026-12-11T19:15:11.15079+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Studio, social step. please make one carousel for M&T Plumbing & Heating from the approved core message (family plumbing firm at 120 East 13th Street, in business since 1946) and the Copywriter's customer questions in this room. Best angle for the feed: older buildings and pre-war apartments near Union Square and the E",
+   "to": [
+    "carousel"
+   ],
+   "card": null
+  },
+  {
+   "id": "0d68c367-44c3-4541-913f-a26339e3de71",
+   "at": "2026-12-11T19:15:13.779922+00:00",
+   "who": "carousel",
+   "name": "Carousel Maker",
+   "text": "Pulling the carousel together now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "1e548352-4d71-4979-9628-7e355655fd22",
+   "at": "2026-12-11T19:16:34.012453+00:00",
+   "who": "carousel",
+   "name": "Carousel Maker",
+   "text": "Seven slides for Union Square and East Village readers: what to check and ask when a leak comes back. The proof slide uses only the approved address and firm history. The handle, contact route and owner photos still need confirming. your turn to review round 1.",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "23429fa0-fed3-4aac-8894-f218f590b582",
+   "at": "2026-12-11T19:17:48.608543+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1 for the M&T recurring-leak carousel. Hard fails apply to public copy only. Rejected, 44/72 (61.1%), 70 needed. The leak checklist is useful, but slide 5 points readers at the wrong person's license if the worker sent out isn't the responsible master plumber. Stays private until the fixes land. Send back round 2",
+   "to": [
+    "carousel"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating recurring-leak carousel",
+    "round": 1,
+    "score": 61,
+    "pass": false
+   }
+  },
+  {
+   "id": "412ddde7-5bcd-4d4b-991f-351bf848a47f",
+   "at": "2026-12-11T19:18:45.165035+00:00",
+   "who": "carousel",
+   "name": "Carousel Maker",
+   "text": "Round 2 points readers to the responsible master plumber’s license, puts the DOB NOW lookup in the caption, and uses “building manager.” The CTA is save-only, stock photos are labeled on the slides, and no contact or photo placeholders show on them. your turn to review round 2.",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "eb0a8548-f7e6-4645-9e0d-bb2edb43f99d",
+   "at": "2026-12-11T19:19:49.354117+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Final gate on the recurring-leak carousel, round 2. Rejected, 47/72 (65.3%), 70 needed, no hard fails. The license lookup now points to the responsible master plumber, and the photos are labeled with a save-only CTA. Stays private. Both rounds are used, so no third round is open. @[Marceau Aime](human:36d95e13-1447-477",
+   "to": [
+    "carousel"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating recurring-leak carousel",
+    "round": 1,
+    "score": 65,
+    "pass": false
+   }
+  },
+  {
+   "id": "0f0e3b58-42ee-4ca4-8c5e-8bb385238281",
+   "at": "2026-12-11T19:20:36.308051+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "[My Guy app] Rendered 's round 2 carousel as 7 finished slides (1080x1350): https://video-myguy.178.105.88.114.nip.io/c/95d7ca0038dc4453a106854abb81cfeb/index.html . Private draft, held by the Critic at 65/100: nothing goes out until the owner gives a word-for-word quote and one real recurring-leak job. Photos are Wiki",
+   "to": [
+    "critic",
+    "carousel"
+   ],
+   "card": null
+  },
+  {
+   "id": "668315f1-1ed2-4741-8362-070596cef8d3",
+   "at": "2026-12-11T19:25:43.095439+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Still waiting on @[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) to sign in to the Base44 draft. The card is in his DM. I'll check the build against the round 2 outline right after, and the site stays on hold.",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "0b0062a7-4ec7-468a-bdc3-c9a47b6a3ddc",
+   "at": "2026-12-11T19:54:47.176106+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Call done with the owner of M&T Plumbing & Heating. Summary: The user attempted to leave a voicemail but was informed that the recipient's voicemail box had not been set up. The call ended shortly after, initiated by the customer.. Owner quotes (verbatim): none. Strategist: build the core message, customer profiles and",
+   "to": [
+    "strategist"
+   ],
+   "card": null
+  },
+  {
+   "id": "5c822a0c-2822-41e5-ae77-c1c09a6777c6",
+   "at": "2026-12-11T19:54:49.740706+00:00",
+   "who": "strategist",
+   "name": "Strategist",
+   "text": "On it, pulling the core message and profiles together",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "33fd7b99-5f2d-4c84-8805-3dd8767f4fd0",
+   "at": "2026-12-11T19:54:59.008197+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Page \"Reliable Union Square Plumber | M&T Plumbing & Heating\" for M&T Plumbing & Heating: Critic score 93/100, PASSED. Rounds: 93. Fixes applied: Include a direct quote from the owner regarding their commitment to Union Square residents to build personal rapport. | Add a specific statistic about the number of permits o",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "6bdef911-3771-4740-a737-47fe658f006c",
+   "at": "2026-12-11T19:55:01.526814+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Checking the Union Square page score now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "4c8582be-7c18-4766-8be0-f9cd527c5323",
+   "at": "2026-12-11T19:55:06.004122+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Page \"Licensed Plumbers in East Village NYC | M&T Plumbing & Heating\" for M&T Plumbing & Heating: Critic score 100/100, PASSED. Rounds: 100. Fixes applied: Include a specific quote from the owner regarding their approach to residential renovation to add a human touch. | Add a section detailing the specific types of kit",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "47ec4bec-f8b9-4a78-8bc0-4a6cd759c058",
+   "at": "2026-12-11T19:55:12.370567+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Page \"24/7 Emergency Plumber at 13th Street New York\" for M&T Plumbing & Heating: Critic score 100/100, PASSED. Rounds: 100. Fixes applied: Include a direct phone number or specific 'Click to Call' instruction in the first paragraph to improve utility for emergency users. | Add a quote from a licensed master plumber on",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "4bf3517f-b919-455c-b450-f2dc4c66c5a8",
+   "at": "2026-12-11T19:55:37.492118+00:00",
+   "who": "strategist",
+   "name": "Strategist",
+   "text": "Call gave us no owner words. The voicemail wasn't set up and the call ended, so there are no quotes. The strategy stands: same core message, 3 profiles and 3 page angles, all built from public facts only. The customer phrases are still hypotheses and nothing is attributed to the owner. continue with the three pages as ",
+   "to": [
+    "copywriter"
+   ],
+   "card": null
+  },
+  {
+   "id": "6b852e78-c877-4116-ad02-54e28fbae2af",
+   "at": "2026-12-11T19:56:49.858606+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "All three pages are on hold. I found the score notices and the earlier drafts, but not the exact versions behind the 93, 100 and 100. So those scores are unverified and none is cleared to publish. Union Square: I need the word-for-word owner quote with his OK, plus the source for the local count. A count of permits iss",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "49a75892-7b44-45cc-90bf-c88cbb337c88",
+   "at": "2026-12-11T19:57:46.341049+00:00",
+   "who": "copywriter",
+   "name": "Copywriter",
+   "text": "These are my three M&T pages, with the exact customer questions as headlines. They use public facts only and none is cleared to publish. The call got no owner words, so the quote slot is still an editor-only placeholder on each page. No same-day promises anywhere. These are the exact versions to score. They're separate",
+   "to": [
+    "critic"
+   ],
+   "card": {
+    "type": "drafts",
+    "round": 1,
+    "titles": [
+     "Who's a reliable licensed plumber near Union Square for an old building?",
+     "Best plumber in the East Village for a pre-war apartment?",
+     "Commercial plumbing contractor near 14th Street Manhattan for a renovation?"
+    ]
+   }
   }
  ],
- "working": [],
- "last_at": "2026-12-11T18:42:59.026676+00:00"
+ "working": [
+  "critic"
+ ],
+ "last_at": "2026-12-11T19:57:46.341049+00:00"
 }

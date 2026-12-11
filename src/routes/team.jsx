@@ -264,7 +264,7 @@ function TeamPanel({ title, subtitle, keys, current, next, dim }) {
 
 function Bubble({ item }) {
   const c = CREW[item.who] || CREW.human;
-  const kickoff = item.who === "human";
+  const kickoff = item.who === "human" && /baseline here/i.test(item.text);
   return (
     <motion.div
       layout
@@ -282,7 +282,7 @@ function Bubble({ item }) {
         </p>
         <div style={{ background: PAPER, border: `1px solid ${LINE}` }} className="mt-1 rounded-2xl rounded-tl-sm px-4 py-2.5">
           <p className="text-[15px] leading-snug">
-            {kickoff ? "New business signed up: M&T Plumbing & Heating, 120 E 13th St, family firm since 1946. Crew, take it from here." : clip(item.text)}
+            {kickoff ? "New business signed up: M&T Plumbing & Heating, 120 E 13th St, family firm since 1946. Crew, take it from here." : clip(item.text.replace(/^\[My Guy app\]\s*/, ""))}
           </p>
           {item.card && <Card card={item.card} />}
         </div>

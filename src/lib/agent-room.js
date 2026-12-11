@@ -114,6 +114,8 @@ export function shapeRoom(mainMessages = [], threads = {}, thinkingIds = []) {
         zeros: countZeros(data.criteria),
       });
     }
+    const prev = feed[feed.length - 1];
+    if (prev && prev.who === "human" && !agent && prev.text === plainText(m.content).slice(0, 320)) continue; // duplicate post
     if (m.content && m.content.trim()) {
       feed.push({
         id: m.id,
