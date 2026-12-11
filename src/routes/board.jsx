@@ -276,12 +276,16 @@ function BoardPage() {
           </Tile>
 
           {/* Video Editor (M) */}
-          <Tile size="M" tag="VIDEO · VIDEO EDITOR" plush="video" delay={8} status="working">
+          <Tile size="L" tag="VIDEO · VIDEO EDITOR" plush={null} delay={8} status="working">
             <p className="text-[18px] font-semibold">Your first clip</p>
-            <p className="mt-2 pr-28 text-[13px] leading-snug">
-              Text your guy a 1-minute phone video of a job. The Video Editor cuts it into a 15-30 s vertical clip with captions in your own words.
-            </p>
-            <p className="mt-2 text-[12px]" style={{ color: MUTED }}>Waits for your video</p>
+            <div className="mt-3 flex gap-4">
+              <video src="/video/mt-promo.mp4" autoPlay muted loop playsInline controls className="h-[300px] w-[169px] shrink-0 rounded-xl object-cover" style={{ background: INK }} />
+              <div className="text-[13px] leading-snug">
+                <p>13 s vertical clip for Instagram and TikTok: &ldquo;Same leak, back again?&rdquo;, the family firm since 1946, 120 East 13th Street.</p>
+                <p className="mt-2" style={{ color: MUTED }}>Stock footage for now. Text your guy a phone video of a real job and the Video Editor cuts it with captions in your own words.</p>
+                <p style={{ fontFamily: MONO, background: "#FFF1B8" }} className="mt-3 inline-block rounded-full px-2 py-0.5 text-[10px]">DRAFT · WAITING FOR YOUR OK</p>
+              </div>
+            </div>
           </Tile>
 
           {/* What's next (M) */}
