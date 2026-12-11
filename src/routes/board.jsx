@@ -122,7 +122,7 @@ function BoardPage() {
               {feed.filter((f) => f.who !== "human").length} messages · {verdicts.length} Critic verdicts · nothing invented goes live
             </p>
             <div className="mt-3 flex -space-x-2">
-              {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press"].map((k) => (
+              {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press", "video"].map((k) => (
                 <img key={k} src={`/crew/${k}.jpg`} alt="" className="h-10 w-10 rounded-full border-2 object-cover" style={{ borderColor: "#fff" }} />
               ))}
             </div>
