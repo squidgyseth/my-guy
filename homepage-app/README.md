@@ -1,10 +1,12 @@
 # My Guy — Crew Call homepage
 
-**Current homepage handoff · December 11, 2026**
+**Homepage only · December 11, 2026**
+
+The approved headline appears on two flush-left lines at every window size: “Everyone has a guy.” followed by “Now your company does too.”
 
 This folder is the editable homepage from the Crew Call project in Seth’s Base44 workspace (app ID `6b1c4bf0ad8560340abcefd0`). The ZIP attached to the GitHub release contains this folder’s contents at its root. Seth can use it independently of the original Base44 editor.
 
-[Download the homepage-only ZIP](https://github.com/squidgyseth/my-guy/releases/download/homepage-2026.12.11.1/my-guy-crew-call-homepage.zip)
+[Download the homepage-only ZIP](https://github.com/squidgyseth/my-guy/releases/download/homepage-2026.12.11.2/my-guy-crew-call-homepage.zip)
 
 ## Use in Base44
 

@@ -54,14 +54,12 @@ function CrewCall({ primary }) {
   return (
     <>
       <section className="gf-call-hero gf-pad">
-        <div>
+        <div className="gf-hero-copy">
           <p className="gf-eyebrow">AI marketing for local trades</p>
           <h1>
             Everyone has a guy.
             <br />
-            Now your shop
-            <br />
-            does too<span>.</span>
+            Now your company does too<span>.</span>
           </h1>
           <p className="gf-lead">
             Tell your guy about a job. His crew turns the details into local
