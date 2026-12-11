@@ -6,7 +6,7 @@ The approved headline appears on two flush-left lines at every window size: “E
 
 This folder is the editable homepage from the Crew Call project in Seth’s Base44 workspace (app ID `6b1c4bf0ad8560340abcefd0`). The ZIP attached to the GitHub release contains this folder’s contents at its root. Seth can use it independently of the original Base44 editor.
 
-[Download the homepage-only ZIP](https://github.com/squidgyseth/my-guy/releases/download/homepage-2026.12.11.2/my-guy-crew-call-homepage.zip)
+[Download the homepage-only ZIP](https://github.com/squidgyseth/my-guy/releases/download/homepage-2026.12.11.3/my-guy-crew-call-homepage.zip)
 
 ## Use in Base44
 

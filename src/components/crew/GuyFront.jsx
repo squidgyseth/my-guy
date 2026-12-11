@@ -62,9 +62,10 @@ function CrewCall({ primary }) {
             Now your company does too<span>.</span>
           </h1>
           <p className="gf-lead">
-            Tell your guy about a job. His crew turns the details into local
-            answers for your website and checks where customers find you in AI
-            search.
+            Tell us about your company and the work you want more of. We’ll
+            build a website around what you do best and create content that
+            helps your company rank higher in traditional search results and
+            appear more often in AI recommendations.
           </p>
           <div className="gf-actions">
             {primary}
