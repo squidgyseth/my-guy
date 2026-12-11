@@ -1,0 +1,7 @@
+# My Guy — brand images
+
+- `mascot.jpg` — the official mascot.
+- `crew/` — one mascot per agent: intake (the caller), auditor (visibility monitor), strategist, copywriter, critic; coming next: reviews, video, press. `team_sheet.jpg` shows them all.
+- `explorations/` — every version made on the way: dot logos (logo_*, myguy_*), halftone guy (guy_*), detailed plush (guyplush_*), simple plush (guysimple_*).
+
+All made with Google Flow (Nano Banana). The plush style used the OpenAI Dots mascots as a style reference; those reference photos are not included.
