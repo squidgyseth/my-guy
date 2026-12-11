@@ -29,7 +29,7 @@ export default function GuyHero({ business, score, preferredChannel, onText }) {
               AI answers
             </>
           ) : (
-            <>Your guy is getting you named in AI answers</>
+            <>Your guy is just getting started.</>
           )}
         </h1>
 

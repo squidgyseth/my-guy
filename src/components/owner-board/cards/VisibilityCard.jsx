@@ -32,13 +32,19 @@ export default function VisibilityCard({ score, engines, onRecheck, rechecking }
         <div className="min-w-0 sm:flex-1">
           <span className="eyebrow text-white/65">Your AI score</span>
           <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="numeral text-[76px] text-white sm:text-[92px]">
-              {empty ? "—" : score.now}
-            </span>
-            {!empty && <span className="numeral text-[30px] text-white/45">/{score.total}</span>}
+            {empty ? (
+              <span className="headline text-[32px] leading-tight text-white sm:text-[38px]">
+                Checking…
+              </span>
+            ) : (
+              <>
+                <span className="numeral text-[76px] text-white sm:text-[92px]">{score.now}</span>
+                <span className="numeral text-[30px] text-white/45">/{score.total}</span>
+              </>
+            )}
           </div>
           <span className="mt-2 inline-flex rounded-[10px] bg-white/15 px-2.5 py-1 text-[12.5px] font-semibold leading-snug text-white">
-            {empty ? "No checks yet" : "Named in AI answers"}
+            {empty ? "No baseline yet" : "Named in AI answers"}
           </span>
         </div>
 

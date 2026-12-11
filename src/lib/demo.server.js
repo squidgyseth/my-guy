@@ -36,5 +36,10 @@ export async function resetDemoBusiness(base44) {
     base44.entities.Message.deleteMany({ business_id: business.id }),
   ]);
 
-  return base44.entities.Business.update(business.id, BLANK);
+  // The timestamp is the board's line in the sand: anything older is not the
+  // owner's current story, even if a delete ever left a straggler behind.
+  return base44.entities.Business.update(business.id, {
+    ...BLANK,
+    reset_at: new Date().toISOString(),
+  });
 }

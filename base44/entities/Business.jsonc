@@ -201,6 +201,10 @@
         "green"
       ],
       "default": "none"
+    },
+    "reset_at": {
+      "type": "string",
+      "format": "date-time"
     }
   },
   "required": [

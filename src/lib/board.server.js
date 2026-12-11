@@ -35,8 +35,14 @@ export async function readBoardData(base44) {
     base44.entities.Interview.filter({ business_id: business.id }, { sort: "-created_date", limit: 1 }),
   ]);
 
-  const baseline = all(checks);
-  const pages = all(pieces);
+  // A reset wipes the records and stamps reset_at. Anything older than the stamp
+  // is ignored, so the board can never fall back to an earlier run.
+  const since = business.reset_at || "";
+  const fresh = (list) =>
+    since ? list.filter((record) => String(record.created_date || "") >= since) : list;
+
+  const baseline = fresh(all(checks));
+  const pages = fresh(all(pieces));
 
   // Who AI names instead: the sources its answers actually cite.
   const cited = new Map();
@@ -52,10 +58,11 @@ export async function readBoardData(base44) {
     .sort((a, b) => b.answers - a.answers)
     .slice(0, 3);
 
-  const interview = first(interviews);
+  const interview = first(fresh(all(interviews)));
 
   return {
     business: {
+      reset_at: since,
       name: business.business_name || "",
       website: business.website || "",
       site_mode: business.site_mode || "",
@@ -88,7 +95,7 @@ export async function readBoardData(base44) {
       critic_score: typeof page.critic_score === "number" ? page.critic_score : null,
     })),
     published: pages.filter((page) => page.status === "published").length,
-    messages: all(messages).map((message) => ({
+    messages: fresh(all(messages)).map((message) => ({
       direction: message.direction,
       channel: message.channel,
       body: message.body,
