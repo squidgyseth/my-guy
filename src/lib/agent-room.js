@@ -11,6 +11,7 @@ export const AGENTS = {
   "4619ccf1-a6ce-49d9-95de-52ece769011c": { key: "site", name: "Site Builder", job: "Builds the site on Base44" },
   "c8511d73-4dd8-4cf4-a384-62373b158652": { key: "geo", name: "GEO Engineer", job: "Makes AI find and cite them" },
   "962c2db8-11ce-472d-ae44-8f867eede268": { key: "press", name: "Press Agent", job: "Gets local press to mention them" },
+  "b7343949-ab1f-499c-b02a-fc1e30fa3e80": { key: "video", name: "Video Editor", job: "Cuts the owner's phone video into a clip" },
 };
 
 // First balanced {...} block in a message, parsed; null if none parses.
