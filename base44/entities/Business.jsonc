@@ -136,6 +136,37 @@
         "green"
       ],
       "default": "sms"
+    },
+    "site_mode": {
+      "type": "string",
+      "enum": [
+        "full_site",
+        "blog",
+        "pages_only"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "full_site"
+    },
+    "custom_domain": {
+      "type": "string"
+    },
+    "domain_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending_dns",
+        "live"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "none"
     }
   },
   "required": [

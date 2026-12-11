@@ -1,13 +1,13 @@
 import { secrets, waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
+import { SITE_HOST } from "@/lib/site-url";
 
 // Only the Gemini models on the gateway can search the web.
 const SEARCH_MODEL = "gemini_3_flash";
 const PERPLEXITY_URL = "https://api.perplexity.ai/chat/completions";
 
-// Our own published pages live on this host, so a citation pointing at us counts
-// as "our page was cited".
-const PUBLIC_PAGE_HOST = "hidden-my-guy-pro.base44.app";
+// A citation pointing at our own host means one of our pages was cited.
+const PUBLIC_PAGE_HOST = SITE_HOST;
 
 // Every function here takes a service-role client: the pipeline runs for a
 // signed-out visitor right after sign-up, and the admin buttons bypass the
