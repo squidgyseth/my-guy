@@ -13,6 +13,7 @@ import ActivityTicker from "@/components/owner-board/ActivityTicker";
 import FilterChips from "@/components/owner-board/FilterChips";
 import BentoBoard from "@/components/owner-board/BentoBoard";
 import FloatingMascot from "@/components/owner-board/FloatingMascot";
+import OasisBubble from "@/components/oasis/OasisBubble";
 import getBoardItems from "@/components/owner-board/BoardGrid";
 import ResetDemoButton from "@/components/admin/ResetDemoButton";
 import { getBoardData } from "@/lib/board-fns";
@@ -115,6 +116,7 @@ function OwnerBoard() {
           <p className="eyebrow py-24 text-center text-sidewalk">Loading your board…</p>
         )}
       </main>
+      <OasisBubble callActive={Boolean(board.liveCall)} />
       <FloatingMascot
         suggestion="5 minutes on the phone and your site, press and clip can go out."
         onAsk={() => send("Call me today about the site and press.")}
