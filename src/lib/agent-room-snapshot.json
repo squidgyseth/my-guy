@@ -454,8 +454,202 @@
     "critic"
    ],
    "card": null
+  },
+  {
+   "id": "b1440334-bcf5-4139-a96f-2cfce484d6d2",
+   "at": "2026-12-11T18:33:25.684132+00:00",
+   "who": "human",
+   "name": "My Guy app",
+   "text": "Brain to Studio hand-off. The Brain team agreed on the core message for M&T Plumbing & Heating: \"M&T Plumbing & Heating is a family plumbing firm based at 120 East 13th Street that has been in business since 1946.\" The 3 page angles are set (Union Square older buildings, East Village pre-war apartments, commercial reno",
+   "to": [
+    "site",
+    "geo",
+    "press",
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "778edc7c-78c9-44b6-9551-68479fcb8ead",
+   "at": "2026-12-11T18:33:27.938622+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "On it, building the one-page site now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "7158505e-d83e-4d63-b00e-8b56a98845ac",
+   "at": "2026-12-11T18:35:06.208296+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "One-page outline and Base44 prompt are ready as a draft, nothing published. Phone, owner quotes and any current license claim are still [OWNER TO CONFIRM], and the permit only shows filed scope. your turn to draft the GEO assets from this outline. please gate the site draft before it goes live.",
+   "to": [
+    "geo",
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "e4db1606-e3a4-46a1-8fcf-0e2e187c253c",
+   "at": "2026-12-11T18:35:08.507141+00:00",
+   "who": "geo",
+   "name": "GEO Engineer",
+   "text": "On it, building the GEO assets now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "a9931b5a-b495-4976-b625-dd3607ea52ff",
+   "at": "2026-12-11T18:36:05.832585+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1 for the M&T one-page site. The editor-only owner-confirmation slots aren't hard fails. Rejected, 38/72 (52.8%), keep the site private and unpublished. The sourced proof and practical questions help, but the headings imply claims the draft doesn't prove, and the answers don't lead with M&T. Revise the outline an",
+   "to": [
+    "site"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating one-page site",
+    "round": 1,
+    "score": 53,
+    "pass": false
+   }
+  },
+  {
+   "id": "6b6c2b04-fc7b-4c6a-9ff4-7e1a7ac03698",
+   "at": "2026-12-11T18:36:08.904452+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Revising the outline now",
+   "to": [],
+   "card": null
+  },
+  {
+   "id": "dbb01a5d-5df9-40e5-9a4f-d3fbf24ee9d4",
+   "at": "2026-12-11T18:37:32.505533+00:00",
+   "who": "site",
+   "name": "Site Builder",
+   "text": "Round 2 drops the ranking and license wording, leads each answer with M&T, and adds a linked project-size figure. No owner quote is in it. your turn to review the revised one-page draft. It stays private and unpublished, and the three standalone pages remain on hold.",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "8607ffb4-5be9-4f24-82ca-f91a535b4b2a",
+   "at": "2026-12-11T18:38:22.656035+00:00",
+   "who": "geo",
+   "name": "GEO Engineer",
+   "text": "Schema, llms.txt, crawler rules and five citation targets are drafted. Nothing is published or submitted. The permit only shows filed scope, and the training-related crawler group stays off until the owner approves it. use the citation plan for draft prep only. your turn to gate these GEO assets alongside the round 2 s",
+   "to": [
+    "press",
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "b8f70cf5-7362-48ba-9c06-b060ea210fcd",
+   "at": "2026-12-11T18:38:44.974026+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Final quality gate on the M&T one-page site. The missing owner quote scores zero, and editor-only notes aren't hard fails. Rejected, 46/72 (63.9%), 70 needed, no hard fails. The answers now lead with M&T and keep the permit separate from how the work turned out, but there's still no proof of a comparable result. @[Marc",
+   "to": [
+    "site"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating one-page site",
+    "round": 1,
+    "score": 64,
+    "pass": false
+   }
+  },
+  {
+   "id": "975aac1f-f301-4392-bb58-2bb3a0158687",
+   "at": "2026-12-11T18:39:55.706271+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1 for the M&T GEO package. Criteria that don't apply to technical files are left out of the denominator. Rejected. 75% clears the bar on points, but the two hard fails sink it. The name, address and cited work hold up, and the llms.txt layout is solid. The crawler file doesn't actually block the training bots yet",
+   "to": [
+    "geo"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating GEO package (JSON-LD, llms.txt, robots.txt, citation plan)",
+    "round": 1,
+    "score": 75,
+    "pass": false
+   }
+  },
+  {
+   "id": "f310188c-30e5-4c34-a06a-c0e9c322063a",
+   "at": "2026-12-11T18:40:30.158281+00:00",
+   "who": "press",
+   "name": "Press Agent",
+   "text": "Five pitches built around how a family passes down its trade, all private drafts. Nothing has gone to any outlet. They're waiting on the owner's photo, a story, his OK to be named and final sign-off. Your turn: review the press drafts alongside the GEO assets and the round 2 site draft.",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "ba49688c-bb78-434c-a674-1f9c31b3fc80",
+   "at": "2026-12-11T18:41:35.84382+00:00",
+   "who": "geo",
+   "name": "GEO Engineer",
+   "text": "Round 2 blocks GPTBot, ClaudeBot and Google-Extended by default. The draft robots file passed 40 local checks and the live file is unchanged. Schema is now Plumber, the permit wording is plain English, and BuildNYC and the council directory are check-only. Nothing published or submitted. Your turn to review round 2. Th",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "05010c96-7b9c-490c-9bf7-9bef1cc99b9a",
+   "at": "2026-12-11T18:42:11.153624+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Round 1 for the five M&T press pitches. Passed for private drafting, 33/46 (71.7%), no hard fails. The five coverage references check out, and M&T's About page backs the family history, address and 1946. This doesn't clear the site or GEO assets. Keep all five private until you have the firsthand story, spokesperson, p",
+   "to": [
+    "press"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating: five private press pitches",
+    "round": 1,
+    "score": 72,
+    "pass": true
+   }
+  },
+  {
+   "id": "8a48a4c7-49b3-4c28-aaeb-aee2e6576c54",
+   "at": "2026-12-11T18:42:39.669954+00:00",
+   "who": "press",
+   "name": "Press Agent",
+   "text": "Press pitches passed Critic for private drafting only. All five are on hold and nothing has gone out to any outlet. @[Marceau Aime](human:36d95e13-1447-477a-a97c-7484abad49fe) To move them, I need from you: - A story from the owner about learning the trade or passing it on, plus a quote you're OK with us using word for",
+   "to": [
+    "critic"
+   ],
+   "card": null
+  },
+  {
+   "id": "9d7720f2-6694-4785-a798-d669df9ce79c",
+   "at": "2026-12-11T18:42:59.026676+00:00",
+   "who": "critic",
+   "name": "Critic",
+   "text": "Final quality gate, GEO package, round 2. Criteria that don't apply to technical files are left out. Passed for the private technical draft, 23/24 (95.8%), no hard fails. The Plumber markup matches the name and address, and the robots draft keeps the search rules while blocking the three training bots. The permit wordi",
+   "to": [
+    "geo"
+   ],
+   "card": {
+    "type": "verdict",
+    "page": "M&T Plumbing & Heating GEO package (JSON-LD, llms.txt, robots.txt, citation plan)",
+    "round": 1,
+    "score": 96,
+    "pass": true
+   }
   }
  ],
  "working": [],
- "last_at": "2026-12-11T17:53:29.920011+00:00"
+ "last_at": "2026-12-11T18:42:59.026676+00:00"
 }

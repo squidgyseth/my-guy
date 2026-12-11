@@ -8,6 +8,9 @@ export const AGENTS = {
   "01fdbde8-8f1c-4185-b02c-1a3c0d88dc58": { key: "strategist", name: "Strategist", job: "Decides what to say, to whom" },
   "5cde5000-d210-4adb-99f2-4bbee7c2514d": { key: "copywriter", name: "Copywriter", job: "Writes pages AI can quote" },
   "1d63a125-006b-4dc7-a502-7dd478fbc1aa": { key: "critic", name: "Critic", job: "Blocks anything unproven" },
+  "4619ccf1-a6ce-49d9-95de-52ece769011c": { key: "site", name: "Site Builder", job: "Builds the site on Base44" },
+  "c8511d73-4dd8-4cf4-a384-62373b158652": { key: "geo", name: "GEO Engineer", job: "Makes AI find and cite them" },
+  "962c2db8-11ce-472d-ae44-8f867eede268": { key: "press", name: "Press Agent", job: "Gets local press to mention them" },
 };
 
 // First balanced {...} block in a message, parsed; null if none parses.
@@ -47,6 +50,7 @@ export function extractJson(text) {
 // Human-readable lines of a message: mentions made plain, JSON and code fences removed.
 export function plainText(text) {
   if (!text) return "";
+  text = text.replace(/```[\s\S]*?```/g, " ").replace(/```[\s\S]*$/, " ");
   const json = text.indexOf("{");
   const fence = text.indexOf("```");
   const cut = [json, fence].filter((i) => i > 0);
@@ -168,6 +172,13 @@ function cardOf(data) {
   }
   if (data.core_message) {
     return { type: "strategy", core_message: data.core_message, profiles: (data.customer_profiles || []).length };
+  }
+  if (data.asset && typeof data.score_percent === "number") {
+    return { type: "verdict", page: data.asset, round: 1, score: Math.round(data.score_percent), pass: data.decision === "pass" || data.decision === "approve" };
+  }
+  if (Array.isArray(data.assets)) {
+    const first = data.assets.find((a) => typeof a.score_percent === "number");
+    if (first) return { type: "verdict", page: first.asset, round: 1, score: Math.round(first.score_percent), pass: first.decision === "pass" };
   }
   if (data.page && typeof data.score_percent === "number") {
     return { type: "verdict", page: data.page, round: data.round ?? 1, score: Math.round(data.score_percent), pass: data.decision === "pass" || data.decision === "approve" };
