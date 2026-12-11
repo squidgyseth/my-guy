@@ -10,6 +10,7 @@ const SPAN = {
   questions: "col-span-12 sm:col-span-6 lg:col-span-4",
   fresh: "col-span-12 sm:col-span-6 lg:col-span-3",
   crew: "col-span-12 lg:col-span-7",
+  video: "col-span-12 sm:col-span-6 lg:col-span-3 lg:row-span-2 min-h-[420px]",
   full: "col-span-12",
 };
 
