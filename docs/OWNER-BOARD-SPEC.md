@@ -18,7 +18,7 @@ The board is one no-login page, "My Board", that the guy texts to the owner afte
 
 - Entities: Business, Interview, ContentPiece, VisibilityCheck, Message, Config. Two small optional fields are proposed in Data mapping; everything else reads what exists today.
 - Access: the same `status_token` link pattern as the existing `/status/$businessId?k=` page, so the owner still never logs in.
-- Look: the existing tokens in `src/index.css` (off-white background, navy `210 54% 11%` text, safety orange `#FF6B00` primary, 1rem radius, Bricolage Grotesque headings, Inter body) and the shadcn kit in `src/components/ui/`.
+- Look: the brand on the `design-brand` branch (`design/README.md`, `design/Brand.dc.html`, `design/App.dc.html`): Paper `#FAFAF7` background, Ink `#0B0B0B` text, Awning red `#FF4A1C` primary, 1rem radius, Geist headings and body, Geist Mono for labels, scores and @agents), with the shadcn kit in `src/components/ui/`.
 - Existing pieces: `VisibilityScore`, `VisibilityTable`, `StatusBadge`, the `ChatBubble` from the live view, and `siteUrl()` for every public link.
 
 **Assumptions to confirm**
@@ -26,6 +26,39 @@ The board is one no-login page, "My Board", that the guy texts to the owner afte
 - The muse is the official plush mascot and his agent crew from the design-brand branch (see "The Guy and his crew"). That art is not on main yet, so Stage 1 copies it in.
 - The PLAN's rule is "no login, phone first; tradespeople won't use a dashboard". This spec keeps that rule by making the board a texted link, read-mostly, with no account.
 - Oasis is mandatory for the hackathon, so the board shows an "Agent room" pin. Until the Oasis bridge is wired, that pin shows the Critic score saved on ContentPiece (PR #1, not merged yet) or a static snapshot of the M&T room.
+
+
+## Brand (from the design-brand branch)
+
+Source of truth: `design/README.md`, `design/Brand.dc.html` (brand sheet) and `design/App.dc.html` (dashboard mockup) on `design-brand`.
+
+| Token | Hex | Use |
+|---|---|---|
+| Ink | `#0B0B0B` | Text, the Guy Line hero card, the agent room card, sidebar |
+| Paper | `#FAFAF7` | Page background |
+| White | `#FFFFFF` | Pins |
+| Awning red | `#FF4A1C` | Only for the one thing that matters: the score, the YES, the call to act |
+| Sidewalk | `#6B6B66` | Muted text, mono labels |
+| Line | `#E2E2DC` | Borders, dividers |
+| Blue | `#2F5BFF` | The AI score pin background (white text, `#DCE4FF` labels) |
+| Yellow | `#FFCF3F` | Score progress fill on blue |
+| Green | `#7ED957` | Wins, live, `@reviews` |
+| Pink | `#FF7AC6` | `@strategist`, competitor bars |
+
+- Rule from the brand sheet: 90% ink and paper. Red only for the score, the YES, the call to act.
+- Type: Geist Bold headlines with tight tracking (-0.03em, score numerals -0.05em), Geist Regular body, Geist Mono UPPERCASE 12px labels with 0.08em tracking ("YOUR AI SCORE", "WHO AI PICKS INSTEAD", "AGENT ROOM · LIVE"), and for @agent names.
+- Shapes: 20px card radius, pill buttons (999px) at least 44px tall, no heavy shadows.
+- Logo: the dot-bot under the awning (red and paper dots), "My Guy" in Geist Bold.
+- Voice: talks like your guy, not like an agency. Say "AI doesn't know you pick up the phone at 2am." Never "Optimize your GEO presence across LLM surfaces."
+
+## The animated guy
+
+The design-brand branch has 8-second animated loops of the mascot and each crew member in `brand/anim/` (480px square web versions; 1280x720 originals in `brand/anim/hd/`), plus `crew-grid.mp4` with the whole crew. Copies are in this branch at `public/brand/anim/`.
+
+- The floating Guy (bottom-right) plays `/brand/anim/mascot.mp4` as a muted, looping, autoplaying, `playsinline` video inside a round frame, with `/brand/mascot.webp` as the poster and as the fallback when the user prefers reduced motion.
+- Each crew pin plays its own loop (`/brand/anim/<name>.mp4`: auditor, copywriter, critic, intake, press, reviews, strategist, video) on hover, and while that agent is working; at rest it shows the still `.webp`.
+- The Agent room pin can use `crew-grid.mp4` as its header.
+- Keep at most 3 videos playing at once on phones; pause any that scroll out of view.
 
 ## Access, route and demo flow
 
@@ -44,7 +77,7 @@ Without a valid `k`, the page shows the same "Text your guy for your link" scree
 1. Open M&T's board on the big screen at baseline: score pin reads "Named in 0 of 5", answer-page pins show as dashed "Your guy is writing this" ghosts, the muse says "Nobody's naming you yet. Let's fix that."
 2. Teammate texts the guy from their phone: "just did a boiler job on 12th St". Within 3 seconds the message pops into the phone/SMS pin, and the muse says "That's a page."
 3. The pipeline publishes: ghost pins flip to real page cards one by one, each with its Critic score.
-4. Presenter hits "Run after-check" in admin. The score pin counts up from 0 to the new number, the muse celebrates, and the "Before / After" bar fills orange.
+4. Presenter hits "Run after-check" in admin. The score pin counts up from 0 to the new number, the muse celebrates, and the "Before / After" bar fills red.
 5. Close on the phone/SMS pin: "That's it. He never logged in. He just texted his guy."
 
 The board polls `getOwnerBoard` every 3 seconds while the business status is not `live` or while an after-check is running, and every 10 seconds otherwise. New pins fade and drop into place; the score animates whenever its number changes.
@@ -59,7 +92,7 @@ On a phone the same pins stack in one column under the Guy Line, and the Guy mas
 
 **Header (sticky, 56px)**
 
-- Left: "My Guy" wordmark in navy with the orange dot. Right: business name in Bricolage 700, trade + neighborhood in muted text under it.
+- Left: "My Guy" wordmark in ink with the red dot. Right: business name in Geist Bold, trade + neighborhood in muted text under it.
 - A gear icon opens the Settings sheet (see Agent settings). No sign-out, no nav: there's nothing to sign out of.
 
 **Mosaic**
@@ -74,34 +107,34 @@ On a phone the same pins stack in one column under the Guy Line, and the Guy mas
   | S (square) | `col-span-1 row-span-1` | 200 × 200px | Owner quote, Facts, Latest news, Proud job, avenues, Guy's pick |
 - On a phone (2 columns) an L tile fills the width as a big square, M tiles go full width, and S tiles sit two to a row. Nothing is smaller than 160px.
 - Order on "All": AI visibility score (L) first so it lands top-left, then Who AI names instead (M), Website + technical SEO (L), answer pages (M), Package progress (M), Local listings, Reviews and AI citations (S), Agent room (M), Latest call and Guy's pick (S). Dense flow fills the holes.
-- Above the board, a row of filter chips, horizontally scrollable on mobile: All, AI visibility, SEO, Content, Local, Calls & texts. Active chip is orange fill with white text; others are white with a border.
+- Above the board, a row of filter chips, horizontally scrollable on mobile: All, AI visibility, SEO, Content, Local, Calls & texts. Active chip is red fill with white text; others are white with a border.
 
 **Pin anatomy (every pin)**
 
 - White card, 1rem radius, 1px border in `--border`, no heavy shadow; on hover lift 2px with a soft shadow.
 - Top-left: a type tag in small caps (GEO, SEO, CONTENT, LOCAL, REVIEWS, CALL) with a 16px lucide icon.
-- Top-right: a status dot. Green = live, orange pulsing = your guy is working on it, grey = not started.
+- Top-right: a status dot. Green = live, red pulsing = your guy is working on it, grey = not started.
 - Click or tap opens a right-side Sheet (bottom Drawer on mobile) with the full detail. No pin navigates away from the board except explicit "Open page" links.
 
 **Look rules**
 
-- Off-white page (`--background`), white pins, navy text, orange only for the primary action and "live/won" moments. Big readable type: pin titles 18px, body 15px, score numerals 72px.
+- Paper #FAFAF7 page (`--background`), white pins, ink text, red only for the primary action and "live/won" moments. Big readable type: pin titles 18px, body 15px, score numerals 72px.
 - Chunky rounded buttons (h-12, rounded-full) for every action, as on the sign-up page.
 - Mobile-first: at 390px wide the board is one column, Guy Line full-width, Guy mascot shrinks to 64px.
 - Motion: pins fade up 8px on first load, staggered 40ms; new pins drop in with a small bounce; the score counts up over 1.2s. Respect `prefers-reduced-motion`.
 
 ## The Guy Line (phone and SMS element)
 
-The Guy Line is the one element that never scrolls out of mind: a full-width navy hero card at the top of the board, styled as the owner's direct line to their guy. Everything else on the board is a result; the Guy Line is how you make more results.
+The Guy Line is the one element that never scrolls out of mind: a full-width ink hero card at the top of the board, styled as the owner's direct line to their guy. Everything else on the board is a result; the Guy Line is how you make more results.
 
 **Hero card (desktop: two columns, mobile: stacked)**
 
 Left column, "Your guy's number":
 
-- Label "YOUR GUY" in orange small caps, then the guy's number in 40px Bricolage, white on navy, formatted `(212) 555-0142`. The number comes from the server (the `TWILIO_NUMBER` secret), returned as `guy_number` by `getOwnerBoard`.
-- Two chunky buttons side by side: **Text your guy** (orange, `sms:` link) and **Call your guy** (white outline, `tel:` link). If `preferred_channel` is `whatsapp`, a third button **WhatsApp** (`https://wa.me/<number>`).
+- Label "YOUR GUY" in red small caps, then the guy's number in 40px Geist, white on ink, formatted `(212) 555-0142`. The number comes from the server (the `TWILIO_NUMBER` secret), returned as `guy_number` by `getOwnerBoard`.
+- Two chunky buttons side by side: **Text your guy** (red, `sms:` link) and **Call your guy** (white outline, `tel:` link). If `preferred_channel` is `whatsapp`, a third button **WhatsApp** (`https://wa.me/<number>`).
 - Under the buttons, one line in muted white: "He picks up 24/7. Texts, calls and WhatsApp all go to the same guy."
-- A channel badge row: 📱 SMS, 📞 Call, 💬 WhatsApp. The owner's `preferred_channel` is highlighted orange with the word "preferred".
+- A channel badge row: 📱 SMS, 📞 Call, 💬 WhatsApp. The owner's `preferred_channel` is highlighted red with the word "preferred".
 
 Right column, "Live thread": a phone-shaped frame (rounded 2rem, 9:16, max 300px tall) showing the last 6 Messages across all channels, newest at the bottom, using the existing `ChatBubble` component. Each bubble carries its channel tag (📱 / 📞 / 💬). Voice messages render as a call card: "📞 Call, 4 min" plus the summary.
 
@@ -109,7 +142,7 @@ Right column, "Live thread": a phone-shaped frame (rounded 2rem, 9:16, max 300px
 
 | Business / Interview state | Guy Line shows |
 | --- | --- |
-| Interview status `calling` | The phone frame swaps to an in-call screen: the intake mascot (headset) inside a pulsing orange ring, "Your guy is on the phone with you", running timer. |
+| Interview status `calling` | The phone frame swaps to an in-call screen: the intake mascot (headset) inside a pulsing red ring, "Your guy is on the phone with you", running timer. |
 | A new inbound Message since last poll | Bubble slides in, phone frame does a short 6px shake, the muse reacts. |
 | No messages yet | Empty phone with one ghost bubble: "Text me anything. A job you finished, a photo, a question." |
 | `sms_consent` false | Text button still works (owner starts the thread), small note: "Reply START to get texts from your guy." |
@@ -130,8 +163,8 @@ The board reads like an agency report for a full SEO and AI visibility (GEO) pac
 
 | Tile | Size | Module | Reads | Shows on the tile | Tap opens |
 | --- | --- | --- | --- | --- | --- |
-| **AI visibility score** | L | AI visibility (GEO) | VisibilityCheck (baseline, after) | "Named in X of 5 AI answers" in 72px; Before vs After bars (grey, orange); "Your pages cited N times"; engine label (Perplexity) | Sheet with the existing `VisibilityTable`: question, before, after, page cited, excerpt |
-| **Who AI names instead** | M | AI visibility (GEO) | VisibilityCheck `citations`, `answer_excerpt` | Share of voice: the top 3 cited domains with how many of the 5 answers each appears in, and "You" as the orange bar | Each question with who got named and the source AI used |
+| **AI visibility score** | L | AI visibility (GEO) | VisibilityCheck (baseline, after) | "Named in X of 5 AI answers" in 72px; Before vs After bars (grey, red); "Your pages cited N times"; engine label (Perplexity) | Sheet with the existing `VisibilityTable`: question, before, after, page cited, excerpt |
+| **Who AI names instead** | M | AI visibility (GEO) | VisibilityCheck `citations`, `answer_excerpt` | Share of voice: the top 3 cited domains with how many of the 5 answers each appears in, and "You" as the red bar | Each question with who got named and the source AI used |
 | **Package progress** | M | All | `derivePackage(bundle)` | "Your SEO + AI package: N of M deliverables live", a progress ring, and one row per module with a status dot | The full module list (see The package) |
 | **AI answer page** (one per ContentPiece) | M | AI answer content (GEO) | ContentPiece, VisibilityCheck | Mini browser frame with the URL; H1 = the customer's question; `answer_snippet` (3 lines); badges: "FAQ + LocalBusiness schema", "Critic 82/100" if present, "Cited by AI" if a check cites this page | Sheet with an iframe of `public_url`, "Proof on this page" (sourced facts, owner quote: the E-E-A-T signals), "Open page", "Text your guy a change" |
 | **Website + technical SEO** | L | Website & technical SEO | Business `site_mode`, `custom_domain`, `domain_status`, ContentPiece, `siteUrl()` | Scaled preview of the site home, address, then an SEO checklist with ticks (see below) | Live preview, the full checklist with links to `sitemap.xml` and `llms.txt`, DNS steps when `pending_dns` |
@@ -159,7 +192,7 @@ Every item is derived from data we already have, so it is honest without a crawl
 
 **Working and empty states**
 
-- Working: dashed orange border, shimmer and "Your guy is on it", with the matching crew mascot (copywriter on ghost pages, auditor on the score while a check runs).
+- Working: dashed red border, shimmer and "Your guy is on it", with the matching crew mascot (copywriter on ghost pages, auditor on the score while a check runs).
 - Empty or not started: a muted tile marked Next up, one sentence on what the module will deliver, and an "Ask your guy" chip.
 - Errors are never shown to the owner; the team sees them in admin.
 
@@ -228,10 +261,10 @@ The art is a still photo-style plush, so moods come from motion and overlays rat
 | Mood | When | Motion and overlay | Example line |
 | --- | --- | --- | --- |
 | Curious | Status `new`, `scanning`, `scanned` | Slow 3s bob; the auditor's avatar peeks in beside him | "Looking you up. Nobody's naming you yet. Let's fix that." |
-| On the phone | Interview `calling` | Swaps to `intake.jpg`; pulsing orange ring | "I'm on the phone with you. Tell me the good stuff." |
+| On the phone | Interview `calling` | Swaps to `intake.jpg`; pulsing red ring | "I'm on the phone with you. Tell me the good stuff." |
 | Working | Status `interviewed`, a check running | Gentle side-to-side wiggle; three-dot bubble | "Turning that call into pages." |
 | Nudging | Status `live`, nothing new for 7 days | Small hop every 6s | "People keep asking about boilers in the East Village. Got a boiler story?" |
-| Celebrating | After-score goes up, a page publishes | Jump plus orange confetti burst (1.5s); his thumbs-up makes this the hero moment | "Named in more answers than last week. Not bad for a five-minute chat." |
+| Celebrating | After-score goes up, a page publishes | Jump plus red confetti burst (1.5s); his thumbs-up makes this the hero moment | "Named in more answers than last week. Not bad for a five-minute chat." |
 
 **What he suggests (rules, no AI call needed)**
 
@@ -273,7 +306,7 @@ Settings open from the header gear and from a "Your guy" pin as a right-side She
 - Site type: radio cards Full website / Blog for my site / Just the answer pages, bound to `site_mode`.
 - Your own address: `custom_domain` input, `domain_status` badge, and the CNAME steps when `pending_dns`.
 
-The Sheet footer has one orange "Save" button and a quiet line: "Or just text your guy and he'll change it."
+The Sheet footer has one red "Save" button and a quiet line: "Or just text your guy and he'll change it."
 
 ## The package: SEO + AI visibility (GEO)
 
@@ -292,8 +325,8 @@ The owner is buying one package with seven modules; the board shows each module'
 
 **Module tiles**
 
-- Status chip: Live (green), Next up (orange outline), Coming soon (grey with a lock).
-- Each live module shows its headline number in 40px Bricolage (pages live, listings, citations).
+- Status chip: Live (green), Next up (red outline), Coming soon (grey with a lock).
+- Each live module shows its headline number in 40px Geist (pages live, listings, citations).
 - Next up tiles say what the module will deliver in one sentence and carry an "Ask your guy" chip with a prefilled text.
 
 Module status is computed in one pure function, `derivePackage(bundle)`, from Business, ContentPiece and VisibilityCheck. It feeds the Package progress tile and the module filters. No new entity is needed.
@@ -342,19 +375,19 @@ RULES
 - Route: /board/$businessId?k=<status_token>, public, ssr false, robots noindex. Same token check as /status/$businessId.
 - Data: ONE server function getOwnerBoard({id, key}) in src/lib/server-fns.js. It checks key against Business.status_token and returns {business (public-safe fields only, never status_token), pages (ContentPiece), score {baseline:{named,total}, after:{named,total}|null, rows}, messages (last 20, all channels, oldest first), interview (newest: status, summary, recording_url), guy_number (from secret TWILIO_NUMBER), site_url (from siteUrl(business))}. The page never calls base44.entities from the browser.
 - Poll getOwnerBoard every 3s while business.status is not "live", else every 10s.
-- LOOK: reuse the existing tokens in src/index.css and the shadcn kit. Off-white page, white cards, dark navy text, safety orange #FF6B00 only for primary actions and wins. Bricolage Grotesque headings, Inter body. Chunky rounded-full buttons h-12. Mobile-first.
-- Every pin: white card, rounded-2xl (1rem), 1px border, type tag top-left in small caps with a lucide icon, status dot top-right (green live, orange pulsing working, grey not started). Tap opens a right Sheet (bottom Drawer on mobile).
+- LOOK: reuse the existing tokens in src/index.css and the shadcn kit. Paper #FAFAF7 page, white cards, dark ink text, Awning red #FF4A1C only for primary actions and wins. Geist headings and body, Geist Mono for labels, scores and @agents. Chunky rounded-full buttons h-12. Mobile-first.
+- Every pin: white card, rounded-2xl (1rem), 1px border, type tag top-left in small caps with a lucide icon, status dot top-right (green live, red pulsing working, grey not started). Tap opens a right Sheet (bottom Drawer on mobile).
 
 BOARD STAGE 1: route, Guy Line, score and pages
 - Header: "My Guy" wordmark left; business_name and "trade · neighborhood" right; gear icon (does nothing yet).
-- GUY LINE hero, full width, navy card: left column "YOUR GUY" label in orange small caps, guy_number in 40px Bricolage white, buttons "Text your guy" (orange, sms: link) and "Call your guy" (white outline, tel: link), plus "WhatsApp" (wa.me link) only if preferred_channel is whatsapp; line "He picks up 24/7. Texts, calls and WhatsApp all go to the same guy."; channel badges 📱 SMS · 📞 Call · 💬 WhatsApp with preferred_channel highlighted. Right column: a phone frame showing the last 6 messages with the existing ChatBubble component, each tagged by channel; voice messages show as a call card. If the newest Interview status is "calling", show an in-call screen instead: /brand/crew/intake.webp inside a pulsing orange ring, "Your guy is on the phone with you", running timer.
+- GUY LINE hero, full width, ink card: left column "YOUR GUY" label in red small caps, guy_number in 40px Geist white, buttons "Text your guy" (red, sms: link) and "Call your guy" (white outline, tel: link), plus "WhatsApp" (wa.me link) only if preferred_channel is whatsapp; line "He picks up 24/7. Texts, calls and WhatsApp all go to the same guy."; channel badges 📱 SMS · 📞 Call · 💬 WhatsApp with preferred_channel highlighted. Right column: a phone frame showing the last 6 messages with the existing ChatBubble component, each tagged by channel; voice messages show as a call card. If the newest Interview status is "calling", show an in-call screen instead: /brand/crew/intake.webp inside a pulsing red ring, "Your guy is on the phone with you", running timer.
 - Under the hero: 3 quick-text chips that open sms: with a prefilled body: "Just finished a job: ", "How am I doing on ChatGPT?", "Call me when you're free".
 - Mobile: sticky bottom bar with Text and Call once the hero scrolls away.
 - DESIGN LANGUAGE: Pinterest. The board is a wall of pinned cards: big image-led cards (the plush crew is the imagery), varied card heights, rounded corners, lots of breathing room, soft lift on hover, and a filter-chip row like Pinterest's topic chips. Follow the attached wireframe for placement.
 - MOSAIC: a bento grid of BIG tiles: grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 auto-rows-[160px] md:auto-rows-[200px] grid-flow-row-dense gap-4. Tile sizes: L = col-span-2 row-span-2 (Score, Website), M = col-span-2 row-span-1 (answer pages, latest call, agent room, questions), S = col-span-1 row-span-1 (everything else). Content inside a tile scales up with it: titles 20px in S, 24px in M and L.
 - ASSETS: the plush art is already in the app as transparent images: /brand/mascot.webp and /brand/crew/<name>.webp for auditor, strategist, copywriter, critic, intake, reviews, press, video. Until builder, local, scout and linker exist, use strategist, reviews, auditor and critic in their place.
-- SCORE pin (large): "Named in X of 5 AI answers" in 72px, Before and After as two horizontal bars (grey and orange), "+N since your guy started". Count-up animation over 1.2s whenever the number changes. Sheet: the existing VisibilityTable.
-- ANSWER PAGE pins, one per ContentPiece: mini browser frame with the URL, H1 = question, answer_snippet clamped to 3 lines, status badge, "Critic NN/100" chip only if critic_score exists. Sheet: iframe of public_url, "Open page" button, "Text your guy a change" chip. While status is "interviewed" and there are no pages, show 3 ghost pins: dashed orange border, shimmer, "Your guy is writing this".
+- SCORE pin (large): "Named in X of 5 AI answers" in 72px, Before and After as two horizontal bars (grey and red), "+N since your guy started". Count-up animation over 1.2s whenever the number changes. Sheet: the existing VisibilityTable.
+- ANSWER PAGE pins, one per ContentPiece: mini browser frame with the URL, H1 = question, answer_snippet clamped to 3 lines, status badge, "Critic NN/100" chip only if critic_score exists. Sheet: iframe of public_url, "Open page" button, "Text your guy a change" chip. While status is "interviewed" and there are no pages, show 3 ghost pins: dashed red border, shimmer, "Your guy is writing this".
 - Also: add "Your board: <link>" to the Done text, an "Open my board" button on /status when live, and an "Owner board" button on the admin Business page.
 Build Board Stage 1 now. Stop when it's done and wait for me.
 ```
@@ -363,10 +396,10 @@ Build Board Stage 1 now. Stop when it's done and wait for me.
 BOARD STAGE 2: the full SEO + AI visibility (GEO) package
 Frame the whole board as an agency report for a package the owner bought: every tile is a deliverable or a result. Owner quotes and facts are NOT tiles; they appear inside the answer-page Sheet as "Proof on this page".
 - PLUSH ICONS: every tile shows its module's plush mascot BIG in the bottom-right corner, overlapping the tile edge by 12px: 180px on L tiles, 140px on M, 96px on S (phone: 140/112/80). Use /brand/crew/<name>.webp (transparent). Text stays top-left and never runs under the plush. Plush hops 4px on hover, wiggles while working.
-- Filter chips above the grid: All, AI visibility, SEO, Content, Local, Calls & texts. Active chip orange fill, white text.
+- Filter chips above the grid: All, AI visibility, SEO, Content, Local, Calls & texts. Active chip red fill, white text.
 - Write a pure function derivePackage(bundle) returning 7 modules with status live / next_up / coming_soon: AI visibility (live when a baseline check exists), AI answer content (a published ContentPiece), Website & technical SEO (site_mode set and a page published), Local SEO (next up unless presence.listings has them), Reviews & reputation (next up while review_count is 0), Fresh content (a page from current_news), Reporting (always live); add-ons Video and Local press are coming_soon.
 - PACKAGE PROGRESS tile (M, strategist plush): "Your SEO + AI package: N of M deliverables live", a progress ring, one row per module with a status dot.
-- WHO AI NAMES INSTEAD tile (M, scout plush): from VisibilityCheck citations, count the top 3 cited domains across the 5 answers; horizontal bars, with "You" as the orange bar. Sheet: each question, who got named, and the source.
+- WHO AI NAMES INSTEAD tile (M, scout plush): from VisibilityCheck citations, count the top 3 cited domains across the 5 answers; horizontal bars, with "You" as the red bar. Sheet: each question, who got named, and the source.
 - WEBSITE + TECHNICAL SEO tile (L, builder plush): scaled preview of site_url, address, domain_status badge, and a checklist with ticks: pages live (published count), structured data (pages with schema_jsonld), meta titles and descriptions, server-rendered for AI crawlers (always true), sitemap.xml and llms.txt live, submitted via IndexNow (consent_to_publish and a page published), own domain. Sheet: preview, the checklist with links to sitemap.xml and llms.txt, CNAME steps when pending_dns.
 - TRACKED QUESTIONS tile (M, auditor plush): the 5 target_questions, each with three ticks: page written, named, cited.
 - LOCAL LISTINGS tile (S, local plush): "Listed on X of 5" for Google Business Profile, Yelp, Angi, HomeAdvisor, Thumbtack from presence.listings.
@@ -381,9 +414,9 @@ Build Board Stage 2 now. Stop when it's done and wait for me.
 
 ```text
 BOARD STAGE 3: the Guy mascot, settings, polish
-- THE GUY (muse): component GuyMascot showing /brand/mascot.jpg in a cream circle. Floats bottom-right 88px (64px mobile) with a speech bubble: one line + up to two chips. Moods as CSS motion: curious (new/scanning/scanned: slow 3s bob, auditor avatar peeks in), on the phone (interview calling: swap to /brand/crew/intake.jpg + pulsing orange ring), working (interviewed or check running: wiggle + three-dot bubble), nudging (live, nothing new 7 days: hop every 6s), celebrating (after score rose or a page published: jump + orange confetti 1.5s).
-- The Guy's line from rules in src/lib/guyLines.js, written in the guy_persona voice, in priority: a target question with no page ("Customers ask '<q>'. Want a page on it?" chip prefilled "Write a page on: <q>"); first gap; no proud_job; a Next up avenue; else a win line. Also a GUY'S PICK sticky-note tile (S) in the mosaic with his 40px avatar (orange-yellow tint, 1.5 degree tilt). Avenue tiles for Reviews, Video and Local press show /brand/crew/reviews.jpg, video.jpg and press.jpg.
-- SETTINGS Sheet "Your guy" from the gear: (1) Who he is: persona from Config guy_persona as 3 read-only bullets, tone_notes textarea, voice radio cards Friendly NY / Calm and steady / Quick and upbeat. (2) How he reaches you: preferred_channel buttons Text/Call/WhatsApp, numbers (phone + contact_phones), check-ins Weekly/Every 2 weeks/Monthly/Only when something happens, quiet hours, sms_consent read-only. (3) What he can do without asking: "Publish pages for me" switch bound to consent_to_publish with a confirm dialog when turning on; "Re-check ChatGPT every week". (4) Your web home: site_mode radio cards, custom_domain, domain_status. Footer: orange Save (toast + local state only for now) and "Or just text your guy and he'll change it."
+- THE GUY (muse): component GuyMascot showing /brand/anim/mascot.mp4 (poster /brand/mascot.webp) in a cream circle. Floats bottom-right 88px (64px mobile) with a speech bubble: one line + up to two chips. Moods as CSS motion: curious (new/scanning/scanned: slow 3s bob, auditor avatar peeks in), on the phone (interview calling: swap to /brand/crew/intake.jpg + pulsing red ring), working (interviewed or check running: wiggle + three-dot bubble), nudging (live, nothing new 7 days: hop every 6s), celebrating (after score rose or a page published: jump + red confetti 1.5s).
+- The Guy's line from rules in src/lib/guyLines.js, written in the guy_persona voice, in priority: a target question with no page ("Customers ask '<q>'. Want a page on it?" chip prefilled "Write a page on: <q>"); first gap; no proud_job; a Next up avenue; else a win line. Also a GUY'S PICK sticky-note tile (S) in the mosaic with his 40px avatar (red-yellow tint, 1.5 degree tilt). Avenue tiles for Reviews, Video and Local press show /brand/crew/reviews.jpg, video.jpg and press.jpg.
+- SETTINGS Sheet "Your guy" from the gear: (1) Who he is: persona from Config guy_persona as 3 read-only bullets, tone_notes textarea, voice radio cards Friendly NY / Calm and steady / Quick and upbeat. (2) How he reaches you: preferred_channel buttons Text/Call/WhatsApp, numbers (phone + contact_phones), check-ins Weekly/Every 2 weeks/Monthly/Only when something happens, quiet hours, sms_consent read-only. (3) What he can do without asking: "Publish pages for me" switch bound to consent_to_publish with a confirm dialog when turning on; "Re-check ChatGPT every week". (4) Your web home: site_mode radio cards, custom_domain, domain_status. Footer: red Save (toast + local state only for now) and "Or just text your guy and he'll change it."
 - Motion: pins fade up 8px staggered 40ms on load, new pins drop in with a small bounce, new inbound message shakes the phone frame 6px. Respect prefers-reduced-motion.
 Build Board Stage 3 now. Stop when it's done and wait for me.
 ```
@@ -404,7 +437,7 @@ If time runs short, Stage 1 alone already carries the demo: the Guy Line plus th
 
 **Open questions**
 
-- Which palette wins? The app uses navy and #FF6B00 with Bricolage and Inter; the design-brand README lists Ink #0B0B0B, Paper #FAFAF7, Awning red #FF4A1C and Geist. This spec keeps the app's look; the mascot's orange cap fits either.
+- Palette: decided. The board follows the design-brand branch (Ink, Paper, Awning red, Geist), not the older navy/orange tokens in `src/index.css`.
 - Should the design-brand art be merged to main now, so Base44 can see it? Stage 1 assumes someone copies it into public/brand/.
 - Is PR #1 (marketing-brain) merging before the freeze? The Agent room pin and Critic chips depend on its `critic_score` field.
 - Does the owner ever edit settings on the board, or only by texting? If only by text, Settings becomes read-only and the three optional fields can be dropped.
