@@ -1,0 +1,25 @@
+{
+  "name": "my-guy-crew-call-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "@tanstack/react-router": "1.170.41",
+    "@tanstack/react-start": "1.168.60",
+    "@base44/sdk": "0.8.65",
+    "@base44/vite-plugin": "1.0.56"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.54.6",
+    "@vitejs/plugin-react": "6.0.5",
+    "vite": "8.2.4",
+    "wrangler": "4.130.0"
+  }
+}
