@@ -1,0 +1,79 @@
+{
+  "name": "ContentPiece",
+  "type": "object",
+  "properties": {
+    "business_id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "meta_description": {
+      "type": "string"
+    },
+    "answer_snippet": {
+      "type": "string"
+    },
+    "body_html": {
+      "type": "string"
+    },
+    "faqs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "schema_jsonld": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ],
+      "default": "draft"
+    },
+    "public_url": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "business_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

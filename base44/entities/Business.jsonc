@@ -1,0 +1,163 @@
+{
+  "name": "Business",
+  "type": "object",
+  "properties": {
+    "owner_name": {
+      "type": "string"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "trade": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "neighborhood": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "scanning",
+        "scanned",
+        "calling",
+        "interviewed",
+        "content_ready",
+        "live"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "blue",
+        "yellow",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "new"
+    },
+    "scan_summary": {
+      "type": "string"
+    },
+    "presence": {
+      "type": "object"
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "service_area": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "differentiators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner_quotes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "proud_job": {
+      "type": "object"
+    },
+    "current_news": {
+      "type": "string"
+    },
+    "tone_notes": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "consent_to_publish": {
+      "type": "boolean",
+      "default": false
+    },
+    "preferred_channel": {
+      "type": "string",
+      "enum": [
+        "sms",
+        "voice",
+        "whatsapp"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green"
+      ],
+      "default": "sms"
+    }
+  },
+  "required": [
+    "business_name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

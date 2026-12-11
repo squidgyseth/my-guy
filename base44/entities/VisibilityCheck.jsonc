@@ -1,0 +1,67 @@
+{
+  "name": "VisibilityCheck",
+  "type": "object",
+  "properties": {
+    "business_id": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "baseline",
+        "after"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ]
+    },
+    "engine": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "mentioned": {
+      "type": "boolean"
+    },
+    "our_page_cited": {
+      "type": "boolean"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "answer_excerpt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "business_id",
+    "phase"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Interview",
+  "type": "object",
+  "properties": {
+    "business_id": {
+      "type": "string"
+    },
+    "vapi_call_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "extracted": {
+      "type": "object"
+    },
+    "recording_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "business_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
