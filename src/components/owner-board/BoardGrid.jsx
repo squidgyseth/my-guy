@@ -8,6 +8,18 @@ import QuestionsCard from "@/components/owner-board/cards/QuestionsCard";
 import AgentRoomCard from "@/components/owner-board/cards/AgentRoomCard";
 import StatCard from "@/components/owner-board/cards/StatCard";
 import ComingSoonCard from "@/components/owner-board/cards/ComingSoonCard";
+import { PressCard, SiteBuiltCard, GeoCard, CarouselCard, ClipCard, AnswerPagesCard } from "@/components/owner-board/cards/StudioCards";
+import snap from "@/lib/agent-room-snapshot.json";
+
+// What the Studio made (owner: Mars): one card per service, real data.
+const STUDIO_ITEMS = [
+  { key: "site-built", span: "half", cats: ["seo"], node: <SiteBuiltCard /> },
+  { key: "press", span: "half", cats: ["press"], node: <PressCard /> },
+  { key: "carousel", span: "half", cats: ["content"], node: <CarouselCard /> },
+  { key: "clip", span: "half", cats: ["content"], node: <ClipCard /> },
+  { key: "pages-content", span: "half", cats: ["content", "ai"], node: <AnswerPagesCard pages={snap.pages || []} /> },
+  { key: "geo", span: "half", cats: ["ai"], node: <GeoCard /> },
+];
 
 export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
   const { stats } = data;
@@ -44,10 +56,11 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       cats: ["ai"],
       node: <CompetitorCard competitors={data.competitors} />,
     },
+    ...STUDIO_ITEMS,
     {
       key: "reviews",
       span: "small",
-      cats: ["local"],
+      cats: ["seo"],
       node: (
         <StatCard
           tone="blossom"
@@ -89,7 +102,7 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
     {
       key: "local",
       span: "small",
-      cats: ["local"],
+      cats: ["seo"],
       node: (
         <StatCard
           tone="white"
