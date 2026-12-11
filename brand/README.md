@@ -5,3 +5,4 @@
 - `explorations/` — every version made on the way: dot logos (logo_*, myguy_*), halftone guy (guy_*), detailed plush (guyplush_*), simple plush (guysimple_*).
 
 All made with Google Flow (Nano Banana). The plush style used the OpenAI Dots mascots as a style reference; those reference photos are not included.
+- `anim/` — 8-second animated loops of the mascot and each agent (made with Google Flow video from the crew images). Square 480px web versions here, original 1280x720 in `anim/hd/`.
