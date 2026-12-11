@@ -1,6 +1,6 @@
 // The status page reads its steps straight off Business.status — nothing here is
-// simulated. Stage 3 plugs scanPresence() + checkVisibility() into startPipeline,
-// Stage 4 plugs startCall() in, and the page follows along with no UI changes.
+// simulated. The scan + baseline run in src/lib/scan.server.js; Stage 4 plugs the
+// call in there, and the page follows along with no UI changes.
 
 export const PIPELINE_STEPS = [
   { key: "scan", label: "Looking you up online…", after: ["scanned", "calling", "interviewed", "content_ready", "live"] },
@@ -20,12 +20,4 @@ export function stepStates(status) {
     }
     return "todo";
   });
-}
-
-// The single hook Stages 3-4 plug into.
-export async function startPipeline() {
-  // Stage 3: await scanPresence(business.id); await checkVisibility(business.id)
-  // Stage 4: await startCall(business.id)
-  // Neither exists yet, so the business stays at status "new" and the status
-  // page says so honestly instead of faking progress.
 }

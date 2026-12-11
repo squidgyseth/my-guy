@@ -1,13 +1,51 @@
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { Panel, Pre } from "@/components/admin/Panel";
+import { runScan } from "@/lib/pipeline-fns";
 
 export function ScanTab({ business }) {
+  const queryClient = useQueryClient();
+  const scan = useServerFn(runScan);
+  const [state, setState] = useState({ running: false, error: "" });
+
   const gaps = business.gaps || [];
   const facts = business.facts || [];
   const questions = business.target_questions || [];
 
+  const run = async () => {
+    setState({ running: true, error: "" });
+    try {
+      await scan({ data: { id: business.id } });
+      await queryClient.invalidateQueries({ queryKey: ["business", business.id] });
+      setState({ running: false, error: "" });
+    } catch (error) {
+      setState({ running: false, error: "The scan didn't finish. Give it another go in a moment." });
+    }
+  };
+
   return (
     <div className="space-y-5">
+      <Panel
+        title="Online presence scan"
+        subtitle="Searches the web for this business and writes the 5 questions to win."
+        action={
+          <button
+            type="button"
+            onClick={run}
+            disabled={state.running}
+            className="guy-btn shrink-0 bg-foreground px-5 py-2.5 text-sm text-background disabled:opacity-60"
+          >
+            {state.running ? "Scanning…" : "Run scan"}
+          </button>
+        }
+      >
+        <p className="text-sm text-muted-foreground">
+          {state.error || "Takes about 30 seconds. Running it again replaces the scan results."}
+        </p>
+      </Panel>
+
       <Panel title="What the phone agent reads out">
         <p className="text-sm leading-relaxed text-foreground">
           {business.scan_summary || <span className="text-muted-foreground">Not scanned yet.</span>}

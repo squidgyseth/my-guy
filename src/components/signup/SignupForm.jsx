@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { createBusiness } from "@/lib/server-fns";
-import { startPipeline } from "@/lib/pipeline";
 import { TRADES, normalisePhone } from "@/lib/signup";
 import { SignupInput, SignupSelect } from "@/components/signup/SignupInput";
 import { ChannelPicker } from "@/components/signup/ChannelPicker";
@@ -56,7 +55,6 @@ export function SignupForm() {
           preferred_channel: form.preferred_channel,
         },
       });
-      await startPipeline(created);
       navigate({
         to: "/status/$businessId",
         params: { businessId: created.id },

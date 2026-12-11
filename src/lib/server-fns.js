@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { slugify } from "@/lib/signup";
+import { startPipelineInBackground } from "@/lib/scan.server";
 
 const SignupInput = z.object({
   owner_name: z.string().trim().min(1).max(120),
@@ -34,6 +35,9 @@ export const createBusiness = createServerFn({ method: "POST" })
       status_token: statusToken,
       consent_to_publish: false,
     });
+    // Scan + baseline run after this response, so the form never waits on them.
+    startPipelineInBackground(context.getBase44().asServiceRole, created.id);
+
     return { id: created.id, status_token: statusToken };
   });
 
