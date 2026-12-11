@@ -62,10 +62,9 @@ function CrewCall({ primary }) {
             Now your company does too<span>.</span>
           </h1>
           <p className="gf-lead">
-            Tell us about your company and the work you want more of. We’ll
-            build a website around what you do best and create content that
-            helps your company rank higher in traditional search results and
-            appear more often in AI recommendations.
+            Tell us who you are and the work you want more of. We’ll help your
+            business rank higher in search results and show up more often when
+            people ask AI who to hire.
           </p>
           <div className="gf-actions">
             {primary}
