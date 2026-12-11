@@ -50,7 +50,7 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       cats: ["local"],
       node: (
         <StatCard
-          tone="critic"
+          tone="blossom"
           mascot="critic"
           label="Reviews"
           value={stats.reviews.value}
@@ -64,7 +64,7 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       cats: ["ai"],
       node: (
         <StatCard
-          tone="auditor"
+          tone="lilac"
           mascot="auditor"
           label="AI citations"
           value={stats.citations.value}
@@ -78,7 +78,7 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       cats: ["content", "ai"],
       node: (
         <StatCard
-          tone="copywriter"
+          tone="butter"
           mascot="copywriter"
           label="Pages live"
           value={stats.pages.value}
@@ -92,7 +92,7 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       cats: ["local"],
       node: (
         <StatCard
-          tone="strategist"
+          tone="white"
           mascot="strategist"
           label="Local listings"
           value={stats.local.value}

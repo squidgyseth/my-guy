@@ -13,17 +13,17 @@ const VOICES = ["Texts like a person", "Radio host", "Clipboard professional"];
 const CHANNELS = ["SMS", "WhatsApp", "Call"];
 const CHECKINS = ["Every morning at 7", "Daily at 5pm", "Weekly on Monday", "Only when something ships"];
 
-const FIELD = "rounded-xl border-line bg-paper text-[13px] text-ink";
+const FIELD = "rounded-xl border-line bg-card text-[13px] text-ink";
 const LABEL = "eyebrow-sm text-sidewalk";
 
 function Section({ Icon, title, children }) {
   return (
-    <section className="rounded-[24px] bg-card p-4">
+    <section className="rounded-[20px] border border-line bg-card p-4">
       <div className="mb-3 flex items-center gap-2">
         <span className="grid h-7 w-7 place-items-center rounded-full bg-ink/[0.06] text-ink">
           <Icon className="h-4 w-4" strokeWidth={2.2} />
         </span>
-        <h3 className="text-[15px] font-bold tracking-[-0.03em] text-ink">{title}</h3>
+        <h3 className="text-[15px] font-semibold tracking-[-0.03em] text-ink">{title}</h3>
       </div>
       <div className="space-y-3">{children}</div>
     </section>
@@ -55,7 +55,7 @@ export default function SettingsSheet({ open, onOpenChange, settings, onSave }) 
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full overflow-y-auto bg-paper p-0 sm:max-w-[460px]">
         <SheetHeader className="sticky top-0 z-10 border-b border-line bg-paper/95 px-5 py-4 backdrop-blur">
-          <SheetTitle className="headline text-[24px] text-ink">Your guy's settings</SheetTitle>
+          <SheetTitle className="text-xl font-bold tracking-[-0.03em] text-ink">Your guy's settings</SheetTitle>
           <SheetDescription className="text-[12.5px] text-sidewalk">
             Who he is, how he reaches you, and what he's allowed to do on his own.
           </SheetDescription>
@@ -194,7 +194,7 @@ export default function SettingsSheet({ open, onOpenChange, settings, onSave }) 
         <div className="sticky bottom-0 border-t border-line bg-paper/95 px-5 py-3 backdrop-blur">
           <Button
             onClick={() => onSave(form)}
-            className="h-12 w-full rounded-full bg-brand text-[15px] font-bold text-ink hover:brightness-95"
+            className="h-12 w-full rounded-full bg-brand text-[15px] font-semibold text-white hover:bg-[#F03F13]"
           >
             Save his settings
           </Button>

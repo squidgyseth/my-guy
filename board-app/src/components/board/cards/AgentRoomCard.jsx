@@ -1,39 +1,30 @@
 import Mascot, { plushFor } from "@/components/board/Mascot";
 import CardShell from "@/components/board/CardShell";
-import { CREW, CREW_ORDER, TONE_CLASS } from "@/components/board/crew";
-import { cn } from "@/lib/utils";
+
+const handle = (name) => `@${name.toLowerCase().replace(/[^a-z0-9]+/g, "")}`;
 
 export default function AgentRoomCard({ agents }) {
-  const byCrew = {};
-  agents.forEach((agent) => {
-    byCrew[plushFor(agent.name, agent.role)] = agent;
-  });
-
   return (
-    <CardShell
-      tone="white"
-      eyebrow="The crew"
-      title="One job. Five sets of hands."
-      action={
-        <span className="eyebrow-sm inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-ink/45">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" /> working
+    <CardShell tone="white">
+      <div className="flex items-center gap-2">
+        <span className="eyebrow text-sidewalk">Agent room</span>
+        <span className="eyebrow-sm inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-1 text-sidewalk">
+          <span className="h-1.5 w-1.5 rounded-full bg-mint" /> working
         </span>
-      }
-    >
-      <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-3 lg:grid-cols-5">
-        {CREW_ORDER.map((key) => {
-          const crew = CREW[key];
-          const agent = byCrew[key];
-          return (
-            <div key={key} className={cn("flex flex-col rounded-[18px] p-3", TONE_CLASS[crew.tone])}>
-              <Mascot variant={key} className="h-20 w-20" />
-              <p className="mt-2 text-[13px] font-bold tracking-[-0.02em] text-ink">{crew.label}</p>
-              <p className="mt-0.5 line-clamp-2 text-[10.5px] font-medium leading-tight text-ink/55">
-                {agent?.role || crew.note}
+      </div>
+
+      <div className="mt-auto grid grid-cols-2 gap-x-4 gap-y-3 pb-1 pt-4 sm:grid-cols-3">
+        {agents.map((agent) => (
+          <div key={agent.name} className="flex min-w-0 items-center gap-2">
+            <Mascot variant={plushFor(agent.name, agent.role)} className="h-14 w-14 shrink-0" />
+            <div className="min-w-0">
+              <p className="eyebrow-sm truncate text-[10px] text-ink">{handle(agent.name)}</p>
+              <p className="mt-0.5 line-clamp-2 text-[10px] font-medium leading-tight text-sidewalk">
+                {agent.role}
               </p>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </CardShell>
   );

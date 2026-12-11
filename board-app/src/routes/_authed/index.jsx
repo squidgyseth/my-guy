@@ -102,7 +102,7 @@ function OwnerBoard() {
       spread: 78,
       startVelocity: 44,
       origin: { y: 0.72 },
-      colors: ["#EE5A2C", "#B3C8F6", "#F8DA7A", "#F2AECB", "#CCBDF6"],
+      colors: ["#FF4A1C", "#2F5BFF", "#7ED957", "#FFCF3F"],
     });
     toast.success(`Named in ${next} of ${board.score.total} AI answers`);
     if (board.business.id) {
@@ -143,29 +143,23 @@ function OwnerBoard() {
     <div className="min-h-screen bg-background">
       <BoardHeader business={board.business} onOpenSettings={() => setSettingsOpen(true)} />
 
-      <main className="mx-auto w-full max-w-[1240px] px-4 sm:px-6">
+      <main className="mx-auto w-full max-w-[1240px] px-4 pb-36 sm:px-6">
         <GuyHero
           business={board.business}
           score={board.score}
           preferredChannel={board.settings.channel || "SMS"}
           onText={focusComposer}
         />
-      </main>
 
-      <section className="mt-4 border-t border-line bg-panel">
-        <div className="mx-auto w-full max-w-[1240px] px-4 pb-36 pt-6 sm:px-6">
-          <p className="eyebrow text-ink/45">The board</p>
+        <FilterChips value={filter} onChange={setFilter} />
 
-          <FilterChips value={filter} onChange={setFilter} />
-
-          <div className="mt-3">
-            <BentoBoard
-              items={getBoardItems({ data: board, onRecheck: recheck, rechecking, thread })}
-              filter={filter}
-            />
-          </div>
+        <div className="mt-3">
+          <BentoBoard
+            items={getBoardItems({ data: board, onRecheck: recheck, rechecking, thread })}
+            filter={filter}
+          />
         </div>
-      </section>
+      </main>
 
       <FloatingMascot suggestion={SUGGESTION} onAsk={() => send(SUGGESTION_TEXT)} celebrate={celebrate} />
 

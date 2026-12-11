@@ -5,14 +5,14 @@
 @layer base {
   :root {
     /* Brand: 90% ink and paper */
-    --background: 40 20% 97%; /* page #F9F8F6 */
+    --background: 60 30% 97.5%; /* paper #FAFAF7 */
     --foreground: 0 0% 4.3%; /* ink #0B0B0B */
     --card: 0 0% 100%;
     --card-foreground: 0 0% 4.3%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 4.3%;
-    --primary: 14 85% 55%; /* main street orange #EE5A2C */
-    --primary-foreground: 0 0% 4.3%;
+    --primary: 12 100% 55%; /* awning red #FF4A1C */
+    --primary-foreground: 0 0% 100%;
     --secondary: 60 9% 87.5%;
     --secondary-foreground: 0 0% 4.3%;
     --muted: 60 12% 94%;
@@ -23,8 +23,8 @@
     --destructive-foreground: 0 0% 100%;
     --border: 60 9% 87.5%; /* #E2E2DC */
     --input: 60 9% 87.5%;
-    --ring: 14 85% 55%;
-    --chart-1: 14 85% 55%;
+    --ring: 12 100% 55%;
+    --chart-1: 12 100% 55%;
     --chart-2: 227 100% 59%;
     --chart-3: 102 63% 60%;
     --chart-4: 45 100% 62%;
@@ -32,9 +32,8 @@
     --radius: 1.25rem; /* 20px cards */
 
     --ink: 0 0% 4.3%;
-    --paper: 40 20% 97%; /* #F9F8F6 */
-    --panel: 43 21% 93.5%; /* #F2F0EB alternate band */
-    --brand: 14 85% 55%; /* #EE5A2C */
+    --paper: 60 30% 97.5%;
+    --brand: 12 100% 55%;
     --sidewalk: 60 2.4% 41%;
     --line: 60 9% 87.5%;
     --cobalt: 227 100% 59%;
@@ -44,12 +43,12 @@
     --candy: 300 100% 74%;
     --peri: 223 100% 75%;
 
-    /* Crew tiles: one pastel per agent, no border, no shadow */
-    --caller: 46 90% 73%; /* #F8DA7A */
-    --auditor: 221 79% 83%; /* #B3C8F6 */
-    --strategist: 334 72% 82%; /* #F2AECB */
-    --copywriter: 256 76% 85%; /* #CCBDF6 */
-    --critic: 48 8% 88%; /* #E2E1DD */
+    /* Mosaic tiles: flat, saturated blocks */
+    --moss: 158 39% 30%;
+    --lilac: 258 100% 90%;
+    --butter: 63 68% 83%;
+    --blossom: 328 76% 91%;
+    --mist: 126 20% 87%;
 
     --font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -82,7 +81,7 @@
   }
 
   ::selection {
-    background: #ee5a2c;
+    background: #ff4a1c;
     color: #fff;
   }
 }
@@ -91,9 +90,9 @@
   /* Geist Mono, uppercase, 12px, 0.08em — every small label on the board */
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.2;
   }
@@ -103,7 +102,7 @@
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.2;
   }
@@ -111,16 +110,16 @@
   /* Headlines: Geist bold, tight */
   .headline {
     font-family: var(--font-heading);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
   }
 
   /* Numbers get tighter still */
   .numeral {
     font-family: var(--font-heading);
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-weight: 700;
+    letter-spacing: -0.05em;
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
