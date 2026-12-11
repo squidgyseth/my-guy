@@ -7,6 +7,7 @@ const TABS = [
   { to: "/workspace", label: "Content" },
   { to: "/workspace/leads", label: "Leads" },
   { to: "/workspace/visibility", label: "Visibility" },
+  { to: "/workspace/press", label: "Press" },
   { to: "/workspace/handoff", label: "Handoff" },
 ];
 
