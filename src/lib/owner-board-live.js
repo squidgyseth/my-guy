@@ -64,13 +64,24 @@ export function buildOwnerBoard(live) {
 
   return {
     business: {
+      id: source.id || "",
       name: source.name || "M&T Plumbing & Heating",
       meta: place || "Union Square / East Village, New York",
       domain,
+      site_url: source.site_url || "",
+      status_token: source.status_token || "",
       site_mode: source.site_mode || "",
       guy_phone: phoneLabel(source.guy_phone || GUY_PHONE),
       guy_e164: phoneE164(source.guy_phone || GUY_PHONE),
     },
+    published,
+    pages: pages.map((page) => ({
+      id: page.id || "",
+      title: page.title || "Untitled page",
+      slug: page.slug || "",
+      status: page.status || "draft",
+      critic_score: typeof page.critic_score === "number" ? page.critic_score : null,
+    })),
     liveCall: live?.live_call?.started_at ? { startedAt: live.live_call.started_at } : null,
     activity: (live?.activity || []).map((line) => ({ at: line.at, text: line.text })),
     settings: { channel: (source.preferred_channel || "sms").toUpperCase() },

@@ -459,7 +459,10 @@ export async function renderSiteResponse(base44, splat) {
     { business_id: business.id },
     { sort: "-created_date", limit: 50 },
   );
-  const pages = (Array.isArray(pieces) ? pieces : pieces.items || []).filter((piece) => piece.slug && (piece.title || piece.question));
+  // Only published pages are public: a draft is a 404, and never listed.
+  const pages = (Array.isArray(pieces) ? pieces : pieces.items || []).filter(
+    (piece) => piece.slug && (piece.title || piece.question) && piece.status === "published",
+  );
 
   if (rest === "sitemap.xml") {
     return new Response(renderSitemap(business, pages), {

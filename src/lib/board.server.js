@@ -1,7 +1,7 @@
 // Owner board data (owner: Mars). The board's tiles read the real M&T records so
 // they fill in live during a call. Read-only, service-role: the board is public.
 import { secrets } from "base44:runtime";
-import { SITE_HOST } from "@/lib/site-url";
+import { SITE_HOST, siteUrl } from "@/lib/site-url";
 import { DEMO_SLUG } from "@/lib/demo";
 
 export const BOARD_SLUG = DEMO_SLUG;
@@ -84,8 +84,12 @@ export async function readBoardData(base44) {
   return {
     business: {
       reset_at: since,
+      id: business.id,
       name: business.business_name || "",
       website: business.website || "",
+      slug: business.slug || "",
+      site_url: siteUrl(business),
+      status_token: business.status_token || "",
       site_mode: business.site_mode || "",
       status: business.status || "",
       scan_summary: business.scan_summary || "",
@@ -113,6 +117,8 @@ export async function readBoardData(base44) {
       gaps: (business.gaps || []).slice(0, 3),
     },
     pages: pages.map((page) => ({
+      id: page.id,
+      slug: page.slug || "",
       title: page.title || page.question || "Untitled page",
       status: page.status || "draft",
       critic_score: typeof page.critic_score === "number" ? page.critic_score : null,

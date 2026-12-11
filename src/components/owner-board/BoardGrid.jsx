@@ -9,6 +9,7 @@ import AgentRoomCard from "@/components/owner-board/cards/AgentRoomCard";
 import StatCard from "@/components/owner-board/cards/StatCard";
 import ComingSoonCard from "@/components/owner-board/cards/ComingSoonCard";
 import { PressCard, SiteBuiltCard, GeoCard, CarouselCard, ClipCard, AnswerPagesCard } from "@/components/owner-board/cards/StudioCards";
+import DraftPageCard from "@/components/owner-board/cards/DraftPageCard";
 import snap from "@/lib/agent-room-snapshot.json";
 
 // What the Studio made (owner: Mars): one card per service, real data.
@@ -22,6 +23,24 @@ const STUDIO_ITEMS = [
 
 export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
   const { stats } = data;
+
+  // Every draft page the crew wrote, one tile each. Live records only: the
+  // recorded offline board has no ids, so it shows no draft tiles.
+  const drafts = (data.pages || [])
+    .filter((page) => page.status !== "published" && page.id)
+    .map((page) => ({
+      key: `draft-${page.id}`,
+      span: "half",
+      cats: ["content"],
+      node: (
+        <DraftPageCard
+          page={page}
+          businessId={data.business.id}
+          statusToken={data.business.status_token}
+          guyPhone={data.business.guy_e164}
+        />
+      ),
+    }));
 
   return [
     {
@@ -59,8 +78,16 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       key: "site-built",
       span: "half",
       cats: ["seo"],
-      node: <SiteBuiltCard domain={data.business.domain} name={data.business.name} />,
+      node: (
+        <SiteBuiltCard
+          siteUrl={data.business.site_url}
+          existingSite={data.business.domain}
+          published={data.published}
+          name={data.business.name}
+        />
+      ),
     },
+    ...drafts,
     ...STUDIO_ITEMS,
     {
       key: "reviews",

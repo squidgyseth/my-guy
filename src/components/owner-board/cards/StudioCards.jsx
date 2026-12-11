@@ -42,40 +42,65 @@ export function PressCard() {
   );
 }
 
-// Most sites refuse to be framed, so the tile shows a thum.io screenshot of the
-// business's real site, with a favicon + name + domain card if that fails.
-const DEMO_SITE = "mtplumbing.com";
-
-export function SiteBuiltCard({ domain = "", name = "M&T Plumbing & Heating" }) {
+// The thumbnail is the site WE built (siteUrl), never the owner's old site: a
+// thum.io screenshot of that address, linked to it. Until a page is published
+// there is nothing to shoot, so the tile says he is building it.
+export function SiteBuiltCard({ siteUrl = "", existingSite = "", published = 0, name = "M&T Plumbing & Heating" }) {
   const [failed, setFailed] = useState(false);
-  const host = String(domain || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "") || DEMO_SITE;
+  const built = String(siteUrl || "").trim();
+  const host = built.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
   // thum.io wants the target URL appended raw — a percent-encoded URL returns 400.
-  const shot = `https://image.thum.io/get/width/800/crop/600/https://${host}`;
-  const favicon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+  const shot = built ? `https://image.thum.io/get/width/800/crop/600/${built}` : "";
+  const favicon = host ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64` : "";
+  const live = Boolean(built) && published > 0;
 
   return (
     <CardShell tone="white">
       <p className="eyebrow text-ink/55">Website · Site builder on Base44</p>
       <p className="headline mt-1 text-[26px] text-ink">Your new site</p>
-      <Link to="/mt" className="mt-3 block overflow-hidden rounded-xl border border-line">
-        {failed ? (
-          <div className="flex h-[170px] w-full flex-col items-center justify-center gap-2 bg-mist/40 px-4 text-center">
-            <img src={favicon} alt="" className="h-10 w-10 rounded-[8px]" />
-            <p className="text-[13px] font-semibold text-ink">{name}</p>
-            <p className="text-[11.5px] text-sidewalk">{host}</p>
-          </div>
-        ) : (
-          <img
-            src={shot}
-            alt={`${name} website`}
-            loading="lazy"
-            onError={() => setFailed(true)}
-            className="h-[170px] w-full object-cover object-top"
-          />
-        )}
-      </Link>
-      <p className="mt-2 max-w-[70%] text-[12px] text-ink/60">Built by Base44 from the brief. Critic {studio.site.critic.score}/100: needs a quote in your words. Private draft.</p>
-      <Link to="/mt" className="mt-auto pt-1 text-[12px] font-semibold text-ink underline underline-offset-4">Open your website →</Link>
+      {live ? (
+        <a
+          href={built}
+          target="_blank"
+          rel="noopener"
+          className="mt-3 block overflow-hidden rounded-xl border border-line"
+        >
+          {failed ? (
+            <div className="flex h-[170px] w-full flex-col items-center justify-center gap-2 bg-mist/40 px-4 text-center">
+              <img src={favicon} alt="" className="h-10 w-10 rounded-[8px]" />
+              <p className="text-[13px] font-semibold text-ink">{name}</p>
+              <p className="text-[11.5px] text-sidewalk">{host}</p>
+            </div>
+          ) : (
+            <img
+              src={shot}
+              alt={`${name} website`}
+              loading="lazy"
+              onError={() => setFailed(true)}
+              className="h-[170px] w-full object-cover object-top"
+            />
+          )}
+        </a>
+      ) : (
+        <div className="mt-3 flex h-[170px] w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line bg-mist/40 px-4 text-center">
+          <p className="text-[13px] font-semibold text-ink">Your guy is building it</p>
+          <p className="text-[11.5px] text-sidewalk">It goes live the moment you say OK.</p>
+        </div>
+      )}
+      {existingSite && (
+        <p className="mt-2 text-[11.5px] text-sidewalk">Your existing site: {existingSite}</p>
+      )}
+      <p className="mt-1 max-w-[70%] text-[12px] text-ink/60">Built by Base44 from the brief. Critic {studio.site.critic.score}/100: needs a quote in your words.</p>
+      {live && (
+        <a
+          href={built}
+          target="_blank"
+          rel="noopener"
+          className="mt-auto pt-1 text-[12px] font-semibold text-ink underline underline-offset-4"
+        >
+          Open your website →
+        </a>
+      )}
       <Plush name="site" size={100} />
     </CardShell>
   );
