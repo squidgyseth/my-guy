@@ -53,7 +53,7 @@ The board polls `getOwnerBoard` every 3 seconds while the business status is not
 
 The page is three bands stacked top to bottom: a slim header, the Guy Line hero, then the mosaic. The muse floats bottom-right over everything.
 
-_Wireframe: see the [live spec doc](https://claude.ai/artifact/BjfWRcb3czKiRMgaSwnQMP)._
+![Board wireframe](OWNER-BOARD-WIREFRAME.png)
 
 On a phone the same pins stack in one column under the Guy Line, and the Guy mascot shrinks to a 64px avatar.
 
@@ -347,11 +347,11 @@ RULES
 
 BOARD STAGE 1: route, Guy Line, score and pages
 - Header: "My Guy" wordmark left; business_name and "trade · neighborhood" right; gear icon (does nothing yet).
-- GUY LINE hero, full width, navy card: left column "YOUR GUY" label in orange small caps, guy_number in 40px Bricolage white, buttons "Text your guy" (orange, sms: link) and "Call your guy" (white outline, tel: link), plus "WhatsApp" (wa.me link) only if preferred_channel is whatsapp; line "He picks up 24/7. Texts, calls and WhatsApp all go to the same guy."; channel badges 📱 SMS · 📞 Call · 💬 WhatsApp with preferred_channel highlighted. Right column: a phone frame showing the last 6 messages with the existing ChatBubble component, each tagged by channel; voice messages show as a call card. If the newest Interview status is "calling", show an in-call screen instead: /brand/crew/intake.jpg inside a pulsing orange ring, "Your guy is on the phone with you", running timer.
+- GUY LINE hero, full width, navy card: left column "YOUR GUY" label in orange small caps, guy_number in 40px Bricolage white, buttons "Text your guy" (orange, sms: link) and "Call your guy" (white outline, tel: link), plus "WhatsApp" (wa.me link) only if preferred_channel is whatsapp; line "He picks up 24/7. Texts, calls and WhatsApp all go to the same guy."; channel badges 📱 SMS · 📞 Call · 💬 WhatsApp with preferred_channel highlighted. Right column: a phone frame showing the last 6 messages with the existing ChatBubble component, each tagged by channel; voice messages show as a call card. If the newest Interview status is "calling", show an in-call screen instead: /brand/crew/intake.webp inside a pulsing orange ring, "Your guy is on the phone with you", running timer.
 - Under the hero: 3 quick-text chips that open sms: with a prefilled body: "Just finished a job: ", "How am I doing on ChatGPT?", "Call me when you're free".
 - Mobile: sticky bottom bar with Text and Call once the hero scrolls away.
 - MOSAIC: a bento grid of BIG tiles: grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 auto-rows-[160px] md:auto-rows-[200px] grid-flow-row-dense gap-4. Tile sizes: L = col-span-2 row-span-2 (Score, Website), M = col-span-2 row-span-1 (answer pages, latest call, agent room, questions), S = col-span-1 row-span-1 (everything else). Content inside a tile scales up with it: titles 20px in S, 24px in M and L.
-- ASSETS: copy brand/mascot.jpg and brand/crew/*.jpg from the design-brand branch into public/brand/ (served at /brand/mascot.jpg and /brand/crew/<name>.jpg). They sit on a cream background; show them inside a cream circle on white tiles.
+- ASSETS: the plush art is already in the app as transparent images: /brand/mascot.webp and /brand/crew/<name>.webp for auditor, strategist, copywriter, critic, intake, reviews, press, video. Until builder, local, scout and linker exist, use strategist, reviews, auditor and critic in their place.
 - SCORE pin (large): "Named in X of 5 AI answers" in 72px, Before and After as two horizontal bars (grey and orange), "+N since your guy started". Count-up animation over 1.2s whenever the number changes. Sheet: the existing VisibilityTable.
 - ANSWER PAGE pins, one per ContentPiece: mini browser frame with the URL, H1 = question, answer_snippet clamped to 3 lines, status badge, "Critic NN/100" chip only if critic_score exists. Sheet: iframe of public_url, "Open page" button, "Text your guy a change" chip. While status is "interviewed" and there are no pages, show 3 ghost pins: dashed orange border, shimmer, "Your guy is writing this".
 - Also: add "Your board: <link>" to the Done text, an "Open my board" button on /status when live, and an "Owner board" button on the admin Business page.
@@ -361,7 +361,7 @@ Build Board Stage 1 now. Stop when it's done and wait for me.
 ```text
 BOARD STAGE 2: the full SEO + AI visibility (GEO) package
 Frame the whole board as an agency report for a package the owner bought: every tile is a deliverable or a result. Owner quotes and facts are NOT tiles; they appear inside the answer-page Sheet as "Proof on this page".
-- PLUSH ICONS: every tile shows its module's plush mascot BIG in the bottom-right corner, overlapping the tile edge by 12px: 180px on L tiles, 140px on M, 96px on S (phone: 140/112/80). Use PNGs from /brand/crew/ (fall back to the JPG in a cream circle). Text stays top-left and never runs under the plush. Plush hops 4px on hover, wiggles while working.
+- PLUSH ICONS: every tile shows its module's plush mascot BIG in the bottom-right corner, overlapping the tile edge by 12px: 180px on L tiles, 140px on M, 96px on S (phone: 140/112/80). Use /brand/crew/<name>.webp (transparent). Text stays top-left and never runs under the plush. Plush hops 4px on hover, wiggles while working.
 - Filter chips above the grid: All, AI visibility, SEO, Content, Local, Calls & texts. Active chip orange fill, white text.
 - Write a pure function derivePackage(bundle) returning 7 modules with status live / next_up / coming_soon: AI visibility (live when a baseline check exists), AI answer content (a published ContentPiece), Website & technical SEO (site_mode set and a page published), Local SEO (next up unless presence.listings has them), Reviews & reputation (next up while review_count is 0), Fresh content (a page from current_news), Reporting (always live); add-ons Video and Local press are coming_soon.
 - PACKAGE PROGRESS tile (M, strategist plush): "Your SEO + AI package: N of M deliverables live", a progress ring, one row per module with a status dot.
@@ -371,7 +371,7 @@ Frame the whole board as an agency report for a package the owner bought: every 
 - LOCAL LISTINGS tile (S, local plush): "Listed on X of 5" for Google Business Profile, Yelp, Angi, HomeAdvisor, Thumbtack from presence.listings.
 - REVIEWS tile (S, reviews plush): rating and review_count from presence, or "No reviews found online" + Next up.
 - AI CITATIONS EARNED tile (S, linker plush): number of after-phase checks with our_page_cited true.
-- AGENT ROOM tile (M): four 40px crew avatars (/brand/crew/auditor.jpg, strategist.jpg, copywriter.jpg, critic.jpg) labelled Visibility Monitor, Strategist, Copywriter, Critic, with the latest Critic line from critic_score/critic_report if present; hide the tile if those fields don't exist.
+- AGENT ROOM tile (M): four 40px crew avatars (/brand/crew/auditor.webp, strategist.webp, copywriter.webp, critic.webp) labelled Visibility Monitor, Strategist, Copywriter, Critic, with the latest Critic line from critic_score/critic_report if present; hide the tile if those fields don't exist.
 - LATEST CALL tile (S, intake plush): duration, Recorded badge, first line of the summary; Sheet with audio player and transcript.
 - Answer-page tiles gain badges: "FAQ + LocalBusiness schema" when schema_jsonld exists, "Cited by AI" when an after check cites this page, "From your text" when it came from current_news.
 - Next up tiles: muted, one sentence on what the module will deliver, "Ask your guy" chip that opens sms: prefilled. Coming soon: lock, no chip. Never show errors to the owner.
