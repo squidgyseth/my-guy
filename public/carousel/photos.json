@@ -1,0 +1,110 @@
+[
+ {
+  "id": "under-sink",
+  "description": "Plumber working under a kitchen sink, wrench in hand",
+  "width": 1280,
+  "height": 854,
+  "author": "ocean yamaha",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plumber_at_work_2010_USA.jpg"
+ },
+ {
+  "id": "kitchen-call",
+  "description": "Plumber kneeling at an open kitchen cabinet, bucket ready",
+  "width": 1280,
+  "height": 960,
+  "author": "photo taken by flickr user rick",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plumber_at_work.jpg"
+ },
+ {
+  "id": "boiler-room",
+  "description": "Clean basement boiler room: boiler, copper piping, pumps, manifold",
+  "width": 1280,
+  "height": 960,
+  "author": "[Audetat]",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ModCon_boiler_system.jpg"
+ },
+ {
+  "id": "water-heater",
+  "description": "Gas water heater tank newly installed in a utility corner",
+  "width": 900,
+  "height": 1600,
+  "author": "Tim Evanson",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rheem_home_gas_water_heater_tank_-_newly_installed.jpg"
+ },
+ {
+  "id": "thermostat",
+  "description": "Close-up of a water heater thermostat dial",
+  "width": 1280,
+  "height": 960,
+  "author": "Jason Woodhead",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Water_heater_dial_-_Easy_Set_Thermostat,_gas_powered.jpg"
+ },
+ {
+  "id": "copper-valve",
+  "description": "Copper pipes with a shut-off valve, close-up",
+  "width": 1280,
+  "height": 960,
+  "author": "Tony Webster",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Copper_Water_Pipes_and_Water_Line_Shutoff.jpg"
+ },
+ {
+  "id": "radiator-valve",
+  "description": "Radiator thermostatic valve on an old radiator",
+  "width": 1280,
+  "height": 960,
+  "author": "Santeri Viinam\u00e4ki",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Danfoss_thermostatic_radiator_valve.jpg"
+ },
+ {
+  "id": "rusted-leak",
+  "description": "Rusted pipe with a leak, close-up",
+  "width": 1280,
+  "height": 960,
+  "author": "Shamrock Lee",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leak_in_rusted_pipe_side_view.jpg"
+ },
+ {
+  "id": "p-trap-leak",
+  "description": "Leaking P-trap under a sink, drip falling",
+  "width": 1280,
+  "height": 827,
+  "author": "Tony Webster",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leaking_PVC_Pipe_Under_Sink_-_P_Trap_(52842956605).jpg"
+ },
+ {
+  "id": "heater-repair",
+  "description": "Hands repairing the wiring of an electric water heater",
+  "width": 1068,
+  "height": 1600,
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plumber_with_pliers_fix_wires_of_water_heater_closeup.jpg"
+ },
+ {
+  "id": "plumber-at-work",
+  "description": "Plumber bent over, fitting a pipe in a wall",
+  "width": 1280,
+  "height": 853,
+  "author": "Amuzujoe",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plumber_01.jpg"
+ },
+ {
+  "id": "copper-run",
+  "description": "Copper water pipes running along a wooden ceiling",
+  "width": 1280,
+  "height": 961,
+  "author": "Santeri Viinam\u00e4ki",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Copper_water_pipes.jpg"
+ }
+]

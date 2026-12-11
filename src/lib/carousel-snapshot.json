@@ -1,0 +1,82 @@
+{
+ "carousel": {
+  "format": "carousel",
+  "round": 2,
+  "business": "M&T Plumbing & Heating",
+  "handle": "",
+  "angle": "Who’s a reliable licensed plumber near Union Square for an old building? Framed for recurring leaks in older Union Square buildings and East Village pre-war apartments.",
+  "pattern": "What to ask before you hire",
+  "slides": [
+   {
+    "kind": "hook",
+    "photo": "rusted-leak",
+    "kicker": "Illustrative photo",
+    "headline": "The same leak is back",
+    "accent": "leak",
+    "body": ""
+   },
+   {
+    "kind": "point",
+    "photo": "p-trap-leak",
+    "number": 1,
+    "headline": "Write down what came back",
+    "accent": "back",
+    "body": "Note where and when you see the leak and what was fixed last time.\nIllustrative photo."
+   },
+   {
+    "kind": "point",
+    "photo": "copper-run",
+    "number": 2,
+    "headline": "Ask about other apartments",
+    "accent": "other",
+    "body": "Ask your building manager if neighbors reported it too. Ask the plumber how they’d check whether shared pipes are involved.\nIllustrative photo."
+   },
+   {
+    "kind": "point",
+    "photo": "copper-valve",
+    "number": 3,
+    "headline": "Find out who might lose water",
+    "accent": "water",
+    "body": "Ask whether the water needs to be shut off, which apartments would be affected, and who needs notice.\nIllustrative photo."
+   },
+   {
+    "kind": "point",
+    "photo": "none",
+    "number": 4,
+    "headline": "Check the license for your job",
+    "accent": "license",
+    "body": "Ask who the responsible NYC Licensed Master Plumber is. Check their license in DOB NOW. They may not be the worker sent."
+   },
+   {
+    "kind": "proof",
+    "photo": "none",
+    "headline": "A family firm since 1946",
+    "body": "M&T Plumbing & Heating is based at 120 East 13th Street.",
+    "source": "https://mtplumbing.com/about/"
+   },
+   {
+    "kind": "cta",
+    "photo": "none",
+    "headline": "Save this for your next leak",
+    "accent": "Save",
+    "body": ""
+   }
+  ],
+  "caption": "When a leak comes back, write down where and when you see it and what was fixed last time.\nM&T Plumbing & Heating’s checklist for older Union Square buildings and East Village pre-war apartments.\nCheck the responsible NYC Licensed Master Plumber in the city’s DOB NOW Public Portal under Licensee: https://a810-dobnow.nyc.gov/publish/app/user/newLogIn.html\nPhotos are illustrations, not M&T jobs.\nSave this for your next leak.",
+  "hashtags": [
+   "#UnionSquareNYC",
+   "#EastVillageNYC",
+   "#PreWarApartment",
+   "#NYCPlumbing"
+  ],
+  "to_confirm": [
+   "[OWNER TO CONFIRM] Public social handle and phone number or booking link. Leave off exported slides until confirmed.",
+   "[OWNER TO CONFIRM] Before swapping stock photos for the owner's own job photos, obtain permission and verify that each caption accurately describes the job."
+  ]
+ },
+ "sentAt": "2026-12-11T19:18:45.165035+00:00",
+ "critic": {
+  "score": 65,
+  "verdict": "held: needs an owner quote and a real job"
+ }
+}
