@@ -1,0 +1,71 @@
+{
+  "name": "AgentSettings",
+  "type": "object",
+  "properties": {
+    "persona": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "voice": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "SMS",
+        "WhatsApp",
+        "Call"
+      ],
+      "enumColors": [
+        "green",
+        "green",
+        "gray"
+      ]
+    },
+    "check_ins": {
+      "type": "string"
+    },
+    "quiet_from": {
+      "type": "string"
+    },
+    "quiet_to": {
+      "type": "string"
+    },
+    "auto_publish": {
+      "type": "boolean"
+    },
+    "auto_review_replies": {
+      "type": "boolean"
+    },
+    "web_home": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "persona"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Business",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "trade": {
+      "type": "string"
+    },
+    "neighborhood": {
+      "type": "string"
+    },
+    "since": {
+      "type": "number"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "guy_phone": {
+      "type": "string"
+    },
+    "named_now": {
+      "type": "number"
+    },
+    "named_before": {
+      "type": "number"
+    },
+    "answers_total": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

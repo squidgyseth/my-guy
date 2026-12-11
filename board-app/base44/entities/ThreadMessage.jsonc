@@ -1,0 +1,63 @@
+{
+  "name": "ThreadMessage",
+  "type": "object",
+  "properties": {
+    "direction": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "guy"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "body": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "SMS",
+        "WhatsApp",
+        "Call"
+      ],
+      "enumColors": [
+        "green",
+        "green",
+        "gray"
+      ]
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "direction",
+    "body"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
