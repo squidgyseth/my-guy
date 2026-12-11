@@ -12,7 +12,6 @@ import FilterChips from "@/components/owner-board/FilterChips";
 import BentoBoard from "@/components/owner-board/BentoBoard";
 import FloatingMascot from "@/components/owner-board/FloatingMascot";
 import getBoardItems from "@/components/owner-board/BoardGrid";
-import { SiteNav } from "@/components/crew/SiteNav";
 import ResetDemoButton from "@/components/admin/ResetDemoButton";
 import { getBoardData } from "@/lib/board-fns";
 import { buildOwnerBoard } from "@/lib/owner-board-live";
@@ -74,9 +73,6 @@ function OwnerBoard() {
 
   return (
     <div className="owner-board min-h-screen">
-      <div className="mx-auto w-full max-w-[1400px] px-4 pt-3 sm:px-6">
-        <SiteNav />
-      </div>
       {header}
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-36 sm:px-6">
         {live ? (
