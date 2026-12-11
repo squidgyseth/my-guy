@@ -1,0 +1,63 @@
+{
+ "site": {
+  "app_id": "6b1c47f29e600c398279b96e",
+  "editor_url": "https://app.base44.com/apps/6b1c47f29e600c398279b96e/editor/preview",
+  "built_by": "Base44, from the Site Builder's brief",
+  "critic": {
+   "score": 64,
+   "decision": "reject",
+   "why": "Owner quote missing"
+  },
+  "status": "Private draft, not published"
+ },
+ "geo": {
+  "critic": {
+   "score": 96,
+   "decision": "pass",
+   "round": 2
+  },
+  "files": [
+   "JSON-LD (schema.org Plumber)",
+   "llms.txt",
+   "robots.txt (AI search crawlers allowed)"
+  ],
+  "crawlers_allowed": [
+   "OAI-SearchBot",
+   "Claude-SearchBot",
+   "PerplexityBot"
+  ],
+  "crawlers_blocked": [
+   "GPTBot",
+   "ClaudeBot",
+   "Google-Extended"
+  ],
+  "citation_plan": [
+   {
+    "target": "M&T one-page neighborhood guide",
+    "basis": "Monitor cited competitor neighborhood pages",
+    "status": "On hold"
+   },
+   {
+    "target": "https://mtplumbing.com/about/",
+    "basis": "Monitor cited competitor history pages",
+    "status": "Owned page; cross-link only after clearance"
+   },
+   {
+    "target": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?work_permit=M00470645-I1-PL",
+    "basis": "Monitor cited public plumbing records",
+    "status": "Cite existing record only; no submission or edits"
+   },
+   {
+    "target": "BuildNYC property record candidate: 47 Third Avenue, BIN 1087710",
+    "basis": "Monitor cited BuildNYC property pages",
+    "status": "Check only; verify the property, filing M00470645-I1 and attribution. No outreach until checked and approved."
+   },
+   {
+    "target": "NYC Master Plumbers Council member directory",
+    "basis": "Monitor cited a competitor’s council entry",
+    "status": "Check only; verify any existing entry or eligibility. No outreach until checked and approved; do not claim membership."
+   }
+  ],
+  "validation": "Compared the live root rules and sitemap with the draft. Local robots-parser check passed 40 crawler/path assertions: three search crawlers, Googlebot and an unmatched bot vs. the three blocked tokens, across /, /llms.txt, /services/, /wp-admin/ and /wp-admin/admin-ajax.php."
+ }
+}
