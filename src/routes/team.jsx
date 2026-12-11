@@ -11,6 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { getAgentRoom } from "@/lib/agent-room-fns";
+import { buildSite } from "@/lib/site-builder-fns";
 
 export const Route = createFileRoute("/team")({
   ssr: false,
@@ -111,6 +112,7 @@ function TeamTalkPage() {
           <Stat value={visible.filter((f) => f.who !== "human").length} label="MESSAGES" />
           <Stat value={handoffs} label="HAND-OFFS" />
           <Stat value={verdicts.length} label="CRITIC VERDICTS" />
+          <BuildSiteButton />
           <button
             type="button"
             onClick={() => {
@@ -153,6 +155,35 @@ function TeamTalkPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+// The Site Builder's brief, sent to Base44 to build the real site.
+function BuildSiteButton() {
+  const run = useServerFn(buildSite);
+  const [state, setState] = useState({ busy: false, result: null });
+  if (state.result?.ok) {
+    return (
+      <a href={state.result.editorUrl} target="_blank" rel="noreferrer" style={{ background: "#7ED957", color: INK }} className="rounded-full px-5 py-2.5 text-sm font-semibold">
+        ✓ Site building on Base44 →
+      </a>
+    );
+  }
+  return (
+    <button
+      type="button"
+      disabled={state.busy}
+      title={state.result?.reason || "Send the Site Builder's brief to Base44"}
+      onClick={async () => {
+        setState({ busy: true, result: null });
+        const result = await run().catch((e) => ({ ok: false, reason: String(e) }));
+        setState({ busy: false, result });
+      }}
+      style={{ background: RED, color: "#FFFFFF", opacity: state.busy ? 0.6 : 1 }}
+      className="rounded-full px-5 py-2.5 text-sm font-semibold"
+    >
+      {state.busy ? "Base44 is starting…" : state.result ? "Retry: build the site" : "@site → build it on Base44"}
+    </button>
   );
 }
 
