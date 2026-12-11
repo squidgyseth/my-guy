@@ -13,6 +13,8 @@ import { getBoardData } from "@/lib/board-fns";
 import { PITCHES, PRESS_REVIEW, OWNER_CONFIRMS } from "@/lib/press";
 import carouselSnap from "@/lib/carousel-snapshot.json";
 import studio from "@/lib/studio-pack.json";
+import { useAuth } from "@/lib/AuthContext";
+import ResetDemoButton from "@/components/admin/ResetDemoButton";
 
 export const Route = createFileRoute("/board")({
   ssr: false,
@@ -43,33 +45,32 @@ const HEAD = "'Bricolage Grotesque', Inter, system-ui, sans-serif";
 const MONO = "'JetBrains Mono', ui-monospace, monospace";
 
 function BoardPage() {
+  const { user } = useAuth();
   const fetchRoom = useServerFn(getAgentRoom);
   const { data: room } = useQuery({ queryKey: ["agent-room"], queryFn: () => fetchRoom(), refetchInterval: 10000 });
   // The real M&T records, polled every 3s so the tiles fill in during a call.
   const fetchBoard = useServerFn(getBoardData);
   const { data: live } = useQuery({ queryKey: ["board"], queryFn: () => fetchBoard(), refetchInterval: 3000 });
-  const base = room?.baseline;
-  const feed = room?.feed || [];
+  // Live only: after a reset the board shows the next-up state, never the recorded run.
+  const feed = room?.live ? room.feed || [] : [];
   const verdicts = feed.filter((f) => f.card?.type === "verdict");
   const carousel = carouselSnap.carousel || {};
   const slides = carousel.slides || [];
 
-  // Live values first, the recorded Oasis run as the fallback.
-  const tested = live?.visibility?.tested || base?.tested || 0;
-  const namedIn = live?.visibility?.tested ? live.visibility.named_in : base?.named_in || 0;
+  // Real records only: after a reset the board shows the next-up state, never the recorded run.
+  const tested = live?.visibility?.tested || 0;
+  const namedIn = live?.visibility?.named_in || 0;
   const answers = live?.visibility?.answers?.length
     ? live.visibility.answers
-    : live?.questions?.length
-      ? live.questions.map((question) => ({ question, named: null }))
-      : base?.answers || [];
-  const competitors = live?.visibility?.competitors?.length ? live.visibility.competitors : base?.competitors || [];
+    : (live?.questions || []).map((question) => ({ question, named: null }));
+  const competitors = live?.visibility?.competitors || [];
   const listings = live?.presence?.listings || [];
   const gaps = live?.presence?.gaps || [];
   const pages = live?.pages || [];
   // Skip voicemail system lines so the board shows the last real exchange.
   const lastMessage = live?.messages?.find((message) => !/^the user attempted/i.test(message.body || "")) || null;
   const lastCall = live?.last_call || null;
-  const score = tested ? `${namedIn}/${tested}` : base ? `${base.named_in}/${base.tested}` : "0/5";
+  const score = tested ? `${namedIn}/${tested}` : null;
 
   return (
     <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen">
@@ -79,9 +80,12 @@ function BoardPage() {
             <img src="/brand/logo.png" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
             <span className="text-lg font-bold tracking-tight">My Guy</span>
           </div>
-          <div className="text-right">
-            <p className="text-sm font-bold sm:text-base">M&amp;T Plumbing &amp; Heating</p>
-            <p style={{ color: MUTED, fontFamily: MONO }} className="text-[10px] uppercase tracking-[0.08em]">Plumber · Union Square · since 1946</p>
+          <div className="flex items-center gap-3">
+            {user?.role === "admin" && <ResetDemoButton />}
+            <div className="text-right">
+              <p className="text-sm font-bold sm:text-base">M&amp;T Plumbing &amp; Heating</p>
+              <p style={{ color: MUTED, fontFamily: MONO }} className="text-[10px] uppercase tracking-[0.08em]">Plumber · Union Square · since 1946</p>
+            </div>
           </div>
         </div>
       </header>
@@ -93,23 +97,36 @@ function BoardPage() {
           style={{ fontFamily: HEAD, letterSpacing: "-0.045em", lineHeight: 0.95 }}
           className="mt-9 text-[36px] font-extrabold sm:text-[52px] lg:text-[64px]"
         >
-          Your guy got you named in {tested ? `${namedIn} of ${tested}` : base ? `${base.named_in} of ${base.tested}` : "3 of 5"} AI answers
+          {tested ? `Your guy got you named in ${namedIn} of ${tested} AI answers` : "Your guy is getting you named in AI answers"}
           <span style={{ color: RED }}>.</span>
         </h1>
 
         <p style={{ fontFamily: MONO, color: MUTED }} className="mb-3 mt-7 text-[11px] uppercase tracking-[0.14em]">
-          EVERYTHING YOUR CREW DID · {room?.live ? "LIVE FROM OASIS" : "FROM THE OASIS RUN, DEC 11"}
+          EVERYTHING YOUR CREW DID · {room?.live ? "LIVE FROM OASIS" : "YOUR GUY IS ON IT"}
         </p>
 
         <div className="grid auto-rows-[200px] grid-flow-row-dense grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-6">
           {/* AI visibility (L) */}
-          <Tile size="L" tag="AI VISIBILITY" plush="auditor" delay={0}>
+          <Tile size="L" tag="AI VISIBILITY" plush="auditor" delay={0} status={tested ? "live" : "working"}>
             <p className="text-sm" style={{ color: MUTED }}>When customers ask ChatGPT and Perplexity</p>
-            <p className="mt-2 text-[72px] font-bold leading-none" style={{ color: RED, letterSpacing: "-0.05em" }}>
-              {score}
-            </p>
-            <p className="mt-1 text-[15px] font-medium">answers name you today</p>
+            {score ? (
+              <>
+                <p className="mt-2 text-[72px] font-bold leading-none" style={{ color: RED, letterSpacing: "-0.05em" }}>
+                  {score}
+                </p>
+                <p className="mt-1 text-[15px] font-medium">answers name you today</p>
+              </>
+            ) : (
+              <p className="mt-2 pr-36 text-[15px] font-medium leading-snug">
+                Your guy is on it. He asks AI the questions your customers ask, then shows you what came back.
+              </p>
+            )}
             <div className="mt-4 space-y-2 pr-36">
+              {answers.length === 0 && (
+                <p className="text-[13px] leading-snug" style={{ color: MUTED }}>
+                  No questions yet — the scan sets them, then the checks run.
+                </p>
+              )}
               {answers.slice(0, 4).map((a) => (
                 <p key={a.question} className="flex gap-2 text-[13px] leading-snug">
                   <span style={{ color: a.named === true ? GREEN : a.named === false ? RED : MUTED }}>
@@ -122,8 +139,13 @@ function BoardPage() {
           </Tile>
 
           {/* Who AI names instead (M) */}
-          <Tile size="M" tag="AI VISIBILITY" plush="strategist" delay={1}>
+          <Tile size="M" tag="AI VISIBILITY" plush="strategist" delay={1} status={competitors.length ? "live" : "working"}>
             <p className="text-[18px] font-semibold">Who AI names instead</p>
+            {competitors.length === 0 ? (
+              <p className="mt-3 pr-28 text-[13px] leading-snug" style={{ color: MUTED }}>
+                Your guy is on it. Who AI names instead lands with the first check.
+              </p>
+            ) : (
             <div className="mt-3 space-y-2 pr-28">
               {competitors.slice(0, 3).map((c) => (
                 <div key={c.name} className="flex items-center gap-2 text-[13px]">
@@ -135,9 +157,10 @@ function BoardPage() {
               <div className="flex items-center gap-2 text-[13px]">
                 <span className="w-40 font-semibold">You</span>
                 <span className="h-2 rounded-full" style={{ width: `${(namedIn / (tested || 5)) * 120}px`, background: RED }} />
-                <span style={{ fontFamily: MONO, color: RED }}>{namedIn}/{tested || 5}</span>
+                <span style={{ fontFamily: MONO, color: RED }}>{namedIn}/{tested}</span>
               </div>
             </div>
+            )}
           </Tile>
 
           {/* Website (L) */}
@@ -170,7 +193,9 @@ function BoardPage() {
           <Tile size="M" tag="AGENT ROOM · OASIS" plush="critic" delay={3}>
             <p className="text-[18px] font-semibold">Your crew talked it through</p>
             <p className="mt-1 text-[13px]" style={{ color: MUTED }}>
-              {feed.filter((f) => f.who !== "human").length} messages · {verdicts.length} Critic verdicts · nothing invented goes live
+              {feed.length
+                ? `${feed.filter((f) => f.who !== "human").length} messages · ${verdicts.length} Critic verdicts · nothing invented goes live`
+                : "Your guy is on it. The room wakes up when the work starts."}
             </p>
             <div className="mt-3 flex -space-x-2">
               {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press", "video"].map((k) => (
@@ -192,18 +217,21 @@ function BoardPage() {
           </Tile>
 
           {/* Where AI should find you (M) */}
-          <Tile size="M" tag="CITATIONS" plush={null} delay={5}>
+          <Tile size="M" tag="CITATIONS" plush={null} delay={5} status={listings.length ? "live" : "working"}>
             <p className="text-[18px] font-semibold">Where AI must find you</p>
-            <ol className="mt-2 space-y-1 text-[12.5px] leading-snug">
-              {(listings.length
-                ? listings
-                : studio.geo.citation_plan.map((c) => ({ site: shortTarget(c.target), url: c.target }))
-              ).map((listing, i) => (
-                <li key={listing.url || listing.site} className="truncate">
-                  <span style={{ fontFamily: MONO, color: MUTED }}>{i + 1}.</span> {listing.site}
-                </li>
-              ))}
-            </ol>
+            {listings.length === 0 ? (
+              <p className="mt-2 text-[12.5px] leading-snug" style={{ color: MUTED }}>
+                Your guy is on it. He maps every place AI reads once the scan comes back.
+              </p>
+            ) : (
+              <ol className="mt-2 space-y-1 text-[12.5px] leading-snug">
+                {listings.map((listing, i) => (
+                  <li key={listing.url || listing.site} className="truncate">
+                    <span style={{ fontFamily: MONO, color: MUTED }}>{i + 1}.</span> {listing.site}
+                  </li>
+                ))}
+              </ol>
+            )}
             {gaps[0] && (
               <p className="mt-2 text-[12px]" style={{ color: MUTED }}>
                 Gap: {gaps[0]}
@@ -371,11 +399,4 @@ function Tile({ size, tag, plush, children, delay = 0, status = "live" }) {
       )}
     </motion.article>
   );
-}
-
-function shortTarget(t) {
-  if (t.includes("mtplumbing.com/about")) return "Your About page";
-  if (t.includes("data.cityofnewyork.us")) return "NYC plumbing permit record";
-  if (t.startsWith("BuildNYC")) return "BuildNYC property record";
-  return t;
 }

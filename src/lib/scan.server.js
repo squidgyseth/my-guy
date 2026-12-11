@@ -198,18 +198,20 @@ export async function checkVisibility(base44, businessId, phase) {
   }
 
   const key = secrets.get("PERPLEXITY_API_KEY");
-  const results = await Promise.all(
-    questions.map(async (question) => {
-      if (key) {
-        try {
-          return await askPerplexity(key, business, question);
-        } catch {
-          // A Perplexity outage must not lose the run — fall through to the gateway.
-        }
+  // One at a time: Perplexity answers a burst of five with a 429, and the whole
+  // point of the key is its own citations.
+  const results = [];
+  for (const question of questions) {
+    if (key) {
+      try {
+        results.push(await askPerplexity(key, business, question));
+        continue;
+      } catch {
+        // A Perplexity outage must not lose the run — fall through to the gateway.
       }
-      return askGateway(base44, business, question);
-    }),
-  );
+    }
+    results.push(await askGateway(base44, business, question));
+  }
 
   // Re-running a phase replaces that phase's answers instead of stacking them.
   await base44.entities.VisibilityCheck.deleteMany({ business_id: businessId, phase });

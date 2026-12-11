@@ -10,6 +10,8 @@ import { CallTab } from "@/components/admin/tabs/CallTab";
 import { PagesTab } from "@/components/admin/tabs/PagesTab";
 import { MessagesTab } from "@/components/admin/tabs/MessagesTab";
 import { VisibilityTab } from "@/components/admin/tabs/VisibilityTab";
+import ResetDemoButton from "@/components/admin/ResetDemoButton";
+import { DEMO_SLUG } from "@/lib/demo";
 
 export const Route = createFileRoute("/_authed/admin/$businessId")({
   validateSearch: (search) => ({ tab: typeof search.tab === "string" ? search.tab : undefined }),
@@ -113,6 +115,7 @@ function BusinessDetailPage() {
             >
               Big screen
             </Link>
+            {business.slug === DEMO_SLUG && <ResetDemoButton />}
             <StatusBadge status={business.status} />
           </div>
         </div>

@@ -1,8 +1,9 @@
 // Owner board data (owner: Mars). The board's tiles read the real M&T records so
 // they fill in live during a call. Read-only, service-role: the board is public.
 import { SITE_HOST } from "@/lib/site-url";
+import { DEMO_SLUG } from "@/lib/demo";
 
-export const BOARD_SLUG = "m-t-plumbing-heating";
+export const BOARD_SLUG = DEMO_SLUG;
 
 function first(value) {
   return (Array.isArray(value) ? value : value?.items || [])[0] || null;
