@@ -24,12 +24,12 @@ export default function FilterChips({ value, onChange, counts = {} }) {
               "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-[13px] font-semibold tracking-[-0.01em] transition duration-200",
               active
                 ? "bg-ink text-white"
-                : "border border-line bg-card text-ink/55 hover:border-ink/25 hover:text-ink",
+                : "border border-line bg-card text-sidewalk hover:border-ink/25 hover:text-ink",
             )}
           >
             {filter.label}
             {counts[filter.key] ? (
-              <span className={cn("ml-1.5 text-[11px]", active ? "text-white/45" : "text-ink/35")}>
+              <span className={cn("ml-1.5 text-[11px]", active ? "text-white/45" : "text-sidewalk/70")}>
                 {counts[filter.key]}
               </span>
             ) : null}

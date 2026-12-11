@@ -1,53 +1,67 @@
+import { MessageSquare, Phone } from "lucide-react";
 import ChannelBadges from "@/components/board/ChannelBadges";
 import Mascot from "@/components/board/Mascot";
-import Pill from "@/components/board/Pill";
 
 export default function GuyHero({ business, score, preferredChannel, onText }) {
   const phone = business.guy_phone || "";
   const tel = phone.replace(/[^\d+]/g, "");
 
   return (
-    <section className="mt-4 overflow-hidden rounded-[28px] border border-line bg-card sm:mt-6">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-2.5 sm:px-8">
-        <span className="eyebrow text-ink">My Guy</span>
-        <span className="eyebrow text-ink/45">Intake &amp; field notes</span>
-      </div>
+    <section className="relative mt-4 overflow-hidden rounded-[20px] border border-line bg-card p-5 sm:mt-6 sm:p-8 lg:p-10">
+      <Mascot
+        variant="guy"
+        className="absolute right-0 top-1/2 hidden h-[212px] w-[212px] -translate-y-1/2 md:block md:right-3 lg:h-[320px] lg:w-[320px] lg:right-[18px]"
+      />
 
-      <div className="relative p-5 sm:p-8 lg:p-10">
-        <Mascot
-          variant="guy"
-          className="pointer-events-none absolute right-1 top-1/2 hidden h-[236px] w-[236px] -translate-y-1/2 md:block lg:right-5 lg:h-[318px] lg:w-[318px]"
-        />
+      <div className="relative max-w-[620px] md:max-w-none md:pr-[236px] lg:pr-[356px]">
+        <p className="eyebrow inline-flex items-center gap-2 text-sidewalk">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+          {business.neighborhood} · since {business.since}
+        </p>
 
-        <div className="relative md:pr-[240px] lg:pr-[346px]">
-          <p className="eyebrow text-ink/45">
-            {business.neighborhood} · since {business.since}
-          </p>
+        <h1 className="headline mt-4 text-[29px] leading-[1.06] text-ink sm:text-[40px] lg:text-[48px]">
+          Your guy got you named in{" "}
+          <span className="whitespace-nowrap text-brand">
+            {score.now} of {score.total}
+          </span>{" "}
+          AI answers
+        </h1>
 
-          <h1 className="headline mt-4 text-[34px] text-ink sm:text-[46px] lg:text-[58px]">
-            Your guy got you named in {score.now} of {score.total} AI answers
-            <span className="text-brand">.</span>
-          </h1>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+          {phone && (
+            <a
+              href={`tel:${tel}`}
+              className="numeral text-[28px] text-ink transition duration-200 hover:text-brand sm:text-[34px]"
+            >
+              {phone}
+            </a>
+          )}
+          <ChannelBadges preferred={preferredChannel} />
+        </div>
 
-          <p className="mt-4 max-w-[400px] text-[14px] leading-relaxed text-ink/60">
-            One number for everything. Text him what needs doing. He does it, then texts you the
-            outcome.
-          </p>
+        <p className="mt-3 max-w-[400px] text-[14px] leading-relaxed text-sidewalk">
+          One number for everything. Text him what needs doing. He does it, then texts you the
+          outcome.
+        </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Pill onClick={onText}>Text your guy</Pill>
-            {phone && (
-              <Pill as="a" href={`tel:${tel}`} variant="link">
-                Call {phone}
-              </Pill>
-            )}
-          </div>
-
-          <div className="mt-6">
-            <ChannelBadges preferred={preferredChannel} />
-          </div>
-
-          <Mascot variant="guy" className="mt-5 h-40 w-40 md:hidden" />
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={onText}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#F03F13] active:translate-y-0"
+          >
+            <MessageSquare className="h-[18px] w-[18px]" strokeWidth={2.2} />
+            Text your guy
+          </button>
+          {phone && (
+            <a
+              href={`tel:${tel}`}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-line bg-card px-6 text-[15px] font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-ink/25 active:translate-y-0"
+            >
+              <Phone className="h-[18px] w-[18px]" strokeWidth={2.2} />
+              Call your guy
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -3,24 +3,22 @@ import { cn } from "@/lib/utils";
 
 export default function AiAnswersCard({ answers }) {
   return (
-    <CardShell
-      tone="copywriter"
-      mascot="copywriter"
-      plushSize="lg"
-      eyebrow="Answer pages"
-      title="Pages that answer real questions"
-      action={
-        <span className="eyebrow-sm rounded-full bg-ink px-2.5 py-1 text-white">live</span>
-      }
-    >
-      <div className="divide-y divide-ink/10">
+    <CardShell tone="white" mascot="copywriter" plushSize="lg">
+      <div className="flex items-center gap-2">
+        <span className="eyebrow text-sidewalk">AI answer pages</span>
+        <span className="eyebrow-sm inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-1 text-sidewalk">
+          <span className="h-1.5 w-1.5 rounded-full bg-mint" /> live
+        </span>
+      </div>
+
+      <div className="mt-2.5 max-w-[74%] space-y-1.5">
         {answers.map((answer) => (
-          <div key={answer.question} className="flex min-w-0 items-center gap-2.5 py-2">
-            <span
-              className={cn("h-1.5 w-1.5 shrink-0 rounded-full", answer.named ? "bg-ink" : "bg-ink/25")}
-            />
-            <span className="eyebrow-sm w-16 shrink-0 text-ink/40">{answer.engine}</span>
-            <span className="truncate text-[12px] font-semibold text-ink">“{answer.question}”</span>
+          <div key={answer.question} className="rounded-[14px] border border-line px-2.5 py-1.5">
+            <div className="flex items-center gap-1.5">
+              <span className={cn("h-1.5 w-1.5 rounded-full", answer.named ? "bg-mint" : "bg-line")} />
+              <span className="eyebrow-sm text-[9.5px] text-sidewalk">{answer.engine}</span>
+            </div>
+            <p className="mt-0.5 truncate text-[11.5px] font-semibold text-ink">“{answer.question}”</p>
           </div>
         ))}
       </div>
