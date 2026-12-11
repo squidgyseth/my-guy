@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
 import "./crew.css";
+import { SiteNav } from "@/components/crew/SiteNav";
 
 const crew = [
   {
@@ -37,30 +37,16 @@ const file = (id) =>
   id === "mascot" ? "/brand/mascot.webp" : "/brand/crew/" + id + ".webp";
 
 function MascotFilm() {
-  const video = useRef(null);
-  useEffect(() => {
-    const el = video.current;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function sync() {
-      if (media.matches) el.pause();
-      else el.play().catch(() => {});
-    }
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
+  // The transparent loop sits straight on the page: no video, no white box.
   return (
-    <video
-      ref={video}
+    <img
       className="gf-film"
-      src="/anim/mascot.mp4"
-      poster={file("mascot")}
-      muted
-      playsInline
-      loop
-      controls
-      preload="metadata"
-      aria-label="My Guy, the red-capped plush mascot, giving a thumbs up"
+      src="/brand/anim/transparent/mascot-wave.webp"
+      width="512"
+      height="512"
+      decoding="sync"
+      fetchPriority="high"
+      alt="My Guy, the red-capped plush mascot, waving and giving a thumbs up"
     />
   );
 }
@@ -121,8 +107,6 @@ export function GuyFront({
   children,
   primaryHref = "#guy-start",
   primaryLabel = "Get my guy",
-  exampleHref,
-  ownerHref,
   footer,
 }) {
   const primary = (
@@ -137,12 +121,7 @@ export function GuyFront({
           <img src="/brand/logo.png" alt="" />
           My Guy
         </a>
-        <nav aria-label="My Guy navigation">
-          {exampleHref && <a href={exampleHref}>M&amp;T example</a>}
-          {ownerHref && <a href={ownerHref}>Workspace</a>}
-          <a href="#guy-crew">The crew</a>
-          {primary}
-        </nav>
+        <SiteNav crewHref="#guy-crew" />
       </header>
       <main>
         <CrewCall primary={primary} />

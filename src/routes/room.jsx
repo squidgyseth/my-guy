@@ -7,6 +7,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { motion } from "framer-motion";
 import { Search, Compass, PenLine, ShieldCheck, Phone, X, Lock, ArrowUpRight } from "lucide-react";
 import { getAgentRoom } from "@/lib/agent-room-fns";
+import { SiteNav } from "@/components/crew/SiteNav";
 
 export const Route = createFileRoute("/room")({
   ssr: false,
@@ -62,6 +63,7 @@ function AgentRoomPage() {
   return (
     <div className="min-h-screen bg-background px-8 py-5 text-foreground">
       <div className="mx-auto max-w-[1400px] space-y-5">
+        <SiteNav />
         <Header data={data} />
         <TeamStrip working={data.working} lastWho={lastWho} />
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr_1.25fr]">

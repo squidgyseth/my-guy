@@ -11,6 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { getAgentRoom } from "@/lib/agent-room-fns";
+import { SiteNav } from "@/components/crew/SiteNav";
 import { buildSite } from "@/lib/site-builder-fns";
 import { renderVideo } from "@/lib/video-editor-fns";
 
@@ -99,6 +100,9 @@ function TeamTalkPage() {
 
   return (
     <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="flex h-screen flex-col px-8 py-5">
+      <div className="mb-3 shrink-0">
+        <SiteNav />
+      </div>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-center gap-4">
           <Logo />

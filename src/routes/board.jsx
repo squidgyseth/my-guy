@@ -15,6 +15,7 @@ import carouselSnap from "@/lib/carousel-snapshot.json";
 import studio from "@/lib/studio-pack.json";
 import { useAuth } from "@/lib/AuthContext";
 import ResetDemoButton from "@/components/admin/ResetDemoButton";
+import { SiteNav } from "@/components/crew/SiteNav";
 
 export const Route = createFileRoute("/board")({
   ssr: false,
@@ -75,6 +76,9 @@ function BoardPage() {
   return (
     <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen">
       <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(250,250,247,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
+        <div className="mx-auto max-w-[1400px] px-6 pt-3">
+          <SiteNav />
+        </div>
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3">
           <div className="flex items-center gap-3">
             <img src="/brand/logo.png" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />

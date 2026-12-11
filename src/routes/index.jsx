@@ -9,8 +9,6 @@ function CrewHome() {
     <GuyFront
       primaryHref="/workspace"
       primaryLabel="Explore the workspace"
-      exampleHref="/mt"
-      ownerHref="/workspace"
       footer={
         <>
           <a href="/signup">Sign up</a>
