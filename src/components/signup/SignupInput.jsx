@@ -1,12 +1,12 @@
 import { ChevronDown } from "lucide-react";
 
 const BASE =
-  "w-full rounded-xl border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors focus:ring-2 focus:ring-ring";
+  "w-full rounded-xl border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-ring";
 
 export function SignupInput({ label, error, ...props }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
+      <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{label}</span>
       <input {...props} className={`${BASE} mt-1.5 ${error ? "border-destructive" : "border-input"}`} />
       {error && <span className="mt-1 block text-xs font-medium text-destructive">{error}</span>}
     </label>
@@ -16,7 +16,7 @@ export function SignupInput({ label, error, ...props }) {
 export function SignupSelect({ label, error, children, ...props }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
+      <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{label}</span>
       <span className="relative mt-1.5 block">
         <select
           {...props}

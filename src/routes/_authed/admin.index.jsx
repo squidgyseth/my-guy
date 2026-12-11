@@ -23,28 +23,32 @@ function BusinessesPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Pipeline</p>
-          <h1 className="mt-1 font-heading text-3xl font-extrabold text-foreground sm:text-4xl">Businesses</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+          <p className="eyebrow">Pipeline</p>
+          <h1 className="display mt-2 text-4xl sm:text-5xl">
+            Businesses<span className="dot">.</span>
+          </h1>
+          <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
             Every tradesperson who's been scanned, called and put live.
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-card px-5 py-3">
-          <p className="font-heading text-2xl font-bold text-foreground">{isLoading ? "—" : businesses.length}</p>
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Total</p>
+        <div className="rounded-[24px] bg-muted px-6 py-4">
+          <p className="font-heading text-3xl font-extrabold tracking-[-0.045em] text-foreground">
+            {isLoading ? "—" : businesses.length}
+          </p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Total</p>
         </div>
       </div>
 
       {isLoading && (
         <div className="grid gap-4 sm:grid-cols-2">
           {[0, 1].map((i) => (
-            <div key={i} className="h-40 animate-pulse rounded-[1.25rem] border border-border bg-card/60" />
+            <div key={i} className="h-40 animate-pulse rounded-[24px] border border-border bg-card/60" />
           ))}
         </div>
       )}
 
       {!isLoading && businesses.length === 0 && (
-        <div className="rounded-[1.25rem] border border-dashed border-border bg-card/60 px-6 py-16 text-center">
+        <div className="rounded-[24px] border border-dashed border-border bg-card/60 px-6 py-16 text-center">
           <p className="font-heading text-lg font-bold text-foreground">No businesses yet</p>
           <p className="mt-1 text-sm text-muted-foreground">They'll land here as soon as someone signs up.</p>
         </div>

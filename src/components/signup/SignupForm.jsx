@@ -70,7 +70,7 @@ export function SignupForm() {
   };
 
   return (
-    <form onSubmit={submit} className="rounded-[1.25rem] border border-border bg-card p-5 sm:p-6">
+    <form onSubmit={submit} className="rounded-[24px] border border-border bg-card p-5 sm:p-7">
       <div className="space-y-4">
         <SignupInput
           label="Your name"
@@ -135,7 +135,7 @@ export function SignupForm() {
           inputMode="url"
         />
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
             How should your guy reach you?
           </p>
           <div className="mt-2">
@@ -151,15 +151,11 @@ export function SignupForm() {
         <p className="mt-4 rounded-xl bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">{failed}</p>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="guy-btn mt-6 w-full bg-primary text-primary-foreground disabled:opacity-60"
-      >
-        {submitting ? "Getting your guy…" : "Get my guy"}
+      <button type="submit" disabled={submitting} className="pill mt-6 w-full py-4 text-base disabled:opacity-60">
+        {submitting ? "Getting your guy…" : "Get my guy ↗"}
       </button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        No app to download. No password to remember.
+      <p className="mt-3 text-center font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+        No app. No password. No login.
       </p>
     </form>
   );

@@ -1,6 +1,6 @@
 import { secrets } from "base44:runtime";
 import { slugify, tradeLabel } from "@/lib/signup";
-import { resolveSiteMode, siteUrl } from "@/lib/site-url";
+import { SITE_HOST, resolveSiteMode, siteUrl } from "@/lib/site-url";
 import { pageJsonLd } from "@/lib/site.server";
 import { sendMessage } from "@/lib/message.server";
 import { buildStrategy, copyRules, writeWithCritic } from "@/lib/marketing-brain.server";
@@ -237,14 +237,15 @@ export async function publishContent(base44, businessId, pageId) {
   const urls = [siteUrl(business), ...targets.map((page) => siteUrl(business, page.slug))];
 
   // The post-publish "Done" text — through sendMessage like everything else.
-  const home = siteUrl(business);
+  // It points at the owner board, where everything the crew did lives.
+  const board = `https://${SITE_HOST}/board`;
   await sendMessage(base44, {
     business_id: businessId,
     channel: business.preferred_channel || "sms",
     body:
       targets.length > 1
-        ? `Done — all ${targets.length} pages are live: ${home}`
-        : `Done — "${targets[0].title}" is live: ${targets[0].public_url}`,
+        ? `Done — all ${targets.length} pages are live. Your board: ${board}`
+        : `Done — "${targets[0].title}" is live. Your board: ${board}`,
   });
 
   // Nothing goes to a search engine until the owner has agreed to be published.

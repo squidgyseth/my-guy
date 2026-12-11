@@ -1,6 +1,6 @@
 export function Panel({ title, subtitle, children, action, className = "" }) {
   return (
-    <section className={`rounded-[1.25rem] border border-border bg-card p-5 sm:p-6 ${className}`}>
+    <section className={`rounded-[24px] border border-border bg-card p-5 sm:p-6 ${className}`}>
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
@@ -18,7 +18,7 @@ export function Panel({ title, subtitle, children, action, className = "" }) {
 export function Field({ label, children }) {
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
       <div className="mt-1 text-sm font-medium text-foreground">{children || <span className="text-muted-foreground">—</span>}</div>
     </div>
   );

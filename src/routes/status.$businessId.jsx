@@ -48,12 +48,13 @@ function StatusPage() {
   if (!k) {
     return (
       <PublicShell>
-        <h1 className="font-heading text-2xl font-extrabold text-foreground">This link is missing its key</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="eyebrow">Your status</p>
+        <h1 className="display mt-3 text-4xl">This link is missing its key<span className="dot">.</span></h1>
+        <p className="mt-4 text-muted-foreground">
           Open the status link your guy sent you — it has everything needed to show your page.
         </p>
-        <Link to="/" className="mt-6 inline-block text-sm font-semibold text-primary">
-          Sign up a business
+        <Link to="/signup" className="pill mt-7">
+          Sign up a business ↗
         </Link>
       </PublicShell>
     );
@@ -62,7 +63,7 @@ function StatusPage() {
   if (isLoading) {
     return (
       <PublicShell>
-        <div className="h-40 animate-pulse rounded-[1.25rem] border border-border bg-card/60" />
+        <div className="h-40 animate-pulse rounded-[24px] border border-border bg-card/60" />
       </PublicShell>
     );
   }
@@ -70,10 +71,11 @@ function StatusPage() {
   if (!data) {
     return (
       <PublicShell>
-        <h1 className="font-heading text-2xl font-extrabold text-foreground">We can't find that status page</h1>
-        <p className="mt-2 text-sm text-muted-foreground">The link may have been mistyped or replaced by a newer one.</p>
-        <Link to="/" className="mt-6 inline-block text-sm font-semibold text-primary">
-          Sign up a business
+        <p className="eyebrow">Your status</p>
+        <h1 className="display mt-3 text-4xl">We can't find that status page<span className="dot">.</span></h1>
+        <p className="mt-4 text-muted-foreground">The link may have been mistyped or replaced by a newer one.</p>
+        <Link to="/signup" className="pill mt-7">
+          Sign up a business ↗
         </Link>
       </PublicShell>
     );
@@ -83,15 +85,16 @@ function StatusPage() {
 
   return (
     <PublicShell>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">Your guy</p>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold leading-tight text-foreground">
+      <p className="eyebrow">Your guy</p>
+      <h1 className="display mt-3 text-[2.2rem] sm:text-5xl">
         {data.business_name}
+        <span className="dot">.</span>
       </h1>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="mt-2 text-sm text-muted-foreground">
         {[data.neighborhood, data.city].filter(Boolean).join(" · ")}
       </p>
 
-      <div className="mt-6 rounded-[1.25rem] border border-border bg-card p-5">
+      <div className="mt-6 rounded-[24px] bg-muted p-5">
         <p className="font-heading text-lg font-bold text-foreground">{headline}</p>
         <p className="mt-1 text-sm text-muted-foreground">{subline}</p>
       </div>
@@ -100,9 +103,15 @@ function StatusPage() {
         <StatusStepper status={data.status} />
       </div>
 
+      {data.status === "live" && (
+        <Link to="/board" className="pill mt-5 w-full py-4 text-base">
+          Open your owner board ↗
+        </Link>
+      )}
+
       {data.status === "live" && data.pages?.length > 0 && (
-        <div className="mt-5 rounded-[1.25rem] border border-border bg-card p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Your pages</p>
+        <div className="mt-5 rounded-[24px] border border-border bg-card p-5">
+          <p className="eyebrow">Your pages</p>
           <ul className="mt-3 space-y-2">
             {data.pages.map((page) => (
               <li key={page.public_url}>
@@ -124,12 +133,12 @@ function StatusPage() {
       <p className="mt-6 text-sm text-muted-foreground">
         {CHANNEL_LINE[data.preferred_channel] || CHANNEL_LINE.sms}
       </p>
-      <p className="mt-3 text-xs text-muted-foreground">
-        This page updates by itself every few seconds. Keep the link — it's yours.
+      <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+        This page updates by itself. Keep the link — it's yours.
       </p>
 
-      <Link to="/" className="mt-6 inline-block text-sm font-semibold text-primary">
-        Sign up another business
+      <Link to="/signup" className="mt-7 inline-flex items-center gap-1 text-sm font-bold text-foreground hover:underline">
+        Sign up another business ↗
       </Link>
     </PublicShell>
   );

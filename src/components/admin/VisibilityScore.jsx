@@ -29,7 +29,7 @@ export function VisibilityScore({ label, named, total, run }) {
   const shown = useCountUp(run ? named : 0);
 
   return (
-    <div className="rounded-[1.25rem] border border-border bg-card p-5">
+    <div className="rounded-[24px] border border-border bg-card p-5">
       <div className="flex items-center justify-between">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
         {run && (

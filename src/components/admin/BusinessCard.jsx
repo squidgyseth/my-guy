@@ -10,7 +10,7 @@ export function BusinessCard({ business }) {
     <Link
       to="/admin/$businessId"
       params={{ businessId: business.id }}
-      className="group block rounded-[1.25rem] border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_12px_32px_-18px_rgba(13,27,42,0.35)]"
+      className="group block rounded-[24px] border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">

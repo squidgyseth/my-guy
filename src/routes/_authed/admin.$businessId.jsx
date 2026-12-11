@@ -54,7 +54,7 @@ function BusinessDetailPage() {
   });
 
   if (isLoading) {
-    return <div className="h-64 animate-pulse rounded-[1.25rem] border border-border bg-card/60" />;
+    return <div className="h-64 animate-pulse rounded-[24px] border border-border bg-card/60" />;
   }
 
   if (isError || !data?.business) {
@@ -81,17 +81,25 @@ function BusinessDetailPage() {
         All businesses
       </Link>
 
-      <div className="rounded-[1.25rem] border border-border bg-card p-5 sm:p-7">
+      <div className="rounded-[24px] border border-border bg-card p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="font-heading text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">
+            <p className="eyebrow">Business</p>
+            <h1 className="display mt-2 text-3xl sm:text-[2.6rem]">
               {business.business_name}
+              <span className="dot">.</span>
             </h1>
-            <p className="mt-1 text-sm capitalize text-muted-foreground">
+            <p className="mt-2 text-sm capitalize text-muted-foreground">
               {[business.trade, place].filter(Boolean).join(" · ")}
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <Link
+              to="/board"
+              className="guy-btn bg-primary px-4 py-2 text-xs text-primary-foreground"
+            >
+              Owner board ↗
+            </Link>
             <Link
               to="/room"
               className="guy-btn border border-border bg-card px-4 py-2 text-xs text-foreground"

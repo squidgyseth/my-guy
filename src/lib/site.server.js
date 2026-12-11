@@ -6,28 +6,31 @@ import { siteUrl } from "@/lib/site-url";
 // that never runs JavaScript.
 
 const CSS = `
-:root{--bg:#FBF7F0;--ink:#0B1B2B;--muted:#5B6672;--line:#E7DFD2;--brand:#FF6B00;--card:#fff}
+:root{--bg:#F9F8F6;--alt:#F2F0EB;--ink:#0B0B0B;--muted:#3D3D3A;--line:#E6E3DC;--brand:#EE5A2C;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.98;margin:0}
 a{color:var(--brand)}
-.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
-.demo{background:var(--brand);color:#0B1B2B;font-size:13px;font-weight:600;padding:10px 20px;text-align:center;line-height:1.4}
+.dot{color:var(--brand)}
+.wrap{width:100%;max-width:780px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#fff;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;text-align:center;line-height:1.5}
+.demo strong{color:#fff}
 nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
-.brand{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#0B1B2B;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;font-size:16px}
+.brand{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;font-size:16px}
 .btn.small{padding:10px 16px;font-size:14px}
-.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.hero{padding:26px 0 10px}
-.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand);margin:0 0 10px}
-.hero h1{font-size:34px}
-.lede{color:var(--muted);font-size:17px;margin:14px 0 20px}
+.btn.ghost{background:var(--ink);color:#fff;border:0}
+.hero{padding:30px 0 22px}
+.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin:0 0 12px}
+.hero h1{font-size:38px;line-height:.95}
+.lede{color:var(--muted);font-size:18px;margin:16px 0 22px}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
-section{padding:26px 0;border-top:1px solid var(--line)}
-section h2{font-size:21px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:var(--alt);box-shadow:0 0 0 100vmax var(--alt);clip-path:inset(0 -100vmax)}
+section h2{font-size:22px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
 .chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;margin:0 8px 8px 0}
-blockquote{margin:0 0 6px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.4}
+blockquote{margin:0 0 6px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
 .attrib{color:var(--muted);font-size:14px;margin:0}
 ul.plain{padding-left:18px;margin:0}
 ul.plain li{margin:6px 0}
@@ -41,13 +44,14 @@ details p{color:var(--muted);margin:10px 0 0}
 .guides a{display:block;text-decoration:none;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}
 .guides a:last-child{border-bottom:0}
 .guides small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
-.visit{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);background:#fff}
+.visit{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);background:#fff}
 .body p{margin:0 0 16px}
-.body h2{font-size:19px;margin:24px 0 10px}
+.body h2{font-size:20px;margin:26px 0 10px}
 .body ul{padding-left:18px;margin:0 0 16px}
 .muted{color:var(--muted)}
 footer{padding:30px 0 48px;margin-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(min-width:640px){.hero h1{font-size:44px}}
+footer p{margin:4px 0}
+@media(min-width:640px){.hero h1{font-size:54px}}
 `;
 
 export function esc(value) {
@@ -97,7 +101,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ""}
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 ${jsonld ? `<script type="application/ld+json">${jsonLd(jsonld)}</script>` : ""}
 <style>${CSS}</style>
 </head>
@@ -247,7 +251,7 @@ function fullSiteBody(business, pages) {
 
 <header class="hero">
 ${area ? `<p class="eyebrow">${esc(tradeLabel(business.trade))} · ${esc(area)}</p>` : ""}
-<h1>${esc(business.business_name)}</h1>
+<h1>${esc(business.business_name)}<span class="dot">.</span></h1>
 <p class="lede">${esc(lede || "Local, reliable, and easy to reach.")}</p>
 <div class="actions">${callButton(business)}<a class="btn ghost" href="#contact">Get a quote</a></div>
 </header>
@@ -310,7 +314,7 @@ function indexBody(business, pages, mode) {
 
 <header class="hero">
 <p class="eyebrow">${esc(tradeLabel(business.trade))}${place(business) ? ` · ${esc(place(business))}` : ""}</p>
-<h1>${esc(heading)}</h1>
+<h1>${esc(heading)}<span class="dot">.</span></h1>
 <p class="lede">${esc(intro)}</p>
 </header>
 
@@ -347,7 +351,7 @@ function pageBody(business, page, siblings) {
 
 <header class="hero">
 <p class="eyebrow"><a href="${esc(home)}" style="text-decoration:none">Guides</a></p>
-<h1>${esc(page.title || page.question)}</h1>
+<h1>${esc(page.title || page.question)}<span class="dot">.</span></h1>
 ${page.answer_snippet ? `<p class="lede">${esc(page.answer_snippet)}</p>` : ""}
 <div class="actions">${callButton(business)}</div>
 </header>

@@ -38,7 +38,7 @@ function LivePage() {
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-background">
-      <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+      <header className="flex items-center justify-between gap-4 border-b border-border bg-background px-5 py-4">
         <Link
           to="/admin/$businessId"
           params={{ businessId }}
@@ -48,10 +48,12 @@ function LivePage() {
           Back
         </Link>
         <div className="text-right">
-          <p className="font-heading text-lg font-extrabold leading-tight text-foreground">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Live · big screen</p>
+          <p className="display mt-1 text-xl sm:text-2xl">
             {business?.business_name || "Loading…"}
+            <span className="dot">.</span>
           </p>
-          <p className="text-xs text-muted-foreground">
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
             {[business?.phone, business?.neighborhood].filter(Boolean).join(" · ") || "—"}
           </p>
         </div>

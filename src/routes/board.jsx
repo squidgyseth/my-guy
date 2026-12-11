@@ -21,20 +21,25 @@ export const Route = createFileRoute("/board")({
       { name: "robots", content: "noindex" },
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
     ],
   }),
   component: BoardPage,
 });
 
 const INK = "#0B0B0B";
-const PAPER = "#FAFAF7";
-const LINE = "#E2E2DC";
-const MUTED = "#6B6B66";
-const RED = "#FF4A1C";
-const GREEN = "#7ED957";
-const SANS = "Geist, Inter, system-ui, sans-serif";
-const MONO = "'Geist Mono', ui-monospace, monospace";
+const PAPER = "#F9F8F6";
+const ALT = "#F2F0EB";
+const LINE = "#E6E3DC";
+const MUTED = "#3D3D3A";
+const RED = "#EE5A2C";
+const GREEN = "#3F7D33";
+const SANS = "Inter, system-ui, sans-serif";
+const HEAD = "'Bricolage Grotesque', Inter, system-ui, sans-serif";
+const MONO = "'JetBrains Mono', ui-monospace, monospace";
 
 function BoardPage() {
   const fetchRoom = useServerFn(getAgentRoom);
@@ -47,15 +52,15 @@ function BoardPage() {
 
   return (
     <div style={{ fontFamily: SANS, background: PAPER, color: INK }} className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(250,250,247,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-20 border-b" style={{ background: "rgba(249,248,246,0.92)", borderColor: LINE, backdropFilter: "blur(8px)" }}>
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2.5">
             <img src="/brand/mark.svg" alt="" className="h-8 w-8" onError={(e) => (e.currentTarget.style.display = "none")} />
-            <span className="text-lg font-bold tracking-tight">My Guy</span>
+            <span style={{ fontFamily: HEAD, letterSpacing: "-0.04em" }} className="text-[19px] font-extrabold">My Guy</span>
           </div>
           <div className="text-right">
-            <p className="font-semibold">M&amp;T Plumbing &amp; Heating</p>
-            <p style={{ color: MUTED }} className="text-xs">Plumber · Union Square, Manhattan · since 1946</p>
+            <p className="text-sm font-bold sm:text-base">M&amp;T Plumbing &amp; Heating</p>
+            <p style={{ color: MUTED, fontFamily: MONO }} className="text-[10px] uppercase tracking-[0.08em]">Plumber · Union Square · since 1946</p>
           </div>
         </div>
       </header>
@@ -63,7 +68,15 @@ function BoardPage() {
       <main className="mx-auto max-w-[1400px] px-6 pb-20 pt-6">
         <GuyLine />
 
-        <p style={{ fontFamily: MONO, color: MUTED }} className="mb-3 mt-8 text-[11px] tracking-[0.08em]">
+        <h1
+          style={{ fontFamily: HEAD, letterSpacing: "-0.045em", lineHeight: 0.95 }}
+          className="mt-9 text-[36px] font-extrabold sm:text-[52px] lg:text-[64px]"
+        >
+          Your guy got you named in {base ? `${base.named_in} of ${base.tested}` : "3 of 5"} AI answers
+          <span style={{ color: RED }}>.</span>
+        </h1>
+
+        <p style={{ fontFamily: MONO, color: MUTED }} className="mb-3 mt-7 text-[11px] uppercase tracking-[0.14em]">
           EVERYTHING YOUR CREW DID · {room?.live ? "LIVE FROM OASIS" : "FROM THE OASIS RUN, DEC 11"}
         </p>
 
@@ -123,7 +136,7 @@ function BoardPage() {
             </p>
             <div className="mt-3 flex -space-x-2">
               {["auditor", "strategist", "copywriter", "critic", "site", "geo", "press"].map((k) => (
-                <img key={k} src={`/crew/${k}.jpg`} alt="" className="h-10 w-10 rounded-full border-2 object-cover" style={{ borderColor: "#fff" }} />
+                <img key={k} src={`/crew/transparent/${k}.png`} alt="" className="h-10 w-10 object-contain" onError={(e) => (e.currentTarget.src = `/crew/${k}.jpg`)} />
               ))}
             </div>
             <Link to="/team" className="mt-3 inline-block text-[13px] font-semibold underline underline-offset-4">Watch them work →</Link>
@@ -203,36 +216,46 @@ function BoardPage() {
 
 function GuyLine() {
   return (
-    <section className="grid gap-6 rounded-[24px] p-6 md:grid-cols-[1fr_320px]" style={{ background: INK, color: PAPER }}>
-      <div className="flex items-center gap-5">
-        <img src="/crew/transparent/guy.png" alt="Your guy" className="h-36 w-36 object-contain" onError={(e) => (e.currentTarget.src = "/crew/guy.jpg")} />
+    <section
+      className="grid gap-6 rounded-[28px] border bg-white p-5 sm:p-6 md:grid-cols-[1fr_320px]"
+      style={{ borderColor: LINE, color: INK }}
+    >
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+        <img
+          src="/crew/transparent/guy.png"
+          alt="Your guy"
+          className="h-32 w-32 shrink-0 object-contain sm:h-40 sm:w-40"
+          onError={(e) => (e.currentTarget.src = "/crew/guy.jpg")}
+        />
         <div>
-          <p style={{ fontFamily: MONO, color: RED }} className="text-xs tracking-[0.1em]">YOUR GUY</p>
-          <p className="mt-1 text-[34px] font-bold leading-tight" style={{ letterSpacing: "-0.03em" }}>
-            You talk. Your crew does the marketing.
+          <p style={{ fontFamily: MONO, color: MUTED }} className="text-[10px] uppercase tracking-[0.18em]">
+            MY GUY · INTAKE &amp; FIELD NOTES
           </p>
-          <p className="mt-2 text-[15px]" style={{ color: "#BDBDB6" }}>
+          <p style={{ fontFamily: HEAD, letterSpacing: "-0.045em", lineHeight: 0.95 }} className="mt-2 text-[28px] font-extrabold sm:text-[34px]">
+            You talk. Your crew does the marketing<span style={{ color: RED }}>.</span>
+          </p>
+          <p className="mt-3 text-[15px] leading-relaxed" style={{ color: MUTED }}>
             He calls you, you tell him about the job, you text him photos. Nothing goes out without your yes.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a href="sms:" className="rounded-full px-5 py-3 text-sm font-semibold" style={{ background: RED, color: "#fff" }}>Text your guy</a>
-            <a href="tel:" className="rounded-full border px-5 py-3 text-sm font-semibold" style={{ borderColor: "#555" }}>Call your guy</a>
+            <a href="sms:" className="rounded-full px-5 py-3 text-sm font-bold" style={{ background: RED, color: INK }}>Text your guy ↗</a>
+            <a href="tel:" className="rounded-full px-5 py-3 text-sm font-bold" style={{ background: INK, color: "#fff" }}>Call your guy ↗</a>
           </div>
         </div>
       </div>
-      <div className="rounded-[28px] border p-4" style={{ borderColor: "#333", background: "#151515" }}>
-        <p style={{ fontFamily: MONO, color: "#8A8A84" }} className="mb-3 text-[10px] tracking-[0.08em]">HOW IT WORKS</p>
+      <div className="rounded-[24px] p-4" style={{ background: ALT }}>
+        <p style={{ fontFamily: MONO, color: MUTED }} className="mb-3 text-[10px] uppercase tracking-[0.18em]">HOW IT WORKS</p>
         {[
           ["intake", "Your guy calls you", "5 minutes about your work"],
           ["auditor", "The Brain decides the message", "what AI says, who to talk to"],
           ["site", "The Studio makes it real", "site, AI files, press, posts"],
           ["critic", "The Critic checks every piece", "under 70, it goes back"],
         ].map(([img, t, s]) => (
-          <div key={t} className="mb-2 flex items-center gap-3 rounded-2xl p-2" style={{ background: "#1E1E1E" }}>
-            <img src={`/crew/${img}.jpg`} alt="" className="h-9 w-9 rounded-full object-cover" />
+          <div key={t} className="mb-2 flex items-center gap-3 rounded-2xl bg-white p-2">
+            <img src={`/crew/transparent/${img}.png`} alt="" className="h-10 w-10 object-contain" onError={(e) => (e.currentTarget.src = `/crew/${img}.jpg`)} />
             <div>
               <p className="text-[13px] font-semibold">{t}</p>
-              <p className="text-[11px]" style={{ color: "#8A8A84" }}>{s}</p>
+              <p className="text-[11px]" style={{ color: MUTED }}>{s}</p>
             </div>
           </div>
         ))}
@@ -244,6 +267,20 @@ function GuyLine() {
 const SPAN = { L: "col-span-2 row-span-2", M: "col-span-2 row-span-1", S: "col-span-1 row-span-1" };
 const PLUSH = { L: 150, M: 110, S: 80 };
 
+// Pastel tile colour by owning agent: auditor blue, caller yellow,
+// strategist pink, copywriter lilac, critic grey.
+const TILE_BG = {
+  auditor: "#B3C8F6",
+  geo: "#B3C8F6",
+  strategist: "#F2AECB",
+  press: "#F2AECB",
+  copywriter: "#CCBDF6",
+  site: "#CCBDF6",
+  critic: "#E2E1DD",
+  video: "#F8DA7A",
+  intake: "#F8DA7A",
+};
+
 function Tile({ size, tag, plush, children, delay = 0, status = "live" }) {
   return (
     <motion.article
@@ -251,11 +288,11 @@ function Tile({ size, tag, plush, children, delay = 0, status = "live" }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: delay * 0.05 }}
       whileHover={{ y: -2 }}
-      className={`relative overflow-hidden rounded-[20px] border bg-white p-5 ${SPAN[size]}`}
-      style={{ borderColor: LINE }}
+      className={`relative overflow-hidden rounded-[24px] p-5 ${SPAN[size]}`}
+      style={{ background: TILE_BG[plush] || "#FFFFFF" }}
     >
       <div className="flex items-center justify-between">
-        <span style={{ fontFamily: MONO, color: MUTED }} className="text-[10.5px] tracking-[0.08em]">{tag}</span>
+        <span style={{ fontFamily: MONO, color: MUTED }} className="text-[10px] uppercase tracking-[0.14em]">{tag}</span>
         <span
           className={`h-2.5 w-2.5 rounded-full ${status === "working" ? "animate-pulse" : ""}`}
           style={{ background: status === "working" ? RED : GREEN }}

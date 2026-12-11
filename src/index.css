@@ -4,43 +4,44 @@
 
 @layer base {
   :root {
-    --background: 36 52% 96%;
-    --foreground: 210 54% 11%;
+    /* My Guy marketing palette: warm off-white, near-black ink, clay body, safety orange. */
+    --background: 40 20% 97%;          /* #F9F8F6 */
+    --foreground: 0 0% 4%;             /* #0B0B0B */
     --card: 0 0% 100%;
-    --card-foreground: 210 54% 11%;
+    --card-foreground: 0 0% 4%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 54% 11%;
-    --primary: 25 100% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 36 40% 91%;
-    --secondary-foreground: 210 54% 11%;
-    --muted: 36 43% 92%;
-    --muted-foreground: 210 14% 40%;
-    --accent: 28 100% 95%;
-    --accent-foreground: 210 54% 11%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 14 85% 55%;             /* #EE5A2C */
+    --primary-foreground: 0 0% 4%;
+    --secondary: 43 21% 94%;           /* #F2F0EB */
+    --secondary-foreground: 0 0% 4%;
+    --muted: 43 21% 94%;               /* #F2F0EB */
+    --muted-foreground: 60 3% 23%;     /* #3D3D3A */
+    --accent: 18 82% 94%;
+    --accent-foreground: 0 0% 4%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 37 33% 85%;
-    --input: 37 33% 85%;
-    --ring: 25 100% 50%;
-    --chart-1: 25 100% 50%;
-    --chart-2: 210 54% 11%;
-    --chart-3: 174 45% 40%;
-    --chart-4: 43 90% 55%;
-    --chart-5: 340 65% 55%;
+    --border: 43 17% 88%;              /* #E6E3DC */
+    --input: 43 17% 88%;
+    --ring: 14 85% 55%;
+    --chart-1: 14 85% 55%;
+    --chart-2: 0 0% 4%;
+    --chart-3: 214 56% 83%;
+    --chart-4: 45 88% 73%;
+    --chart-5: 337 70% 82%;
     --radius: 1rem;
     --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sidebar-background: 36 52% 96%;
-    --sidebar-foreground: 210 54% 11%;
-    --sidebar-primary: 25 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 28 100% 95%;
-    --sidebar-accent-foreground: 210 54% 11%;
-    --sidebar-border: 37 33% 85%;
-    --sidebar-ring: 25 100% 50%;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-primary: 14 85% 55%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 18 82% 94%;
+    --sidebar-accent-foreground: 0 0% 4%;
+    --sidebar-border: 43 17% 88%;
+    --sidebar-ring: 14 85% 55%;
   }
 }
 
@@ -58,16 +59,39 @@
   h2,
   h3,
   h4 {
-    @apply font-heading tracking-tight;
+    @apply font-heading tracking-[-0.045em];
   }
 }
 
 @layer components {
   .guy-card {
-    @apply rounded-[1.25rem] border border-border bg-card;
+    @apply rounded-[24px] border border-border bg-card;
   }
   .guy-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition-all duration-200 active:scale-[0.98];
+  }
+  /* Mono uppercase eyebrow, the marketing site's label style. */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+  /* Huge heavy grotesk headline, tight tracking, leading ~0.95. */
+  .display {
+    @apply font-heading font-extrabold leading-[0.95] tracking-[-0.045em] text-foreground;
+  }
+  /* The orange full stop that ends every headline. */
+  .dot {
+    @apply text-primary;
+  }
+  /* Orange pill with black text, or black pill with white text. Both take ↗. */
+  .pill {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-transform active:scale-[0.98];
+  }
+  .pill-dark {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-foreground px-6 py-3 text-sm font-bold text-background transition-transform active:scale-[0.98];
+  }
+  /* 24px pastel crew tile: no border, no shadow. */
+  .crew-tile {
+    @apply rounded-[24px] p-5;
   }
 }
 /* The M&T example and sample owner workspace use the selected Base44 editorial theme. */
