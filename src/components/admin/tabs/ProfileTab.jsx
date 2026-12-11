@@ -1,5 +1,6 @@
 import { ChipList, Field, Panel, Pre } from "@/components/admin/Panel";
 import { PhoneEditor } from "@/components/admin/PhoneEditor";
+import { tradeLabel } from "@/lib/signup";
 
 export function ProfileTab({ business }) {
   return (
@@ -7,7 +8,7 @@ export function ProfileTab({ business }) {
       <Panel title="Profile" subtitle="What our team and our guy know about them.">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Owner">{business.owner_name}</Field>
-          <Field label="Trade"><span className="capitalize">{business.trade}</span></Field>
+          <Field label="Trade">{tradeLabel(business.trade)}</Field>
           <Field label="Address">{business.address}</Field>
           <Field label="Neighborhood">{business.neighborhood}</Field>
           <Field label="City">{business.city}</Field>

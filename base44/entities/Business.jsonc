@@ -116,6 +116,9 @@
     "slug": {
       "type": "string"
     },
+    "status_token": {
+      "type": "string"
+    },
     "consent_to_publish": {
       "type": "boolean",
       "default": false

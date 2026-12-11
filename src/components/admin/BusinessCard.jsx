@@ -1,11 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { StatusBadge } from "@/components/admin/StatusBadge";
-
-function tradeLabel(trade) {
-  if (!trade) return "Trade";
-  return trade.charAt(0).toUpperCase() + trade.slice(1);
-}
+import { tradeLabel } from "@/lib/signup";
 
 export function BusinessCard({ business }) {
   const place = [business.neighborhood, business.city].filter(Boolean).join(" · ");
