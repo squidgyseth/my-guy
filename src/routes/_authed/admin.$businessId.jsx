@@ -99,6 +99,17 @@ function BusinessDetailPage() {
             >
               Big screen
             </Link>
+            {business.status_token && (
+              <Link
+                to="/board/$businessId"
+                params={{ businessId }}
+                search={{ k: business.status_token }}
+                target="_blank"
+                className="guy-btn bg-primary px-4 py-2 text-xs text-primary-foreground"
+              >
+                Owner board
+              </Link>
+            )}
             <StatusBadge status={business.status} />
           </div>
         </div>

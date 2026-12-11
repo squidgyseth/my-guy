@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { slugify } from "@/lib/signup";
 import { startPipelineInBackground } from "@/lib/scan.server";
+import { buildOwnerBoard } from "@/lib/board.server";
 
 const SignupInput = z.object({
   owner_name: z.string().trim().min(1).max(120),
@@ -85,4 +86,24 @@ export const getPublicStatus = createServerFn({ method: "GET" })
       status: business.status,
       pages,
     };
+  });
+// The owner board: same token check as the status page, then one bundle with
+// everything the board shows. Built server-side so the browser never reads
+// entities (they are admin-only by RLS).
+export const getOwnerBoard = createServerFn({ method: "GET" })
+  .validator(StatusInput)
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44().asServiceRole;
+
+    let business;
+    try {
+      business = await base44.entities.Business.get(data.id);
+    } catch (error) {
+      if (error.status === 404) return null;
+      throw error;
+    }
+
+    if (!business?.status_token || business.status_token !== data.key) return null;
+
+    return buildOwnerBoard(base44, business);
   });

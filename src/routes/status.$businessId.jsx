@@ -100,6 +100,17 @@ function StatusPage() {
         <StatusStepper status={data.status} />
       </div>
 
+      {data.status === "live" && (
+        <Link
+          to="/board/$businessId"
+          params={{ businessId }}
+          search={{ k }}
+          className="guy-btn mt-5 h-12 w-full bg-primary text-primary-foreground"
+        >
+          Open my board
+        </Link>
+      )}
+
       {data.status === "live" && data.pages?.length > 0 && (
         <div className="mt-5 rounded-[1.25rem] border border-border bg-card p-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Your pages</p>
