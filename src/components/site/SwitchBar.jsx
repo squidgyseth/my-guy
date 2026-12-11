@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { key: "mnt", to: "/mt", label: "M&T Plumbing", short: "M&T" },
   { key: "myguy", to: "/", label: "My Guy", short: "My Guy" },
-  { key: "workspace", to: "/workspace", label: "Demo workspace", short: "Workspace" },
+  { key: "workspace", to: "/owner", label: "Owner board", short: "Board" },
 ];
 
 export default function SwitchBar({ current = "mnt" }) {
