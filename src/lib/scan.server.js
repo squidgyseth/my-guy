@@ -2,6 +2,7 @@ import { secrets, waitUntil } from "base44:runtime";
 import { tradeLabel } from "@/lib/signup";
 import { SITE_HOST } from "@/lib/site-url";
 import { oasisBrief } from "@/lib/oasis.server";
+import { logActivity } from "@/lib/activity.server";
 
 // Only the Gemini models on the gateway can search the web.
 const SEARCH_MODEL = "gemini_3_flash";
@@ -122,7 +123,20 @@ export async function scanPresence(base44, businessId) {
   const website = update.website || business.website || "";
   update.site_mode = website ? "blog" : "full_site";
 
-  return base44.entities.Business.update(businessId, update);
+  const saved = await base44.entities.Business.update(businessId, update);
+
+  await logActivity(
+    base44,
+    businessId,
+    `Found you: ${saved.business_name}, ${tradeLabel(saved.trade).toLowerCase()}${saved.neighborhood ? `, ${saved.neighborhood}` : ""}`,
+  );
+  await logActivity(
+    base44,
+    businessId,
+    `Found ${(update.presence.listings || []).length} listings and ${update.gaps.length} gaps`,
+  );
+
+  return saved;
 }
 
 // "M&T Plumbing & Heating" and "M and T Plumbing and Heating" must match.
@@ -198,6 +212,11 @@ export async function checkVisibility(base44, businessId, phase) {
   }
 
   const key = secrets.get("PERPLEXITY_API_KEY");
+  await logActivity(
+    base44,
+    businessId,
+    `Asking ${key ? "Perplexity" : "AI search"} ${questions.length} questions customers ask`,
+  );
   // One at a time: Perplexity answers a burst of five with a 429, and the whole
   // point of the key is its own citations.
   const results = [];
@@ -218,6 +237,9 @@ export async function checkVisibility(base44, businessId, phase) {
   const saved = await base44.entities.VisibilityCheck.bulkCreate(
     results.map((result) => ({ business_id: businessId, phase, ...result })),
   );
+
+  const named = results.filter((result) => result.mentioned).length;
+  await logActivity(base44, businessId, `Named in ${named} of ${questions.length} AI answers`);
 
   // The Oasis room hears the baseline. Never blocks or fails the pipeline.
   if (phase === "baseline") {

@@ -139,6 +139,20 @@
     "content_plan_at": {
       "type": "string"
     },
+    "activity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "slug": {
       "type": "string"
     },

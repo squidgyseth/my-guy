@@ -8,6 +8,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import BoardHeader from "@/components/owner-board/BoardHeader";
 import GuyHero from "@/components/owner-board/GuyHero";
+import LiveCallBanner from "@/components/owner-board/LiveCallBanner";
+import ActivityTicker from "@/components/owner-board/ActivityTicker";
 import FilterChips from "@/components/owner-board/FilterChips";
 import BentoBoard from "@/components/owner-board/BentoBoard";
 import FloatingMascot from "@/components/owner-board/FloatingMascot";
@@ -89,12 +91,13 @@ function OwnerBoard() {
       <main className="mx-auto w-full max-w-[1240px] px-4 pb-36 sm:px-6">
         {live || offline ? (
           <>
+            {board.liveCall && <LiveCallBanner startedAt={board.liveCall.startedAt} />}
             <GuyHero
               business={board.business}
               score={board.score}
               preferredChannel={board.settings.channel}
-              onText={focusComposer}
             />
+            <ActivityTicker items={board.activity} />
             <FilterChips value={filter} onChange={setFilter} />
             <div className="mt-3">
               <BentoBoard

@@ -5,6 +5,8 @@ import { buildContentPlan, buildGuyContext, findBusinessByPhone } from "@/lib/br
 import { startScanInBackground } from "@/lib/scan.server";
 import { sendMessage } from "@/lib/message.server";
 import { OASIS_TEAM, oasisBrief, postToOasis } from "@/lib/oasis.server";
+import { logActivity } from "@/lib/activity.server";
+import { detectFromHomepage, normaliseWebsite } from "@/lib/site-detect.server";
 
 // Outbound calls live in their own module so brain.server.js can place one
 // without importing this file. Re-exported so callers stay as they were.
@@ -201,28 +203,62 @@ async function runTool(base44, name, args, message) {
     return { ...extra, ...context };
   }
 
-  // "My website is mtplumbing.com": save it, rescan in the background, answer now.
+  // "My website is mtplumbing.com": read the homepage fast, say who they are
+  // back on the call, then run the full scan in the background.
   if (name === "set_website") {
-    const business = await findBusinessByPhone(base44, phone);
-    if (!business) return { error: "No business on file for that number." };
-
-    const website = String(args.url || "").trim();
+    const website = normaliseWebsite(args.url);
     if (!website) return { error: "No website given." };
 
-    await base44.entities.Business.update(business.id, { website, site_mode: "blog" });
+    const business =
+      (await findBusinessByPhone(base44, phone)) ||
+      (businessId ? await base44.entities.Business.get(businessId).catch(() => null) : null);
+
+    const detected = await detectFromHomepage(base44, website);
+
+    if (!business) {
+      // Not on file: still read the site so the call is not a dead end.
+      return {
+        saved: false,
+        website,
+        found: detected,
+        reply: detected?.name
+          ? `Found it: ${detected.name}. I've got the site, but I don't have your details on file yet.`
+          : "I couldn't read that site. Say the address again and I'll try once more.",
+      };
+    }
+
+    const patch = { website, site_mode: "blog" };
+    if (!business.business_name && detected?.name) patch.business_name = detected.name;
+    if (!business.trade && detected?.trade) patch.trade = detected.trade;
+    if (!business.neighborhood && detected?.neighborhood) patch.neighborhood = detected.neighborhood;
+    const saved = await base44.entities.Business.update(business.id, patch);
+
+    await logActivity(base44, business.id, `Got your website: ${detected?.host || website}`);
+    if (detected?.name) {
+      await logActivity(
+        base44,
+        business.id,
+        `Found you: ${detected.name}${detected.trade ? `, ${tradeLabel(detected.trade).toLowerCase()}` : ""}${detected.neighborhood ? `, ${detected.neighborhood}` : ""}`,
+      );
+    }
+
     startScanInBackground(base44, business.id);
 
-    let host = website;
-    try {
-      host = new URL(website).hostname.replace(/^www\./, "");
-    } catch {
-      // Not a full URL: say it back as the owner said it.
-    }
+    const host = detected?.host || website;
+    const trade = detected?.trade ? tradeLabel(detected.trade).toLowerCase() : "";
+    const place = detected?.neighborhood || "";
+    const since = /^\d{4}$/.test(detected?.since || "") ? ` since ${detected.since}` : "";
+    const kind = trade && place ? `a ${trade} in ${place}` : trade ? `a ${trade}` : place ? `based in ${place}` : "";
+    const reply = detected?.name
+      ? `Found it: ${detected.name}${kind ? `, ${kind}` : ""}${since}. I'm reading the rest now.`
+      : `Got it, I'm having a look at ${host} now. Your board will update in a minute.`;
+
     return {
       saved: true,
-      business_id: business.id,
+      business_id: saved?.id || business.id,
       website,
-      reply: `Got it, I'm having a look at ${host} now. Your board will update in a minute.`,
+      found: detected,
+      reply,
     };
   }
 
@@ -275,6 +311,58 @@ async function runToolCalls(base44, message) {
   return results;
 }
 
+// Vapi's status-update: ringing / in-progress / ended. The owner board shows a
+// live banner while the interview says in_call.
+const LIVE_CALL_STATUSES = new Set(["ringing", "queued", "forwarding", "in-progress"]);
+
+async function recordCallStatus(base44, message) {
+  const call = message.call || {};
+  const callId = call.id || message.callId || "";
+  if (!callId) return {};
+
+  const status = String(message.status || call.status || "").toLowerCase();
+  const phone = call.customer?.number || message.customer?.number || "";
+
+  const found = await base44.entities.Interview.filter({ vapi_call_id: callId }, { limit: 1 });
+  const interview = (Array.isArray(found) ? found : found.items || [])[0] || null;
+
+  if (LIVE_CALL_STATUSES.has(status)) {
+    if (interview) {
+      if (interview.status !== "in_call") {
+        await base44.entities.Interview.update(interview.id, {
+          status: "in_call",
+          started_at: interview.started_at || new Date().toISOString(),
+        });
+      }
+      return {};
+    }
+
+    const business = await findBusinessByPhone(base44, phone);
+    if (!business) return {};
+
+    await base44.entities.Interview.create({
+      business_id: business.id,
+      vapi_call_id: callId,
+      status: "in_call",
+      started_at: new Date().toISOString(),
+    });
+    await logActivity(base44, business.id, "Call started");
+    return {};
+  }
+
+  if (status === "ended" || status === "completed") {
+    if (!interview || interview.status === "ended") return {};
+    await base44.entities.Interview.update(interview.id, {
+      status: "ended",
+      started_at: interview.started_at || interview.created_date,
+      ended_at: new Date().toISOString(),
+    });
+    await logActivity(base44, interview.business_id, "Call finished");
+  }
+
+  return {};
+}
+
 async function recordCallReport(base44, message) {
   const call = message.call || {};
   const callId = call.id || message.callId || "";
@@ -306,9 +394,13 @@ async function recordCallReport(base44, message) {
     if (transcript) structured = await extractFromTranscript(base44, business, transcript);
   }
 
+  const announceEnd = interview?.status !== "ended";
+
   const record = {
     vapi_call_id: callId || interview?.vapi_call_id || "",
     status: "ended",
+    started_at: interview?.started_at || call.startedAt || new Date().toISOString(),
+    ended_at: new Date().toISOString(),
     transcript,
     summary: summary || structured?.summary || "",
     extracted: { ...(structured || {}), _raw: message },
@@ -317,6 +409,7 @@ async function recordCallReport(base44, message) {
 
   if (interview) await base44.entities.Interview.update(interview.id, record);
   else await base44.entities.Interview.create({ business_id: businessId, ...record });
+  if (announceEnd) await logActivity(base44, businessId, "Call finished");
 
   await applyExtraction(base44, businessId, structured || {});
   await base44.entities.Business.update(businessId, { status: "interviewed" });
@@ -340,6 +433,9 @@ export async function handleVapiMessage(base44, message) {
   }
   if (message?.type === "end-of-call-report") {
     return recordCallReport(base44, message);
+  }
+  if (message?.type === "status-update") {
+    return recordCallStatus(base44, message);
   }
   // Every other message type: answer 200 {} and move on.
   return {};

@@ -5,6 +5,7 @@ import { pageJsonLd } from "@/lib/site.server";
 import { sendMessage } from "@/lib/message.server";
 import { buildStrategy, copyRules, writeWithCritic } from "@/lib/marketing-brain.server";
 import { oasisBrief } from "@/lib/oasis.server";
+import { logActivity } from "@/lib/activity.server";
 
 // Stage 5: turn a finished interview into pages, and publish them when the
 // owner has said yes. Service-role client throughout — the pipeline runs for a
@@ -152,6 +153,7 @@ export async function generateContent(base44, businessId) {
   // One strategy for the whole set, then every page is judged against it.
   const strategy = await buildStrategy(base44, business, transcript);
   const questions = await pageQuestions(base44, business);
+  await logActivity(base44, businessId, `Writing ${questions.length} pages in your words`);
 
   // Re-running replaces the drafts instead of stacking duplicates.
   const previous = await existingPages(base44, businessId);
@@ -195,6 +197,13 @@ export async function generateContent(base44, businessId) {
     const saved = await base44.entities.ContentPiece.create(record);
     created.push(saved);
 
+    await logActivity(
+      base44,
+      businessId,
+      `Critic: ${report.score}/100 ${report.pass ? "passed" : "held back"}`,
+    );
+    if (report.pass) await logActivity(base44, businessId, `Page live: ${saved.title}`);
+
     // The room hears every verdict. Never blocks or fails the pipeline.
     await oasisBrief.pageScored(businessForUrls, saved, report);
   }
@@ -232,6 +241,7 @@ export async function publishContent(base44, businessId, pageId) {
       published_at: now,
       public_url: siteUrl(business, page.slug),
     });
+    await logActivity(base44, businessId, `Page live: ${page.title || page.question || "your page"}`);
   }
 
   const urls = [siteUrl(business), ...targets.map((page) => siteUrl(business, page.slug))];

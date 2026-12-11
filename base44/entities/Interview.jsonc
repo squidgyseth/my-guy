@@ -11,6 +11,14 @@
     "status": {
       "type": "string"
     },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "transcript": {
       "type": "string"
     },

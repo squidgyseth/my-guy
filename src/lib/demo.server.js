@@ -20,6 +20,7 @@ const BLANK = {
   site_mode: "full_site",
   content_plan: [],
   content_plan_at: "",
+  activity: [],
   status: "new",
 };
 

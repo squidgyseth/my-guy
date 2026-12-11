@@ -1,9 +1,16 @@
 // Owner board data (owner: Mars). The board's tiles read the real M&T records so
 // they fill in live during a call. Read-only, service-role: the board is public.
+import { secrets } from "base44:runtime";
 import { SITE_HOST } from "@/lib/site-url";
 import { DEMO_SLUG } from "@/lib/demo";
 
 export const BOARD_SLUG = DEMO_SLUG;
+
+// The guy's own number, never the owner's: it is the one Twilio/Vapi line we run.
+const FALLBACK_GUY_PHONE = "+19146771421";
+
+// A call that never sent its "ended" event stops being live after this long.
+const CALL_LIVE_MS = 30 * 60 * 1000;
 
 function first(value) {
   return (Array.isArray(value) ? value : value?.items || [])[0] || null;
@@ -32,7 +39,7 @@ export async function readBoardData(base44) {
     ),
     base44.entities.ContentPiece.filter({ business_id: business.id }, { sort: "-created_date", limit: 10 }),
     base44.entities.Message.filter({ business_id: business.id }, { sort: "-created_date", limit: 5 }),
-    base44.entities.Interview.filter({ business_id: business.id }, { sort: "-created_date", limit: 1 }),
+    base44.entities.Interview.filter({ business_id: business.id }, { sort: "-created_date", limit: 5 }),
   ]);
 
   // A reset wipes the records and stamps reset_at. Anything older than the stamp
@@ -58,7 +65,21 @@ export async function readBoardData(base44) {
     .sort((a, b) => b.answers - a.answers)
     .slice(0, 3);
 
-  const interview = first(fresh(all(interviews)));
+  const interviewList = fresh(all(interviews));
+  const interview = first(interviewList);
+
+  // A call is live while its interview says in_call and started recently.
+  const live =
+    interviewList.find(
+      (item) =>
+        item.status === "in_call" &&
+        Date.now() - new Date(item.started_at || item.created_date).getTime() < CALL_LIVE_MS,
+    ) || null;
+
+  const activity = (Array.isArray(business.activity) ? business.activity : [])
+    .filter((line) => line?.text && (!since || String(line.at || "") >= since))
+    .slice(0, 6)
+    .map((line) => ({ at: line.at || "", text: String(line.text) }));
 
   return {
     business: {
@@ -70,10 +91,12 @@ export async function readBoardData(base44) {
       scan_summary: business.scan_summary || "",
       neighborhood: business.neighborhood || "",
       city: business.city || "",
-      phone: business.phone || "",
+      guy_phone: secrets.get("TWILIO_FROM_NUMBER") || FALLBACK_GUY_PHONE,
       owner_name: business.owner_name || "",
       preferred_channel: business.preferred_channel || "sms",
     },
+    live_call: live ? { started_at: live.started_at || live.created_date } : null,
+    activity,
     visibility: {
       tested: baseline.length,
       named_in: baseline.filter((check) => check.mentioned === true).length,

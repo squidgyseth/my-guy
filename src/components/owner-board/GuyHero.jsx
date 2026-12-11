@@ -2,9 +2,11 @@ import { MessageSquare, Phone } from "lucide-react";
 import ChannelBadges from "@/components/owner-board/ChannelBadges";
 import Mascot from "@/components/owner-board/Mascot";
 
-export default function GuyHero({ business, score, preferredChannel, onText }) {
+// The hero always dials the guy's own line (TWILIO_FROM_NUMBER), never the
+// owner's number on the business record.
+export default function GuyHero({ business, score, preferredChannel }) {
   const phone = business.guy_phone || "";
-  const tel = phone.replace(/[^\d+]/g, "");
+  const tel = business.guy_e164 || phone.replace(/[^\d+]/g, "");
 
   return (
     <section className="relative mt-4 overflow-hidden rounded-[20px] border border-line bg-card p-5 sm:mt-6 sm:p-8 lg:p-10">
@@ -51,14 +53,15 @@ export default function GuyHero({ business, score, preferredChannel, onText }) {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            onClick={onText}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#F03F13] active:translate-y-0"
-          >
-            <MessageSquare className="h-[18px] w-[18px]" strokeWidth={2.2} />
-            Text your guy
-          </button>
+          {phone && (
+            <a
+              href={`sms:${tel}`}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#F03F13] active:translate-y-0"
+            >
+              <MessageSquare className="h-[18px] w-[18px]" strokeWidth={2.2} />
+              Text your guy
+            </a>
+          )}
           {phone && (
             <a
               href={`tel:${tel}`}

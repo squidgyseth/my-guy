@@ -8,12 +8,25 @@ function engineLabel(value) {
   return ENGINE_LABEL[value] || (value ? String(value) : "AI search");
 }
 
+// The guy's line. Never the owner's number: board.server.js supplies it from
+// TWILIO_FROM_NUMBER, and the hero dials it.
+const GUY_PHONE = "+19146771421";
+
+function phoneDigits(value) {
+  return String(value || "").replace(/[^\d]/g, "");
+}
+
 function phoneLabel(value) {
-  const digits = String(value || "").replace(/[^\d]/g, "");
+  const digits = phoneDigits(value);
   if (digits.length === 11 && digits.startsWith("1")) {
     return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
   }
   return value || "";
+}
+
+function phoneE164(value) {
+  const digits = phoneDigits(value);
+  return digits ? `+${digits}` : "";
 }
 
 function when(iso) {
@@ -55,8 +68,11 @@ export function buildOwnerBoard(live) {
       meta: place || "Union Square / East Village, New York",
       domain,
       site_mode: source.site_mode || "",
-      guy_phone: phoneLabel(source.phone),
+      guy_phone: phoneLabel(source.guy_phone || GUY_PHONE),
+      guy_e164: phoneE164(source.guy_phone || GUY_PHONE),
     },
+    liveCall: live?.live_call?.started_at ? { startedAt: live.live_call.started_at } : null,
+    activity: (live?.activity || []).map((line) => ({ at: line.at, text: line.text })),
     settings: { channel: (source.preferred_channel || "sms").toUpperCase() },
     score: { now: namedIn, total: tested },
     engines,
