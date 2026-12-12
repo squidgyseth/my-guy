@@ -10,6 +10,7 @@ import { CallTab } from "@/components/admin/tabs/CallTab";
 import { PagesTab } from "@/components/admin/tabs/PagesTab";
 import { MessagesTab } from "@/components/admin/tabs/MessagesTab";
 import { VisibilityTab } from "@/components/admin/tabs/VisibilityTab";
+import { RoomTab } from "@/components/admin/tabs/RoomTab";
 import ResetDemoButton from "@/components/admin/ResetDemoButton";
 import { DEMO_SLUG } from "@/lib/demo";
 
@@ -26,6 +27,7 @@ const TABS = [
   { value: "pages", label: "Pages" },
   { value: "messages", label: "Messages" },
   { value: "visibility", label: "AI Visibility" },
+  { value: "room", label: "Agent room" },
 ];
 
 async function items(promise) {
@@ -155,6 +157,9 @@ function BusinessDetailPage() {
         </TabsContent>
         <TabsContent value="visibility" className="mt-5">
           <VisibilityTab business={business} checks={checks} pages={pages} />
+        </TabsContent>
+        <TabsContent value="room" className="mt-5">
+          <RoomTab business={business} />
         </TabsContent>
       </Tabs>
     </div>

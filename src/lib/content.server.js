@@ -205,7 +205,7 @@ export async function generateContent(base44, businessId) {
     if (report.pass) await logActivity(base44, businessId, `Page live: ${saved.title}`);
 
     // The room hears every verdict. Never blocks or fails the pipeline.
-    await oasisBrief.pageScored(businessForUrls, saved, report);
+    await oasisBrief.pageScored(base44, businessForUrls, saved, report);
   }
 
   await base44.entities.Business.update(businessId, { status: "content_ready", site_mode: siteMode });

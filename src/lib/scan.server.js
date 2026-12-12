@@ -244,7 +244,7 @@ export async function checkVisibility(base44, businessId, phase) {
   // The Oasis room hears the baseline. Never blocks or fails the pipeline.
   if (phase === "baseline") {
     const checks = Array.isArray(saved) ? saved : saved.items || [];
-    await oasisBrief.baseline(business, checks);
+    await oasisBrief.baseline(base44, business, checks);
   }
   return saved;
 }

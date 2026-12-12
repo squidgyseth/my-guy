@@ -167,7 +167,7 @@ export default function getBoardItems({ data, onRecheck, rechecking, thread }) {
       key: "agents",
       span: "crew",
       cats: ["ai", "content"],
-      node: <AgentRoomCard agents={data.agents} />,
+      node: <AgentRoomCard agents={data.agents} room={data.room} />,
     },
     {
       key: "progress",

@@ -1,5 +1,5 @@
 // Team talk (owner: Mars). The demo screen that shows the My Guy crew talking to
-// each other in Oasis: the Brain (Visibility Monitor, Strategist, Copywriter, Critic)
+// each other in the app's own room: the Brain (Visibility Monitor, Strategist, Copywriter, Critic)
 // decides what to say, then hands the approved message to the Studio (Site Builder,
 // GEO Engineer, Press Agent) who make the real assets, still gated by the Critic.
 // Replays the real Oasis conversation; live messages join the end.
@@ -108,7 +108,7 @@ function TeamTalkPage() {
           <Logo />
           <div>
             <p style={{ fontFamily: MONO, color: MUTED }} className="text-xs tracking-[0.08em]">
-              AGENT ROOM · {data.live ? "LIVE ON OASIS" : "RECORDED ON OASIS, DEC 11"}
+              AGENT ROOM · {data.live ? "LIVE IN THE APP" : "REPLAY OF THE DEC 11 RUN"}
             </p>
             <h1 className="text-[32px] font-bold leading-tight" style={{ letterSpacing: "-0.03em" }}>
               The crew working on M&amp;T Plumbing &amp; Heating

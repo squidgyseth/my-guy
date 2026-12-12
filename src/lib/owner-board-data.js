@@ -36,6 +36,7 @@ export function ownerBoardData() {
       { name: "Answer pages", status: "pending", detail: "3 drafts, need a quote from you" },
     ],
     questions: answers.map((a) => ({ q: a.question, named: a.named, pos: null })),
+    room: [],
     agents: [
       { name: "Visibility Monitor", role: "Asks AI what customers ask", state: "done" },
       { name: "Strategist", role: "Decides what to say", state: "done" },

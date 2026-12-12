@@ -1,7 +1,7 @@
-// A small Oasis window on the side of the owner board. It sits closed as a pill until
-// a call is detected (the board's live Vapi call), then opens by itself and plays the
-// crew's work in the Oasis room, message by message. The owner can also start it by
-// hand. `?call=1` on the URL simulates a call for the demo.
+// A small window onto the room, on the side of the owner board. It sits closed as a
+// pill until a call is detected (the board's live Vapi call), then opens by itself and
+// plays the crew's real messages, one at a time, from the app's own room. The owner can
+// also start it by hand. `?call=1` on the URL simulates a call for the demo.
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -58,7 +58,7 @@ export default function OasisBubble({ callActive = false }) {
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
             className="pointer-events-auto flex h-[min(520px,62vh)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl"
             style={{ background: C.pane, color: C.text, border: `1px solid ${C.line}`, boxShadow: "0 12px 40px rgba(0,0,0,.16)" }}
-            aria-label="Your crew in the Oasis room"
+            aria-label="Your crew in the room"
           >
             <header className="flex items-center gap-2 px-4 py-2.5" style={{ borderBottom: `1px solid ${C.line}` }}>
               <span className="grid h-6 w-6 place-items-center rounded-md text-[12px]" style={{ background: C.bubble, color: C.muted }}>#</span>
@@ -66,7 +66,7 @@ export default function OasisBubble({ callActive = false }) {
                 <p className="text-[14px] font-semibold leading-tight">mt-plumbing</p>
                 <p className="flex items-center gap-1.5 text-[11px]" style={{ color: C.muted }}>
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: onCall ? C.red : C.online }} />
-                  {onCall ? "Call detected · crew started" : "Oasis · 9 teammates"}
+                  {onCall ? "Call detected · crew started" : "Live room · 9 teammates"}
                 </p>
               </div>
               <a href="/room" className="rounded-md px-2 py-1 text-[11px] font-medium" style={{ border: `1px solid ${C.line}`, color: C.text }}>
@@ -129,7 +129,7 @@ export default function OasisBubble({ callActive = false }) {
           ))}
         </span>
         <span className="leading-tight">
-          <span className="block text-[12px] font-semibold">Your crew in Oasis</span>
+          <span className="block text-[12px] font-semibold">Your crew, live</span>
           <span className="flex items-center gap-1.5 text-[10.5px]" style={{ color: "#B9B9B2" }}>
             {started && !r.done && <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: C.online }} />}
             {status}
@@ -139,4 +139,3 @@ export default function OasisBubble({ callActive = false }) {
     </div>
   );
 }
-

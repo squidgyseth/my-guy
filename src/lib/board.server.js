@@ -32,7 +32,8 @@ export async function readBoardData(base44) {
   const business = first(await base44.entities.Business.filter({ slug: BOARD_SLUG }, { limit: 1 }));
   if (!business) return null;
 
-  const [checks, pieces, messages, interviews] = await Promise.all([
+  const [roomMessages, checks, pieces, messages, interviews] = await Promise.all([
+    base44.entities.RoomMessage.filter({ business_id: business.id }, { sort: "-created_date", limit: 10 }),
     base44.entities.VisibilityCheck.filter(
       { business_id: business.id, phase: "baseline" },
       { sort: "-created_date", limit: 10 },
@@ -124,6 +125,19 @@ export async function readBoardData(base44) {
       critic_score: typeof page.critic_score === "number" ? page.critic_score : null,
     })),
     published: pages.filter((page) => page.status === "published").length,
+    // The crew's room, newest first, cut down to what a tile can show.
+    room: fresh(all(roomMessages))
+      .map((message) => ({
+        id: message.id,
+        name: message.sender_name || "",
+        text: String(message.content || "")
+          .replace(/```[\s\S]*?```/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 180),
+        at: message.created_date,
+      }))
+      .filter((message) => message.text),
     messages: fresh(all(messages)).map((message) => ({
       direction: message.direction,
       channel: message.channel,

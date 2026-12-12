@@ -128,7 +128,7 @@ export async function saveTranscript(base44, businessId, transcript) {
   await base44.entities.Business.update(businessId, { status: "interviewed" });
   await saveVoiceSummary(base44, businessId, extracted?.summary || "");
   // The room hears the interview. Never blocks or fails the pipeline.
-  await oasisBrief.interview(business, extracted?.summary || "", (extracted?.owner_quotes || []).filter(Boolean));
+  await oasisBrief.interview(base44, business, extracted?.summary || "", (extracted?.owner_quotes || []).filter(Boolean));
 
   // A finished interview is the trigger: write the pages, then mark content_ready.
   generateInBackground(base44, businessId);
@@ -190,12 +190,11 @@ async function runTool(base44, name, args, message) {
           content_plan: plan,
           content_plan_at: new Date().toISOString(),
         });
-        await postToOasis({
+        await postToOasis(base44, context.business_id, {
           content: `Check-in call with ${context.business.owner_name || "the owner"} of ${context.business.business_name} about this month's content. Plan: ${plan
             .map((item, i) => `${i + 1}. ${item.topic} (${item.why})`)
             .join(" | ")}. Strategist: pressure-test these angles and hand the chosen ones to the Copywriter.`,
           mentions: [OASIS_TEAM.strategist],
-          idempotencyKey: `plan-${context.business_id}-${new Date().toISOString().slice(0, 10)}`,
         });
       }
       extra.content_plan = plan;
@@ -416,6 +415,7 @@ async function recordCallReport(base44, message) {
   await saveVoiceSummary(base44, businessId, summary || structured?.summary || "");
   // The room hears the interview. Never blocks or fails the pipeline.
   await oasisBrief.interview(
+    base44,
     business,
     summary || structured?.summary || "",
     (structured?.owner_quotes || business.owner_quotes || []).filter(Boolean),

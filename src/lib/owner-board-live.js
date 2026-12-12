@@ -133,6 +133,7 @@ export function buildOwnerBoard(live) {
       { name: "Local press", status: "pending", detail: "Pitches wait for your OK" },
       { name: "Video clip", status: "pending", detail: "Send him a clip of a job" },
     ],
+    room: live?.room || [],
     agents: [
       { name: "Visibility Monitor", role: "Asks AI what customers ask", state: tested > 0 ? "done" : "working" },
       { name: "Strategist", role: "Decides what to say", state: questions.length ? "done" : "working" },

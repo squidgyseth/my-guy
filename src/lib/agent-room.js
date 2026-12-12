@@ -121,10 +121,14 @@ export function shapeRoom(mainMessages = [], threads = {}, thinkingIds = []) {
         id: m.id,
         at: m.sent_at,
         who: agent ? agent.key : "human",
-        name: agent ? agent.name : "My Guy app",
+        name: agent ? agent.name : m.sender_name || "My Guy app",
         text: plainText(m.content).slice(0, 320),
         to: mentionsOf(m.content),
         card: cardOf(data),
+        // The raw block, so a bubble can show the work itself.
+        data: data || null,
+        // Replies carry the message they hang off.
+        root: m.thread_root_message_id || null,
       });
     }
   }

@@ -1,0 +1,74 @@
+{
+  "name": "RoomMessage",
+  "type": "object",
+  "properties": {
+    "business_id": {
+      "type": "string"
+    },
+    "sender_type": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "app",
+        "human"
+      ],
+      "enumColors": [
+        "blue",
+        "gray",
+        "green"
+      ]
+    },
+    "sender_id": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "thread_root_id": {
+      "type": "string"
+    },
+    "round": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "business_id",
+    "sender_type",
+    "sender_id",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
